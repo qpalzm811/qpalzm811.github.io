@@ -1,0 +1,381 @@
+/* 惠安石化专题：全屏三维厂港 + 左右半透明连续浮层。
+   浮层不透明度由 --panel-opacity 控制（面板不透明度滑块）。 */
+
+#screen.is-petro {
+  /* HUD 色族：三维场景上的浮层用色，独立于主界面色族。
+     以 RGB 三元组定义，派生色用 rgb(var(--x) / a)，换主题只改三元组。 */
+  --hud-blue-rgb: 136 217 249;
+  --hud-white-rgb: 242 249 255;
+  --hud-secondary-rgb: 169 191 210;
+  --hud-amber-rgb: 240 178 94;
+  --hud-line-rgb: 103 159 198;
+  --hud-deep-rgb: 7 20 34;
+  --hud-ink-rgb: 8 18 31;
+  --hud-panel-rgb: 12 28 47;
+  --hud-panel2-rgb: 23 45 73;
+
+  --hud-blue: rgb(var(--hud-blue-rgb));
+  --hud-white: rgb(var(--hud-white-rgb));
+  --hud-secondary: rgb(var(--hud-secondary-rgb));
+  --hud-amber: rgb(var(--hud-amber-rgb));
+  --hud-line: rgb(var(--hud-line-rgb) / 0.28);
+
+  grid-template-rows: 92px minmax(0, 1fr) 36px;
+  padding: 0 34px;
+  gap: 0;
+  background: rgb(var(--hud-ink-rgb));
+}
+#screen.is-petro::before {
+  display: none;
+}
+.is-petro .masthead {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--hud-deep-rgb) / 0.56),
+    rgb(var(--hud-deep-rgb) / 0.16) 66%,
+    transparent
+  );
+}
+.is-petro .masthead::before {
+  left: 21%;
+  right: 21%;
+  height: 74px;
+  background: linear-gradient(180deg, rgba(75, 131, 179, 0.22), rgba(34, 154, 204, 0.13) 80%, rgba(116, 220, 255, 0.2));
+  clip-path: polygon(0 0, 100% 0, 96% 72%, 82% 72%, 78% 100%, 22% 100%, 18% 72%, 4% 72%);
+}
+.is-petro .masthead::after {
+  left: 17%;
+  right: 17%;
+  top: 73px;
+  box-shadow: 0 0 14px rgba(120, 207, 255, 0.54);
+}
+.is-petro .masthead > .sweep {
+  top: 72px;
+  left: 17%;
+  right: 17%;
+}
+.is-petro .brand {
+  height: 68px;
+}
+.is-petro .brand .mark {
+  display: none;
+}
+.is-petro .brand h1 {
+  color: rgb(var(--hud-white-rgb));
+  font-size: 38px;
+  text-shadow: 0 0 20px rgba(140, 199, 255, 0.45);
+}
+.is-petro #back,
+.is-petro #full {
+  border-color: var(--hud-line);
+  background: rgba(16, 38, 59, 0.55);
+}
+.is-petro #back,
+.is-petro .tools {
+  bottom: 17px;
+}
+.is-petro footer {
+  border-color: rgba(100, 152, 173, 0.22);
+  color: #9db5c4;
+}
+.is-petro footer span:first-child::before {
+  background: var(--hud-blue);
+  box-shadow: 0 0 10px rgba(127, 217, 248, 0.7);
+}
+
+.detail.petro {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 53px;
+  gap: 0;
+}
+
+/* ── 三维舞台 ─────────────────────────────────────────────── */
+.petro-stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #081929 url("assets/petro-scene.webp") center / cover no-repeat;
+}
+.petro-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.petro-stage::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 71% 55% at 50% -14%, rgba(173, 204, 227, 0.94) 0%, rgba(103, 151, 194, 0.65) 55%, transparent 100%),
+    linear-gradient(180deg, rgba(19, 42, 67, 0.32), transparent 34%, transparent 78%, rgba(9, 21, 36, 0.83) 97%);
+}
+
+/* 码头标注 */
+.petro-berth {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  pointer-events: none;
+  transform: translate(-50%, 15px);
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: rgba(10, 36, 58, 0.84);
+  color: #e4f8ff;
+  font-size: 15px;
+  white-space: nowrap;
+  box-shadow: inset 0 -1px 0 rgba(116, 215, 253, 0.55);
+  text-shadow: 0 1px 4px #020c18;
+}
+.petro-berth::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1px;
+  height: 14px;
+  background: rgba(140, 220, 255, 0.74);
+}
+.petro-berth::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 3px);
+  bottom: calc(100% + 12px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b6ecff;
+  box-shadow: 0 0 10px #2fcdff;
+  animation: berth-pulse 2.6s var(--ease-io) infinite;
+}
+@keyframes berth-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+.petro-webgl .petro-berth {
+  display: block;
+}
+
+/* ── 左右浮层 ─────────────────────────────────────────────── */
+.petro-hud {
+  display: grid;
+  grid-template-columns: 395px minmax(0, 1fr) 395px;
+  padding: 24px 0 0;
+  align-items: start;
+  min-height: 0;
+  pointer-events: none;
+}
+.petro-rail {
+  display: grid;
+  min-width: 0;
+  padding: 10px 22px 14px;
+  pointer-events: auto;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(12, 28, 47, var(--panel-opacity)),
+      rgba(9, 23, 40, calc(var(--panel-opacity) * 0.55))
+    ),
+    linear-gradient(180deg, rgb(var(--hud-panel2-rgb) / 0.18), transparent 60%);
+  border-top: 1px solid rgba(127, 180, 213, 0.42);
+  box-shadow: inset 1px 0 rgba(92, 142, 174, 0.21);
+  backdrop-filter: blur(6px);
+}
+.petro-left {
+  grid-column: 1;
+}
+.petro-right {
+  grid-column: 3;
+  background:
+    linear-gradient(
+      270deg,
+      rgba(12, 28, 47, var(--panel-opacity)),
+      rgba(9, 23, 40, calc(var(--panel-opacity) * 0.55))
+    ),
+    linear-gradient(180deg, rgb(var(--hud-panel2-rgb) / 0.18), transparent 60%);
+  box-shadow: inset -1px 0 rgba(92, 142, 174, 0.21);
+}
+.petro-rail .panel {
+  padding: 0 0 16px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.petro-rail .panel::before {
+  display: none;
+}
+.petro-rail .panel + .panel {
+  border-top: 1px solid var(--hud-line);
+  padding-top: 6px;
+}
+.petro-rail .panel:last-child {
+  padding-bottom: 1px;
+}
+.petro-rail .section-title {
+  min-height: 43px;
+  margin: 0 0 9px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.petro-rail .section-title h2 {
+  gap: 10px;
+  color: var(--hud-white);
+  font-size: 19px;
+}
+.petro-rail .section-title h2::before {
+  flex-basis: 3px;
+  height: 13px;
+  background: var(--hud-blue);
+  box-shadow: 0 0 10px rgb(var(--hud-blue-rgb) / 0.6);
+}
+.petro-rail .section-title small {
+  color: var(--hud-secondary);
+  font-size: 14px;
+}
+
+/* 关键指标 */
+.petro-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 16px;
+}
+.petro-kpis .petro-primary {
+  grid-column: 1 / -1;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--hud-line);
+}
+.petro-kpis span {
+  display: block;
+  font-size: 15px;
+  color: var(--hud-secondary);
+}
+.petro-kpis strong {
+  display: block;
+  color: var(--hud-white);
+  font: 600 33px/1.13 var(--numbers);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.petro-kpis .petro-primary strong {
+  font-size: 56px;
+  letter-spacing: -0.01em;
+  color: #c4ecff;
+}
+.petro-kpis strong small {
+  color: var(--hud-secondary);
+  font:
+    14px "Microsoft YaHei UI",
+    sans-serif;
+}
+
+.petro-rail .split,
+.petro-rail .item {
+  font-size: 16px;
+  color: var(--hud-secondary);
+}
+.petro-rail .split b,
+.petro-rail .item b {
+  color: #dcf0ff;
+}
+.petro-rail .rail {
+  height: 5px;
+  margin: 6px 0 13px;
+  background: rgba(101, 150, 179, 0.16);
+}
+.petro-rail .rail i {
+  background: linear-gradient(90deg, #4a86bc, #88dbf6);
+}
+.petro-rail .ring-layout {
+  grid-template-columns: 93px minmax(0, 1fr);
+  gap: 18px;
+  min-height: 111px;
+}
+.petro-rail .ring {
+  width: 89px;
+  height: 89px;
+}
+.petro-rail .item {
+  padding: 8px 0;
+  border-color: rgba(116, 165, 193, 0.17);
+}
+
+/* 日历 */
+.petro-rail .calendar {
+  gap: 4px;
+}
+.petro-rail .calendar button {
+  min-height: 35px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(123, 181, 225, 0.08);
+}
+.petro-rail .calendar button:hover {
+  background: rgba(123, 181, 225, 0.18);
+}
+.petro-rail .calendar button.scheduled {
+  box-shadow: inset 0 -2px 0 var(--hud-amber);
+}
+.petro-rail .calendar button[aria-pressed="true"] {
+  background: rgba(126, 201, 238, 0.27);
+  color: #eefaff;
+  box-shadow: inset 0 -2px 0 #99deff;
+}
+.petro-rail .calendar + .item {
+  margin-top: 13px;
+  min-height: 48px;
+  color: #daf3ff;
+}
+
+/* ── 底部控制条 ───────────────────────────────────────────── */
+.petro-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--hud-line);
+  color: var(--hud-white);
+  font-size: 16px;
+}
+.petro-controls label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--hud-secondary);
+}
+.petro-controls input {
+  width: 138px;
+  accent-color: var(--hud-blue);
+  cursor: pointer;
+}
+.petro-controls output {
+  width: 43px;
+  color: var(--hud-blue);
+  text-align: right;
+  font-family: var(--numbers);
+}
+.petro-site::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--hud-blue);
+  margin-right: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petro-berth::after {
+    animation: none;
+  }
+}

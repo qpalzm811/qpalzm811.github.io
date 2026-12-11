@@ -1,0 +1,25 @@
+.land .topic-grid {
+  grid-template-rows: minmax(0, 1fr);
+}
+.land .stack:first-child {
+  display: grid;
+  grid-template-rows: 1.5fr 1fr 0.8fr;
+  gap: 12px;
+}
+.land .stack:first-child .ring {
+  width: 84px;
+  height: 84px;
+  margin: 4px auto;
+}
+.land .stack:first-child .item {
+  padding: 5px 0;
+}
+.land .scene {
+  gap: 7px;
+}
+.land .scene svg {
+  height: 0;
+}
+.land .scene .rail {
+  flex-shrink: 0;
+}

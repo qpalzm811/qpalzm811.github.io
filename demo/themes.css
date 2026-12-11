@@ -1,0 +1,204 @@
+/* 视觉版本 C：政务标准大屏。
+   抄 echarts-bigscreen-skill 的「深海蓝」配色 + 四角折线面板 + 描边发光。
+   跟 A 版共用一份源码，只覆盖色族三元组——派生色（rgb(var(--x) / a)）自动跟随。
+
+   A 版 = 现状深海蓝（默认，留白分层、无硬折角）
+   C 版 = 政务标准大屏（#0a1a3c 底 / #00d4ff 强调 / 四角折线 + 描边发光）
+
+   切换：<html data-theme="a|c">。甲方选定后删掉 themes.css 和顶栏切换按钮。 */
+
+[data-theme="c"] {
+  /* ── 底与字 ── */
+  --bg-rgb: 10 26 60;
+  --bg-deep-rgb: 6 16 40;
+  --bg-top-rgb: 14 36 80;
+  --fg-rgb: 192 216 240;
+  --muted-rgb: 107 147 184;
+  --dim-rgb: 84 120 158;
+  --head-rgb: 230 247 255;
+
+  /* ── 强调：#00d4ff，比 A 版更纯更亮 ── */
+  --acc-rgb: 0 212 255;
+  --acc-soft-rgb: 128 232 255;
+  --acc-glow-rgb: 0 212 255;
+  --num-rgb: 230 247 255;
+  --num-acc-rgb: 0 212 255;
+  --blue-rgb: 58 123 213;
+  --green-rgb: 0 242 169;
+  --gold-rgb: 255 184 77;
+  --red-rgb: 255 95 95;
+
+  /* ── 面板：#102854 半透明，比 A 版更蓝更实 ── */
+  --panel-rgb: 16 40 84;
+  --panel-deep-rgb: 10 26 60;
+  --ink-rgb: 8 20 48;
+
+  /* ── 舞台氛围：光晕更蓝更集中 ── */
+  --stage-glow-rgb: 0 120 200;
+  --stage-glow2-rgb: 0 80 160;
+  --grid-rgb: 0 180 255;
+
+  /* ── 界面细节 ── */
+  --masthead-glow-rgb: 0 100 170;
+  --masthead-glow2-rgb: 0 60 120;
+  --title-shadow-rgb: 0 190 240;
+  --mark-text-rgb: 230 247 255;
+  --mark-bg-rgb: 10 30 66;
+  --back-text-rgb: 230 247 255;
+  --back-bg-rgb: 16 48 96;
+  --back-bg-hover-rgb: 24 70 130;
+  --chip-text-rgb: 230 247 255;
+  --vignette-rgb: 4 10 26;
+  --surface-hi-top-rgb: 24 60 116;
+  --surface-hi-bottom-rgb: 12 32 70;
+  --line-rgb: 30 93 143;
+
+  /* ── 图表色族 ── */
+  --chart-axis-rgb: 107 147 184;
+  --chart-axis-line-rgb: 30 93 143;
+  --chart-split-rgb: 24 62 110;
+  --chart-tip-bg-rgb: 14 36 78;
+  --chart-tip-border-rgb: 30 120 170;
+  --chart-tip-text-rgb: 230 247 255;
+  --chart-title-rgb: 230 247 255;
+  --chart-zoom-border-rgb: 30 93 143;
+  --chart-zoom-text-rgb: 107 147 184;
+  --chart-slice-border-rgb: 10 26 60;
+  --chart-series-1-rgb: 0 212 255;
+  --chart-series-2-rgb: 58 123 213;
+  --chart-series-3-rgb: 0 242 169;
+  --chart-series-4-rgb: 255 184 77;
+  --chart-series-5-rgb: 143 123 255;
+  --chart-series-6-rgb: 255 127 158;
+  --chart-in-from-rgb: 0 212 255;
+  --chart-in-to-rgb: 10 90 140;
+  --chart-out-from-rgb: 90 150 230;
+  --chart-out-to-rgb: 30 70 140;
+
+  /* ── 陆港三维地图 ── */
+  --map-top-rgb: 16 48 100;
+  --map-side-rgb: 10 30 68;
+  --map-outline-rgb: 0 190 240;
+  --map-rim-rgb: 0 170 220;
+  --map-rim2-rgb: 20 110 160;
+  --map-pin-rgb: 230 247 255;
+  --map-origin-rgb: 0 242 169;
+  --map-beacon-rgb: 0 212 255;
+  --map-hover-rgb: 30 100 160;
+  --map-selected-rgb: 20 80 140;
+  --map-lane-rgb: 0 212 255;
+  --map-lane-active-rgb: 255 184 77;
+  --map-layer-rgb: 16 40 84;
+  --map-layer2-rgb: 8 20 48;
+
+  /* ── 县区地图 ── */
+  --county-scale-from-rgb: 14 40 86;
+  --county-scale-to-rgb: 0 170 230;
+  --county-fill-rgb: 20 120 190;
+  --county-label-rgb: 230 247 255;
+  --county-stroke-rgb: 8 22 52;
+  --county-hover-rgb: 200 240 255;
+  --county-shadow-rgb: 4 10 26;
+  --county-glow-rgb: 0 190 240;
+  --county-info-rgb: 120 200 240;
+  --county-panel-rgb: 14 50 90;
+  --county-chip-rgb: 24 52 96;
+  --county-bar-rgb: 30 110 190;
+  --county-ink-rgb: 8 20 48;
+  --county-deep-rgb: 10 24 52;
+  --flow-bg-rgb: 8 22 50;
+  --port-art-rgb: 8 22 50;
+}
+
+/* 石化专题的 HUD 变量挂在 #screen.is-petro 上，选择器要带上父级才压得住 */
+[data-theme="c"] #screen.is-petro {
+  --hud-blue-rgb: 130 220 250;
+  --hud-white-rgb: 230 247 255;
+  --hud-secondary-rgb: 150 185 215;
+  --hud-amber-rgb: 255 184 77;
+  --hud-line-rgb: 0 160 220;
+  --hud-deep-rgb: 6 16 40;
+  --hud-ink-rgb: 8 18 42;
+  --hud-panel-rgb: 12 32 66;
+  --hud-panel2-rgb: 20 48 96;
+}
+
+/* 空港专题的图表色族挂在 .detail.air 上 */
+[data-theme="c"] .detail.air {
+  --air-current-rgb: 0 212 255;
+  --air-prior-rgb: 58 123 213;
+  --air-green-rgb: 0 242 169;
+  --air-coral-rgb: 255 95 95;
+  --air-ink-rgb: 8 20 48;
+  --air-panel-rgb: 14 40 84;
+}
+
+/* ── C 版特征：四角折线 + 描边发光 ───────────────────────────
+   四角用 background 多层渐变画，不加 DOM、不占伪元素——
+   .panel::before 留给 A 版的顶部细光带，两版互不干扰。 */
+[data-theme="c"] .panel {
+  border-radius: 4px;
+  border-color: rgb(var(--acc-rgb) / 0.3);
+  box-shadow:
+    inset 0 0 22px rgb(var(--acc-rgb) / 0.07),
+    0 0 0 1px rgb(var(--acc-rgb) / 0.08),
+    var(--glow);
+  background:
+    linear-gradient(var(--acc), var(--acc)) left top / 16px 2px,
+    linear-gradient(var(--acc), var(--acc)) left top / 2px 16px,
+    linear-gradient(var(--acc), var(--acc)) right top / 16px 2px,
+    linear-gradient(var(--acc), var(--acc)) right top / 2px 16px,
+    linear-gradient(var(--acc), var(--acc)) left bottom / 16px 2px,
+    linear-gradient(var(--acc), var(--acc)) left bottom / 2px 16px,
+    linear-gradient(var(--acc), var(--acc)) right bottom / 16px 2px,
+    linear-gradient(var(--acc), var(--acc)) right bottom / 2px 16px,
+    var(--surface);
+  background-repeat: no-repeat;
+}
+/* A 版的顶部细光带在 C 版跟四角折线打架，收掉 */
+[data-theme="c"] .panel::before {
+  display: none;
+}
+[data-theme="c"] .panel:hover {
+  border-color: rgb(var(--acc-rgb) / 0.55);
+  box-shadow:
+    inset 0 0 26px rgb(var(--acc-rgb) / 0.11),
+    0 0 0 1px rgb(var(--acc-rgb) / 0.16),
+    var(--glow);
+}
+[data-theme="c"] .land-stat {
+  border-radius: 4px;
+  border-color: rgb(var(--acc-rgb) / 0.46);
+  background:
+    linear-gradient(var(--acc), var(--acc)) left top / 10px 2px,
+    linear-gradient(var(--acc), var(--acc)) left top / 2px 10px,
+    linear-gradient(var(--acc), var(--acc)) right top / 10px 2px,
+    linear-gradient(var(--acc), var(--acc)) right top / 2px 10px,
+    linear-gradient(var(--acc), var(--acc)) left bottom / 10px 2px,
+    linear-gradient(var(--acc), var(--acc)) left bottom / 2px 10px,
+    linear-gradient(var(--acc), var(--acc)) right bottom / 10px 2px,
+    linear-gradient(var(--acc), var(--acc)) right bottom / 2px 10px,
+    linear-gradient(180deg, rgb(var(--acc-rgb) / 0.13), rgb(var(--panel-deep-rgb) / 0.55));
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 18px rgb(var(--acc-rgb) / 0.1),
+    0 0 12px rgb(var(--acc-rgb) / 0.08);
+}
+[data-theme="c"] .land-stat::before {
+  display: none;
+}
+[data-theme="c"] .land-stat:hover {
+  border-color: rgb(var(--acc-rgb) / 0.78);
+  box-shadow:
+    inset 0 0 24px rgb(var(--acc-rgb) / 0.18),
+    0 0 16px rgb(var(--acc-rgb) / 0.16);
+}
+
+/* ── 临时切换按钮（甲方选定后整段删掉） ───────────────────── */
+#theme {
+  min-width: 38px;
+  height: 36px;
+  padding: 0 10px;
+  font: 600 15px var(--numbers);
+  letter-spacing: 0.04em;
+}

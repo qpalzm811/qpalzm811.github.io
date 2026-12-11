@@ -1,0 +1,279 @@
+/* 动效层：入场编排、数字滚动、扫光、环形生长。
+   原则：只动 transform / opacity / clip-path；入场一次，不循环抢戏；
+   尊重 prefers-reduced-motion。 */
+
+/* ── 1. 页面级入场：整页轻微上浮淡入 ─────────────────────── */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── 2. 面板级错峰入场：淡入 + 上移 + 去模糊 ─────────────── */
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* ── 3. 顶栏流光：一条高光沿标题底线扫过 ─────────────────── */
+@keyframes masthead-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* ── 4. 实时指示点呼吸 ───────────────────────────────────── */
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+/* ── 5. 环形占比生长：从 12 点方向顺时针展开 ─────────────── */
+@keyframes ring-grow {
+  from {
+    clip-path: polygon(50% 50%, 50% 0, 50% 0, 50% 0);
+  }
+  to {
+    clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 0);
+  }
+}
+
+/* ── 6. 进度条生长 ───────────────────────────────────────── */
+@keyframes rail-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ── 7. 行级淡入（表格、列表） ───────────────────────────── */
+@keyframes row-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-8px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── 8. 地图底图轻微推近 ─────────────────────────────────── */
+@keyframes map-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── 9. 数字换值时的轻微闪动 ─────────────────────────────── */
+@keyframes value-swap {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── 10. 现场画面缓慢推拉（仅空港/石化大图） ─────────────── */
+@keyframes scene-drift {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ══ 应用 ══════════════════════════════════════════════════ */
+
+/* 入场由 motion.js 打上 .is-entering 与 --enter-i（错峰序号） */
+#content > * {
+  animation: page-enter 0.5s var(--ease) both;
+}
+
+.panel,
+.port,
+.flow-scene,
+.air-scene,
+.petro-rail {
+  animation: panel-enter 0.62s var(--ease) both;
+  animation-delay: calc(var(--enter-i, 0) * 60ms + 60ms);
+}
+
+.masthead::after {
+  overflow: hidden;
+}
+.masthead::after {
+  animation: masthead-sweep 1.4s var(--ease-io) 0.25s both;
+}
+/* 用一个独立的伪元素承载流光，避免覆盖底线本体 */
+.masthead {
+  --sweep: 0;
+}
+.masthead > .sweep {
+  position: absolute;
+  top: 78px;
+  left: 22%;
+  right: 22%;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.masthead > .sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(214, 250, 255, 0.95),
+    transparent
+  );
+  animation: masthead-sweep 3.6s var(--ease-io) 0.9s infinite;
+}
+
+/* 数字滚动：JS 逐帧改 textContent，这里只给一个起始淡入 */
+[data-counting] {
+  animation: value-swap 0.35s var(--ease) both;
+}
+
+/* 进度条、占比条 */
+.rail i,
+.mix-rail {
+  animation: rail-grow 0.9s var(--ease) both;
+  animation-delay: calc(var(--enter-i, 0) * 60ms + 320ms);
+}
+.rail i {
+  transform-origin: left center;
+}
+.mix-rail {
+  transform-origin: left center;
+}
+
+/* 环形图 */
+.ring {
+  animation: ring-grow 1.1s var(--ease-io) both;
+  animation-delay: calc(var(--enter-i, 0) * 60ms + 260ms);
+}
+
+/* 表格行、列表项错峰 */
+tbody tr,
+.air-route-list li,
+.item,
+.split {
+  animation: row-enter 0.45s var(--ease) both;
+  animation-delay: calc(var(--row-i, 0) * 28ms + 200ms);
+}
+
+/* 地图 */
+.map,
+.land-stage canvas,
+.land-fallback {
+  animation: map-settle 0.9s var(--ease) both;
+  animation-delay: 0.2s;
+}
+
+/* 现场大图缓慢推近 */
+.air-figure img,
+.petro-stage {
+  animation: scene-drift 2.4s var(--ease) both;
+}
+
+/* ── 悬停微交互 ──────────────────────────────────────────── */
+.port,
+.panel {
+  will-change: transform;
+}
+.port:hover {
+  transform: translate3d(0, -2px, 0);
+}
+.port {
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+
+.overview-modules dl > div,
+.air-stat,
+.air-daily > div,
+.air-risk > div,
+.county-value {
+  transition: background 0.2s var(--ease);
+}
+.overview-modules dl > div:hover,
+.air-stat:hover,
+.air-daily > div:hover,
+.air-risk > div:hover {
+  background: rgba(47, 214, 240, 0.06);
+}
+
+/* 表格数字悬停提亮 */
+.workspace > .panel td {
+  transition: color 0.2s var(--ease);
+}
+tbody tr:hover td {
+  color: #fff;
+}
+
+/* ── 切页过渡：旧页淡出后新页入场 ───────────────────────── */
+#content {
+  transition: opacity 0.18s var(--ease-io);
+}
+#content.is-leaving {
+  opacity: 0;
+}
+
+/* ── 减弱动态效果 ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .masthead > .sweep {
+    display: none;
+  }
+}

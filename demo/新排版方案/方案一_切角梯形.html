@@ -1,0 +1,1798 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="a">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>静态业务总览 · 方案一 切角梯形</title>
+    <style>
+      /* ══════════════════════════════════════════════════════════════
+         方案一：切角梯形 · 中轴对称
+         自包含：内联全部 CSS / JS，不引 ../screen.css / ../screen.js / ../themes.css
+         颜色全部走 CSS 变量（--x-rgb 三元组 + rgb(var(--x) / a) 派生）
+         ══════════════════════════════════════════════════════════════ */
+
+      * { box-sizing: border-box; }
+
+      :root {
+        color-scheme: dark;
+
+        /* ── 色族（A 版：现状深海蓝） ── */
+        --bg-rgb: 5 14 28;
+        --bg-deep-rgb: 3 8 18;
+        --bg-top-rgb: 7 20 38;
+        --fg-rgb: 220 235 248;
+        --muted-rgb: 143 169 195;
+        --dim-rgb: 106 133 162;
+        --head-rgb: 244 249 255;
+
+        --acc-rgb: 47 214 240;
+        --acc-soft-rgb: 127 230 247;
+        --acc-glow-rgb: 126 232 250;
+        --num-rgb: 245 250 255;
+        --num-acc-rgb: 98 226 248;
+        --blue-rgb: 91 140 255;
+        --green-rgb: 79 220 174;
+        --gold-rgb: 240 178 94;
+        --red-rgb: 255 127 140;
+
+        --panel-rgb: 21 46 75;
+        --panel-deep-rgb: 9 21 38;
+        --ink-rgb: 6 20 36;
+
+        --stage-glow-rgb: 28 96 150;
+        --stage-glow2-rgb: 20 66 110;
+        --grid-rgb: 96 170 214;
+
+        --masthead-glow-rgb: 26 96 146;
+        --masthead-glow2-rgb: 16 62 100;
+        --title-shadow-rgb: 83 190 238;
+        --chip-text-rgb: 234 252 255;
+        --vignette-rgb: 2 6 13;
+        --surface-hi-top-rgb: 30 64 102;
+        --surface-hi-bottom-rgb: 13 30 51;
+        --line-rgb: 125 180 220;
+
+        --county-scale-from-rgb: 20 51 80;
+        --county-scale-to-rgb: 26 150 212;
+        --county-fill-rgb: 20 132 184;
+        --county-label-rgb: 230 247 255;
+        --county-stroke-rgb: 11 36 64;
+        --county-hover-rgb: 207 245 255;
+        --county-shadow-rgb: 2 10 23;
+        --county-glow-rgb: 126 200 240;
+        --county-info-rgb: 140 215 245;
+        --county-bar-rgb: 35 120 189;
+
+        /* ── 语义 token ── */
+        --bg: rgb(var(--bg-rgb));
+        --bg-deep: rgb(var(--bg-deep-rgb));
+        --fg: rgb(var(--fg-rgb));
+        --muted: rgb(var(--muted-rgb));
+        --dim: rgb(var(--dim-rgb));
+        --head: rgb(var(--head-rgb));
+        --acc: rgb(var(--acc-rgb));
+        --acc-soft: rgb(var(--acc-soft-rgb));
+        --num: rgb(var(--num-rgb));
+        --num-acc: rgb(var(--num-acc-rgb));
+        --blue: rgb(var(--blue-rgb));
+        --green: rgb(var(--green-rgb));
+        --gold: rgb(var(--gold-rgb));
+        --red: rgb(var(--red-rgb));
+
+        --line: rgb(var(--line-rgb) / 0.13);
+        --edge: rgb(var(--line-rgb) / 0.2);
+        --surface: linear-gradient(
+          180deg,
+          rgb(var(--panel-rgb) / 0.52),
+          rgb(var(--panel-deep-rgb) / 0.64)
+        );
+        --glow: 0 18px 44px -22px rgb(0 0 0 / 0.75);
+
+        --numbers: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      /* ══ C 版：政务标准大屏（token 覆盖，形状语言本方案自己实现，不引 themes.css） ══ */
+      [data-theme="c"] {
+        --bg-rgb: 10 26 60;
+        --bg-deep-rgb: 6 16 40;
+        --bg-top-rgb: 14 36 80;
+        --fg-rgb: 192 216 240;
+        --muted-rgb: 107 147 184;
+        --dim-rgb: 84 120 158;
+        --head-rgb: 230 247 255;
+
+        --acc-rgb: 0 212 255;
+        --acc-soft-rgb: 128 232 255;
+        --acc-glow-rgb: 0 212 255;
+        --num-rgb: 230 247 255;
+        --num-acc-rgb: 0 212 255;
+        --blue-rgb: 58 123 213;
+        --green-rgb: 0 242 169;
+        --gold-rgb: 255 184 77;
+        --red-rgb: 255 95 95;
+
+        --panel-rgb: 16 40 84;
+        --panel-deep-rgb: 10 26 60;
+        --ink-rgb: 8 20 48;
+
+        --stage-glow-rgb: 0 120 200;
+        --stage-glow2-rgb: 0 80 160;
+        --grid-rgb: 0 180 255;
+
+        --masthead-glow-rgb: 0 100 170;
+        --masthead-glow2-rgb: 0 60 120;
+        --title-shadow-rgb: 0 190 240;
+        --chip-text-rgb: 230 247 255;
+        --vignette-rgb: 4 10 26;
+        --surface-hi-top-rgb: 24 60 116;
+        --surface-hi-bottom-rgb: 12 32 70;
+        --line-rgb: 30 93 143;
+
+        --county-scale-from-rgb: 14 40 86;
+        --county-scale-to-rgb: 0 170 230;
+        --county-fill-rgb: 20 120 190;
+        --county-label-rgb: 230 247 255;
+        --county-stroke-rgb: 8 22 52;
+        --county-hover-rgb: 200 240 255;
+        --county-shadow-rgb: 4 10 26;
+        --county-glow-rgb: 0 190 240;
+        --county-info-rgb: 120 200 240;
+        --county-bar-rgb: 30 110 190;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        background: var(--bg-deep);
+        color: var(--fg);
+        font: 18px/1.5 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      h1, h2, h3, p, dl, dd, figure { margin: 0; }
+      button { font: inherit; color: inherit; }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      /* ══ 舞台：1920 设计单位等比缩放 ══════════════════════════════
+         行 = 标题条 64 | 内容区 1fr | 来源行 30，gap 8×2 = 16
+         → #content 可用高度 = 1080 − 64 − 30 − 16 = 970px            */
+      #screen {
+        position: fixed;
+        inset: 50% auto auto 50%;
+        width: 1920px;
+        height: var(--stage-h, 1080px);
+        transform: translate(-50%, -50%) scale(var(--scale, 1));
+        padding: 0 32px;
+        display: grid;
+        grid-template-rows: 64px minmax(0, 1fr) 30px;
+        gap: 8px;
+        background:
+          radial-gradient(ellipse 70% 46% at 50% -6%, rgb(var(--stage-glow-rgb) / 0.4), transparent 70%),
+          radial-gradient(ellipse 46% 40% at 88% 108%, rgb(var(--stage-glow2-rgb) / 0.26), transparent 72%),
+          linear-gradient(180deg, rgb(var(--bg-top-rgb)) 0%, var(--bg) 46%, var(--bg-deep) 100%);
+        isolation: isolate;
+      }
+      #screen::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgb(var(--grid-rgb) / 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgb(var(--grid-rgb) / 0.055) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
+      }
+      #screen::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 120% 100% at 50% 50%,
+          transparent 58%,
+          rgb(var(--vignette-rgb) / 0.5) 100%
+        );
+      }
+
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        color: var(--dim);
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      /* ══ 顶部标题条（单层 64px） ══════════════════════════════════ */
+      .ov-title {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        min-height: 0;
+      }
+      .ov-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        color: var(--muted);
+        font-size: 18px;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+      .ov-brand i {
+        flex: none;
+        width: 8px;
+        height: 8px;
+        background: var(--acc);
+        clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+      }
+      /* 主题按钮：切角方块，与方案一切角语言一致；放在周期组左边 */
+      #theme {
+        flex: none;
+        width: 34px;
+        height: 32px;
+        padding: 0;
+        border: 1px solid rgb(var(--acc-rgb) / 0.45);
+        background: rgb(var(--ink-rgb) / 0.75);
+        color: var(--muted);
+        font: 600 15px var(--numbers);
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+        transition: background 0.2s var(--ease), color 0.2s var(--ease);
+      }
+      #theme:hover { background: rgb(var(--acc-rgb) / 0.14); color: rgb(var(--chip-text-rgb)); }
+      #theme:focus-visible { outline: 2px solid rgb(var(--acc-soft-rgb)); outline-offset: 2px; }
+
+      /* 切角梯形底板：clip-path 切背景 + 伪元素留 1px 描边 */
+      .ov-plate {
+        position: relative;
+        width: 640px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+      }
+      .ov-plate::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgb(var(--acc-rgb) / 0.82);
+        clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+      }
+      .ov-plate::after {
+        content: "";
+        position: absolute;
+        inset: 1.5px 0 1.5px;
+        background: linear-gradient(
+          180deg,
+          rgb(var(--masthead-glow-rgb) / 0.62),
+          rgb(var(--masthead-glow2-rgb) / 0.26)
+        );
+        clip-path: polygon(1.8px 0, calc(100% - 1.8px) 0, calc(92% - 1.5px) 100%, calc(8% + 1.5px) 100%);
+      }
+      .ov-plate h1 {
+        position: relative;
+        z-index: 1;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 0.08em;
+        color: var(--head);
+        text-shadow: 0 0 22px rgb(var(--title-shadow-rgb) / 0.45);
+        white-space: nowrap;
+      }
+      .ov-wings {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .ov-wings path {
+        fill: none;
+        stroke: url(#ov-wing-grad);
+        stroke-width: 1;
+      }
+
+      /* ══ 右上角切换组 ════════════════════════════════════════════
+         垂直居中（top:50% + translateY），右缘对齐内容区右边界（= 舞台 32px 内边距） */
+      .ov-switch {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .seg {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        height: 32px;
+        padding: 2px;
+        border: 1px solid rgb(var(--acc-rgb) / 0.45);
+        background: rgb(var(--ink-rgb) / 0.75);
+        clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      }
+      .seg button {
+        position: relative;
+        height: 26px;
+        padding: 0 16px;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background 0.2s var(--ease), color 0.2s var(--ease);
+      }
+      .seg button + button {
+        border-left: 1px solid rgb(var(--acc-rgb) / 0.22);
+      }
+      .seg button:hover { background: rgb(var(--acc-rgb) / 0.1); }
+      .seg button[aria-pressed="true"] {
+        background: linear-gradient(180deg, rgb(var(--acc-rgb) / 0.34), rgb(var(--acc-rgb) / 0.14));
+        color: rgb(var(--chip-text-rgb));
+        font-weight: 600;
+        box-shadow: inset 0 -2px 0 rgb(var(--acc-glow-rgb) / 0.9);
+      }
+      .seg button:disabled { opacity: 0.4; cursor: not-allowed; }
+      .seg button:focus-visible,
+      .port-cut:focus-visible,
+      .county-rank:focus-visible {
+        outline: 2px solid rgb(var(--acc-soft-rgb));
+        outline-offset: 2px;
+      }
+      .seg button .ico {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 6px;
+        vertical-align: -1px;
+        background: currentColor;
+      }
+      .ico-cut { clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px); }
+      .ico-round { border-radius: 50%; }
+      .ico-base { border-radius: 2px; opacity: 0.75; }
+
+      /* ══ 内容区：970px ═══════════════════════════════════════════
+         主区 608 | A 行 254 | B 行 84，gap 12×3                        */
+      #content {
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) 254px 84px;
+        gap: 12px;
+        transition: opacity 0.18s var(--ease-io);
+      }
+      #content.is-leaving { opacity: 0; }
+
+      /* ══ 切角容器：clip-path 切背景 + 伪元素画描边（两层） ════════
+         --ca 左上切角，--cb 右下切角；描边 1px 走 .cut-bg::before，
+         填充走 .cut-bg::after（内缩 1px），内容在 .cut-body（z-index 1） */
+      .cut {
+        --ca: 0px;
+        --cb: 0px;
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+      }
+      .cut > .cut-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .cut > .cut-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--cut-line, rgb(var(--line-rgb) / 0.42));
+        clip-path: polygon(
+          var(--ca) 0,
+          100% 0,
+          100% calc(100% - var(--cb)),
+          calc(100% - var(--cb)) 100%,
+          0 100%,
+          0 var(--ca)
+        );
+      }
+      .cut > .cut-bg::after {
+        content: "";
+        position: absolute;
+        inset: 1px;
+        background: var(--cut-fill, var(--surface));
+        clip-path: polygon(
+          calc(var(--ca) + 0.41px) 0,
+          calc(100% - 1px) 0,
+          calc(100% - 1px) calc(100% - var(--cb) - 0.41px),
+          calc(100% - var(--cb) - 0.41px) 100%,
+          1px 100%,
+          1px calc(var(--ca) + 0.41px)
+        );
+      }
+      .cut > .cut-body {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        min-height: 0;
+        min-width: 0;
+      }
+
+      /* 面板（切角 18px，左上 + 右下） */
+      .panel-cut { --ca: 18px; --cb: 18px; }
+      .panel-cut > .cut-body {
+        display: flex;
+        flex-direction: column;
+        padding: 0 24px 14px;
+      }
+      /* 底边亮线：只给 5 块面板（B 行入口不加） */
+      .panel-cut.has-glow > .glow-line {
+        position: absolute;
+        left: 0;
+        right: 18px;
+        bottom: 0;
+        height: 2px;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(90deg, rgb(var(--acc-rgb) / 0.72), rgb(var(--acc-rgb) / 0.25));
+        box-shadow: 0 0 8px rgb(var(--acc-glow-rgb) / 0.5);
+      }
+
+      /* 面板标题条：通栏 38px + » 双箭头 */
+      .sec-title {
+        flex: none;
+        height: 38px;
+        margin: 0 -24px 10px;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid rgb(var(--acc-rgb) / 0.32);
+      }
+      .sec-title h3 {
+        position: relative;
+        padding-left: 26px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.06em;
+        color: var(--head);
+        white-space: nowrap;
+      }
+      .sec-title h3::before,
+      .sec-title h3::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        margin-top: -4px;
+        background: var(--acc);
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+        filter: drop-shadow(0 0 5px rgb(var(--acc-rgb) / 0.7));
+      }
+      .sec-title h3::after { left: 7px; }
+      /* 单位 / 口径：--muted（--dim 在 --surface 上只有 4.36:1，低于 AA） */
+      .sec-title small {
+        font-size: 14px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      /* ══ 主区三列：460 | 908 | 460，gap 14 ══════════════════════ */
+      .main {
+        min-height: 0;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 460px minmax(0, 1fr) 460px;
+        gap: 14px;
+      }
+      .col {
+        min-height: 0;
+        min-width: 0;
+        display: grid;
+        gap: 14px;
+      }
+      .col-left { grid-template-rows: minmax(0, 320fr) minmax(0, 274fr); }
+      .col-right { grid-template-rows: 184px minmax(0, 1fr); }
+
+      /* 左列指标行（26px 数值） */
+      .metric-list {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-auto-rows: minmax(0, 1fr);
+        align-content: stretch;
+      }
+      .metric-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 0;
+        padding: 0 4px;
+        border-bottom: 1px dashed rgb(var(--line-rgb) / 0.16);
+      }
+      .metric-row:last-child { border-bottom: 0; }
+      .metric-row > span {
+        min-width: 0;
+        font-size: 16px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .metric-row > strong {
+        flex: none;
+        font: 600 32px/1.1 var(--numbers);
+        color: var(--num);
+        white-space: nowrap;
+      }
+      .metric-row.is-main > strong { color: var(--num-acc); }
+      .metric-row > strong em,
+      .stat-card strong em,
+      .cd-item strong em {
+        font: 400 14px/1 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-style: normal;
+        color: var(--muted);
+        margin-left: 5px;
+      }
+
+      /* 右列：旅客运具 2×2 网格 */
+      .metric-grid {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(0, 1fr);
+        gap: 6px 10px;
+        align-content: stretch;
+      }
+      .metric-cell {
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        padding: 0 6px;
+        border-left: 2px solid rgb(var(--acc-rgb) / 0.28);
+      }
+      .metric-cell > span {
+        font-size: 16px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .metric-cell > strong {
+        font: 600 32px/1.1 var(--numbers);
+        color: var(--num);
+        white-space: nowrap;
+      }
+      .metric-cell > strong em {
+        font: 400 14px/1 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-style: normal;
+        color: var(--muted);
+        margin-left: 4px;
+      }
+
+      /* ══ 中部：左 3 卡 204 | 8 | 环区 460 | 8 | 右 3 卡 204 ════
+         卡→环轮廓净距 = 8 + 80 = 88px（原 12 + 124 = 136px）      */
+      .core {
+        position: relative;
+        min-height: 0;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 204px minmax(0, 1fr) 204px;
+        gap: 8px;
+        padding: 0 12px;
+        align-items: center;
+      }
+      .card-col {
+        display: grid;
+        grid-template-rows: repeat(3, 112px);
+        gap: 12px;
+        align-content: center;
+      }
+      .stat-card {
+        position: relative;
+        min-width: 0;
+        padding: 0 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        border-top: 1px solid rgb(var(--acc-rgb) / 0.75);
+        border-bottom: 1px solid rgb(var(--acc-rgb) / 0.75);
+        background: linear-gradient(180deg, rgb(var(--panel-rgb) / 0.55), rgb(var(--panel-deep-rgb) / 0.35));
+        clip-path: polygon(
+          8px 0, calc(100% - 8px) 0, 100% 8px,
+          100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%,
+          0 calc(100% - 8px), 0 8px
+        );
+      }
+      .stat-card > strong {
+        font: 600 32px/1.05 var(--numbers);
+        letter-spacing: -0.02em;
+        color: var(--num);
+        white-space: nowrap;
+      }
+      .stat-card > span {
+        font-size: 16px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      /* 环形核心：环与 mix 都相对 .core 绝对定位，环心与中间那张卡中心重合 */
+      .core-ring {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .ring-wrap {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 460px;
+        height: 300px;
+        flex: none;
+      }
+      .ring-svg {
+        display: block;
+        width: 460px;
+        height: 300px;
+      }
+      .ring-outer { fill: none; stroke: rgb(var(--acc-rgb) / 0.45); stroke-width: 1; }
+      .ring-tick { fill: none; stroke: rgb(var(--acc-rgb) / 0.5); stroke-width: 6; stroke-dasharray: 2 10; }
+      .ring-share { fill: none; stroke-width: 22; }
+      .ring-share.is-out { stroke: var(--acc); }
+      .ring-share.is-in { stroke: var(--blue); }
+      .ring-arc { fill: none; stroke: rgb(var(--fg-rgb) / 0.28); stroke-width: 1.5; }
+      .core-center {
+        position: absolute;
+        left: 142px;
+        top: 110px;
+        width: 176px;
+        height: 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        border: 1px solid rgb(var(--acc-rgb) / 0.7);
+        border-radius: 6px;
+        background: rgb(var(--ink-rgb) / 0.82);
+      }
+      .core-center > span {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .core-center > strong {
+        font: 600 40px/1.1 var(--numbers);
+        letter-spacing: -0.01em;
+        color: var(--num-acc);
+        white-space: nowrap;
+      }
+      .core-center > strong em {
+        font: 400 14px/1 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-style: normal;
+        color: var(--muted);
+        margin-left: 4px;
+      }
+      .core-mix {
+        position: absolute;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        flex: none;
+        width: 440px;
+        max-width: none;
+        margin-top: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px 20px;
+      }
+      .mix-rail { grid-column: 1 / -1; grid-row: 2; }
+      .mix-end.is-out { grid-column: 1; grid-row: 1; }
+      .mix-end.is-in { grid-column: 2; grid-row: 1; }
+      .mix-end {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        min-width: 0;
+        font-size: 14px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .mix-end.is-in { justify-content: flex-end; }
+      .mix-end i {
+        flex: none;
+        width: 7px;
+        height: 7px;
+        background: var(--acc);
+        align-self: center;
+      }
+      .mix-end.is-in i { background: var(--blue); }
+      .mix-end b {
+        font: 600 18px/1 var(--numbers);
+        color: var(--num);
+      }
+      .mix-end em {
+        font-style: normal;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .mix-end .pct {
+        font: 600 14px/1 var(--numbers);
+        color: var(--acc);
+      }
+      .mix-end.is-in .pct { color: var(--blue); }
+      .mix-rail {
+        height: 6px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--acc) var(--share), var(--blue) var(--share));
+      }
+
+      /* ══ 县区排名条（右列下） ═══════════════════════════════════ */
+      .county-rank {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-auto-rows: 26px;
+        align-content: start;
+      }
+      .rank-row {
+        display: grid;
+        grid-template-columns: 22px 84px minmax(0, 1fr) 100px;
+        align-items: center;
+        gap: 8px;
+        min-height: 0;
+        padding: 0 4px;
+        border-bottom: 1px dashed rgb(var(--line-rgb) / 0.16);
+        cursor: pointer;
+      }
+      .rank-row:last-child { border-bottom: 0; }
+      .rank-row > .no {
+        font: 600 12px/1 var(--numbers);
+        color: var(--dim);
+        text-align: center;
+      }
+      .rank-row.is-top > .no { color: var(--gold); }
+      .rank-row > .nm {
+        font-size: 16px;
+        color: var(--fg);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .rank-row > .bar {
+        height: 8px;
+        border-radius: 0 4px 4px 0;
+        background: linear-gradient(90deg, rgb(var(--acc-rgb) / 0.55), rgb(var(--acc-rgb) / 0.95));
+      }
+      .rank-row > .val {
+        font: 600 18px/1 var(--numbers);
+        color: var(--num);
+        text-align: right;
+        white-space: nowrap;
+      }
+      .rank-row > .val em {
+        font: 400 14px/1 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-style: normal;
+        color: var(--muted);
+        margin-left: 3px;
+      }
+      .rank-row:hover { background: rgb(var(--acc-rgb) / 0.06); }
+      .rank-row[aria-selected="true"] {
+        background: rgb(var(--acc-rgb) / 0.12);
+        box-shadow: inset 3px 0 0 var(--acc);
+      }
+      .rank-row[aria-selected="true"] > .nm { color: var(--head); }
+      .rank-row[aria-selected="true"] > .bar { background: var(--acc); }
+      .rank-row[aria-selected="true"]:hover { background: rgb(var(--acc-rgb) / 0.16); }
+      .county-rank:focus-visible .rank-row.is-active {
+        outline: 2px solid rgb(var(--acc-soft-rgb));
+        outline-offset: -2px;
+      }
+
+      /* ══ A 行：13 县区表 1040 | 14 | 选中详情 802 ═══════════════ */
+      .row-a {
+        min-height: 0;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 1040px minmax(0, 1fr);
+        gap: 14px;
+      }
+      .county-tables {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      /* 两张表之间的 1px 竖分隔线（与面板描边同族） */
+      .county-tables::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        margin-left: -0.5px;
+        background: rgb(var(--line-rgb) / 0.5);
+        pointer-events: none;
+      }
+      .ct-col {
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .ct-count {
+        flex: none;
+        height: 12px;
+        margin-bottom: 4px;
+        font: 400 12px/12px var(--numbers);
+        color: var(--dim);
+        text-align: right;
+      }
+      .county-table {
+        width: 100%;
+        box-sizing: border-box;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-size: 16px;
+      }
+      .county-table caption { text-align: left; }
+      .county-table th {
+        height: 22px;
+        padding: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted);
+        text-align: right;
+        border-bottom: 1px solid rgb(var(--acc-rgb) / 0.28);
+        white-space: nowrap;
+      }
+      .county-table th:first-child { text-align: left; }
+      /* 右表表头整体弱化：颜色降一档、不加粗，避免读成一张 10 列宽表 */
+      .county-tables > .ct-col:nth-child(2) .county-table th {
+        font-weight: 400;
+        color: rgb(var(--muted-rgb) / 0.55);
+        border-bottom-color: rgb(var(--acc-rgb) / 0.14);
+      }
+      .county-table td {
+        height: 22px;
+        padding: 0;
+        text-align: right;
+        font-family: var(--numbers);
+        color: var(--fg);
+        border-bottom: 1px dashed rgb(var(--line-rgb) / 0.16);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        /* 16px 继承 1.5 行高会变 24px，把 7 行推到 175px；显式锁 20px */
+        line-height: 20px;
+      }
+      .county-table td:first-child {
+        text-align: left;
+        font-family: inherit;
+      }
+      .county-table tbody tr { cursor: pointer; }
+      .county-table tbody tr:hover { background: rgb(var(--acc-rgb) / 0.06); }
+      .county-table tbody tr[aria-selected="true"] {
+        background: rgb(var(--acc-rgb) / 0.12);
+        box-shadow: inset 3px 0 0 var(--acc);
+      }
+      .county-table tbody tr[aria-selected="true"] td { color: var(--head); }
+      .county-table tbody tr[aria-selected="true"]:hover { background: rgb(var(--acc-rgb) / 0.16); }
+      .county-table tbody tr:focus-visible {
+        outline: 2px solid rgb(var(--acc-soft-rgb));
+        outline-offset: -2px;
+      }
+      .positive { color: var(--green); }
+      .negative { color: var(--red); }
+
+      /* 选中县区详情 */
+      .county-detail-body {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 24px;
+      }
+      .county-detail-body h3 {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--head);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+      .cd-items {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .cd-item {
+        min-width: 0;
+        padding-left: 14px;
+        border-left: 1px solid rgb(var(--acc-rgb) / 0.28);
+      }
+      .cd-item > small {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .cd-item > strong {
+        display: block;
+        margin-top: 4px;
+        font: 600 32px/1.1 var(--numbers);
+        color: var(--num);
+        white-space: nowrap;
+      }
+      .cd-item.is-primary > strong { color: var(--num-acc); }
+
+      /* ══ B 行：3 个切角专题入口（609 × 84） ══════════════════════ */
+      .ports {
+        min-height: 0;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .port-cut { --ca: 0px; --cb: 22px; display: block; text-decoration: none; color: inherit; }
+      .port-cut > .cut-body {
+        display: grid;
+        grid-template-columns: 132px minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 16px;
+        padding: 0 26px 0 24px;
+      }
+      .port-art {
+        position: relative;
+        width: 132px;
+        height: 64px;
+        overflow: hidden;
+        background: rgb(var(--ink-rgb) / 0.6);
+        clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      }
+      .port-art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .port-text { min-width: 0; }
+      .port-text strong {
+        display: block;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--head);
+        white-space: nowrap;
+      }
+      .port-text small {
+        display: block;
+        margin-top: 4px;
+        font-size: 14px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .port-num {
+        font: 600 24px/1 var(--numbers);
+        color: rgb(var(--acc-rgb) / 0.3);
+      }
+      .port-arrow {
+        font-size: 18px;
+        line-height: 1;
+        color: var(--acc);
+        transition: transform 0.2s var(--ease);
+      }
+      .port-cut { transition: transform 0.2s var(--ease); }
+      .port-cut:hover .port-arrow,
+      .port-cut:focus-visible .port-arrow { transform: translateX(4px); }
+      .port-cut:active { transform: translateY(1px); }
+
+      /* ══ C 主题覆盖段 ════════════════════════════════════════════
+         本方案不引 themes.css，无 .panel 四角折线冲突；这里只调本方案自己的形状 */
+      [data-theme="c"] .panel-cut > .cut-bg::before,
+      [data-theme="c"] .port-cut > .cut-bg::before {
+        background: rgb(var(--acc-rgb) / 0.34);
+      }
+      [data-theme="c"] .panel-cut > .cut-bg::after,
+      [data-theme="c"] .port-cut > .cut-bg::after {
+        background: linear-gradient(180deg, rgb(var(--panel-rgb) / 0.72), rgb(var(--panel-deep-rgb) / 0.82));
+      }
+      [data-theme="c"] .stat-card {
+        background: linear-gradient(180deg, rgb(var(--panel-rgb) / 0.78), rgb(var(--panel-deep-rgb) / 0.52));
+      }
+      [data-theme="c"] .panel-cut.has-glow > .glow-line {
+        background: linear-gradient(90deg, rgb(var(--acc-rgb) / 0.82), rgb(var(--acc-rgb) / 0.3));
+      }
+
+      /* ══ 动效：沿用 motion.css 的 keyframes ══════════════════════ */
+      @keyframes page-enter {
+        from { opacity: 0; transform: translate3d(0, 14px, 0); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes panel-enter {
+        from { opacity: 0; transform: translate3d(0, 20px, 0); filter: blur(6px); }
+        to { opacity: 1; transform: none; filter: blur(0); }
+      }
+      @keyframes rail-grow {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes row-enter {
+        from { opacity: 0; transform: translate3d(-8px, 0, 0); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes value-swap {
+        0% { opacity: 0.25; transform: translate3d(0, 6px, 0); }
+        100% { opacity: 1; transform: none; }
+      }
+
+      #content > * { animation: page-enter 0.5s var(--ease) both; }
+      .anim-panel {
+        animation: panel-enter 0.62s var(--ease) both;
+        animation-delay: calc(var(--enter-i, 0) * 60ms + 60ms);
+      }
+      [data-counting] { animation: value-swap 0.35s var(--ease) both; }
+      .rank-row > .bar,
+      .mix-rail {
+        transform-origin: left center;
+        animation: rail-grow 0.9s var(--ease) both;
+        animation-delay: calc(var(--enter-i, 0) * 60ms + 320ms);
+      }
+      .county-table tbody tr,
+      .metric-row,
+      .metric-cell {
+        animation: row-enter 0.45s var(--ease) both;
+        animation-delay: calc(var(--row-i, 0) * 28ms + 200ms);
+      }
+      /* 软模式：抑制入场，只滚数字 */
+      #content.is-soft *,
+      #content.is-soft *::before,
+      #content.is-soft *::after { animation: none !important; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.001ms !important;
+          animation-delay: 0ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+        #content > *,
+        .anim-panel,
+        .rank-row > .bar,
+        .mix-rail,
+        .county-table tbody tr,
+        .metric-row,
+        .metric-cell,
+        [data-counting] { animation: none !important; }
+        .port-arrow, .port-cut { transition: none !important; }
+      }
+
+      /* ══ 窄屏 T1：601–1000px ════════════════════════════════════ */
+      @media (max-width: 1000px) {
+        body { display: block; overflow: auto; }
+        #screen {
+          position: relative;
+          inset: auto;
+          width: 100%;
+          height: auto;
+          min-height: 100dvh;
+          transform: none;
+          grid-template-rows: auto minmax(0, 1fr) auto;
+          gap: 14px;
+          padding: 0 16px;
+        }
+        .ov-title {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 10px;
+          padding-block: 12px 6px;
+        }
+        .ov-wings { display: none; }
+        .ov-plate { width: 100%; height: 56px; }
+        .ov-plate::before { clip-path: none; }
+        .ov-plate::after { inset: 1px; clip-path: none; }
+        .ov-plate h1 { font-size: 24px; letter-spacing: 0.08em; }
+        .ov-switch {
+          position: static;
+          transform: none;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .seg { height: 44px; }
+        .seg button { height: 40px; padding: 0 20px; }
+
+        #content { grid-template-rows: auto; gap: 14px; }
+        .main { grid-template-columns: minmax(0, 1fr); }
+        .core { order: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; gap: 12px; }
+        /* 环形核心排第一；6 张卡合并成一个 2 列 × 3 行网格 */
+        .core-ring { grid-column: 1 / -1; order: -1; }
+        .card-col { display: contents; }
+        .col-left { order: 2; grid-template-rows: auto; }
+        .col-right { order: 3; grid-template-rows: auto; }
+        .stat-card { height: 96px; justify-content: flex-end; padding-bottom: 10px; gap: 2px; }
+        /* 窄屏：6 张卡合并成 2 列 × 3 行后，用卡左上角的模块小标签保住分组 */
+        .stat-card::before {
+          content: attr(data-module);
+          position: absolute;
+          left: 18px;
+          top: 8px;
+          font-size: 12px;
+          line-height: 1;
+          color: var(--dim);
+          white-space: nowrap;
+        }
+        .stat-card > strong { font-size: 26px; }
+        .metric-list { grid-auto-rows: 48px; }
+        .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 56px; }
+        .metric-cell > strong { font-size: 22px; }
+        .county-rank { grid-auto-rows: 36px; }
+        .rank-row > .bar { height: 10px; }
+        .ring-wrap {
+          position: relative;
+          top: auto;
+          left: auto;
+          transform: none;
+          width: min(460px, 100%);
+          height: auto;
+          aspect-ratio: 460 / 300;
+        }
+        .ring-svg { width: 100%; height: 100%; }
+        .core-center { left: 30.9%; top: 36.7%; width: 38.3%; height: 26.7%; }
+        .core-center > strong { font-size: 32px; }
+        .core-mix {
+          position: static;
+          transform: none;
+          width: 100%;
+          max-width: 470px;
+          margin: 18px auto 0;
+        }
+
+        .row-a { grid-template-columns: minmax(0, 1fr); }
+        .row-a > .panel-cut:nth-child(2) { order: -1; }
+        .county-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .county-table th { height: 38px; }
+        .county-table td { height: 36px; }
+        /* T1 入口改单列：3 列时每张只有约 236px，扣掉 112px 缩略图 + 箭头 + 编号后
+           文字列只剩约 34px，「陆地港非贸业务」22px 需 154px，放不下。单列后每张 736px。 */
+        .ports { grid-template-columns: minmax(0, 1fr); }
+        .port-cut > .cut-body { grid-template-columns: 112px minmax(0, 1fr) auto auto; gap: 16px; padding: 0 26px 0 24px; }
+        .port-art { width: 112px; height: 56px; }
+        .ports .port-cut { height: 76px; }
+        footer { flex-wrap: wrap; gap: 0 14px; padding-block: 8px; }
+        .anim-panel { animation-delay: 0ms; }
+      }
+
+      /* ══ 窄屏 T2：≤600px ════════════════════════════════════════ */
+      @media (max-width: 600px) {
+        .ov-plate h1 { font-size: 22px; }
+        footer { white-space: normal; }
+        footer span { min-width: 0; overflow-wrap: anywhere; }
+        .ov-switch { flex-direction: column; align-items: stretch; }
+        .seg { width: 100%; }
+        .seg button { flex: 1; padding: 0 8px; font-size: 14px; }
+        .card-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .stat-card { height: 88px; }
+        .stat-card > strong { font-size: 24px; }        .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 56px; }
+        .metric-cell > strong { font-size: 24px; }
+        .county-rank { grid-auto-rows: 44px; }
+        .rank-row > .bar { height: 12px; }
+        .core-center > strong { font-size: 30px; }
+        .core-mix { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+        .mix-end.is-out { grid-column: 1; grid-row: 1; }
+        .mix-end.is-in { grid-column: 1; grid-row: 2; justify-content: flex-start; }
+        .mix-rail { grid-column: 1; grid-row: 3; }
+        .county-tables { grid-template-columns: minmax(0, 1fr); }
+        .county-tables::before { display: none; }
+        .county-table th,
+        .county-table td { height: 44px; font-size: 15px; }
+        .county-table .col-out,
+        .county-table .col-in { display: none; }
+        .county-table col:nth-child(1) { width: 34% !important; }
+        .county-table col:nth-child(2) { width: 33% !important; }
+        .county-table col:nth-child(3) { width: 33% !important; }
+        .county-table col:nth-child(n + 4) { width: 0 !important; }
+        .cd-items { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+        .county-detail-body { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        .ports { grid-template-columns: minmax(0, 1fr); }
+        .ports .port-cut { height: 72px; }
+        .port-cut > .cut-body { grid-template-columns: 104px minmax(0, 1fr) auto auto; padding: 0 18px; }
+        .port-art { width: 104px; height: 52px; }
+        .port-text strong { font-size: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="screen">
+      <header class="ov-title">
+        <p class="ov-brand"><i aria-hidden="true"></i>静态业务总览</p>
+        <div class="ov-plate"><h1>泉州海关业务运行监控中心</h1></div>
+        <svg class="ov-wings" viewBox="0 0 1856 64" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ov-wing-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1856" y2="0">
+              <stop offset="0" style="stop-color: rgb(var(--acc-rgb)); stop-opacity: 0.05" />
+              <stop offset="0.33" style="stop-color: rgb(var(--acc-rgb)); stop-opacity: 0.9" />
+              <stop offset="0.67" style="stop-color: rgb(var(--acc-rgb)); stop-opacity: 0.9" />
+              <stop offset="1" style="stop-color: rgb(var(--acc-rgb)); stop-opacity: 0.05" />
+            </linearGradient>
+          </defs>
+          <path d="M0 44 H621.6 L633.6 32" />
+          <path d="M1856 44 H1234.4 L1222.4 32" />
+        </svg>
+        <div class="ov-switch">
+          <button type="button" id="theme" title="切换视觉版本（A 现状深海蓝 / C 政务标准大屏）" aria-label="切换视觉版本">A</button>
+          <div class="seg" role="group" aria-label="统计周期">
+            <button type="button" data-period="0" aria-pressed="true">1 至 10 月累计</button>
+            <button type="button" data-period="1" aria-pressed="false">10 月当月</button>
+          </div>
+          <div class="seg" role="group" aria-label="排版方案">
+            <button type="button" data-scheme="base" aria-pressed="false"><i class="ico ico-base" aria-hidden="true"></i>当前版</button>
+            <button type="button" data-scheme="one" aria-pressed="true"><i class="ico ico-cut" aria-hidden="true"></i>方案一</button>
+            <button type="button" data-scheme="two" aria-pressed="false"><i class="ico ico-round" aria-hidden="true"></i>方案二</button>
+          </div>
+        </div>
+      </header>
+      <div id="content"></div>
+      <footer><span>泉州海关业务运行监控中心</span><span id="source"></span></footer>
+    </main>
+    <p class="sr-only" aria-live="polite" id="ov-live"></p>
+
+    <script src="../assets/data.js"></script>
+    <script src="../assets/overview-demo.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        const $ = (s, root = document) => root.querySelector(s);
+        const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+
+        /* ── 配置项：专题入口地址（专题页只存在于 index.html） ─── */
+        const PORT_URLS = {
+          petro: "../index.html?from=one#petro",
+          land: "../index.html?from=one#land",
+          air: "../index.html?from=one#air",
+        };
+        const SCHEME_URLS = {
+          base: "../index.html",
+          one: "./方案一_切角梯形.html",
+          two: "./方案二_错列网格.html",
+        };
+
+        const ports = {
+          petro: ["惠安石化", "船舶、货运与码头作业"],
+          land: ["陆地港非贸业务", "进境快件流向与监管作业"],
+          air: ["空港旅检", "旅客、航班与行李查验"],
+        };
+
+        let period = 0;
+        try {
+          const saved = localStorage.getItem("qz-period");
+          if (saved === "0" || saved === "1") period = Number(saved);
+        } catch { /* 无痕模式读不到则用累计 */ }
+        let selected = "晋江市";
+
+        const rows = source.rows.slice(0, 13);
+        const city = source.rows[13];
+        const periods = ["1 至 10 月累计", "10 月当月"];
+
+        /* ── 数值格式化（沿用 screen.js） ───────────────────────── */
+        const num = (n, d = 2) =>
+          n == null
+            ? "—"
+            : n.toLocaleString("zh-CN", {
+                minimumFractionDigits: d,
+                maximumFractionDigits: d,
+              });
+        const tradeIndex = () => (period === 1 ? 3 : 1);
+        const get = (row, col) => num(row[col]);
+        const change = (row, col) => {
+          const amount = row[col];
+          if (amount == null) return "—";
+          return `<span class="${amount >= 0 ? "positive" : "negative"}">${amount > 0 ? "+" : ""}${num(amount)}%</span>`;
+        };
+        const sortedRows = () => {
+          const index = tradeIndex();
+          return [...rows].sort((a, b) => b[index] - a[index]);
+        };
+
+        /* ── 动效引擎（搬自 motion.js） ─────────────────────────── */
+        const motion = (() => {
+          const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+          function stagger(root) {
+            $$(".anim-panel", root).forEach((node, index) => {
+              node.style.setProperty("--enter-i", Math.min(index, 14));
+              $$("tbody tr, .metric-row, .metric-cell", node).forEach((row, rowIndex) => {
+                row.style.setProperty("--row-i", Math.min(rowIndex, 16));
+              });
+            });
+          }
+
+          const pattern = /-?[\d,]*\.?\d+/;
+          function parse(text) {
+            const match = text.match(pattern);
+            if (!match) return null;
+            const raw = match[0];
+            const value = Number(raw.replace(/,/g, ""));
+            if (!Number.isFinite(value) || value === 0) return null;
+            return {
+              value,
+              decimals: (raw.split(".")[1] || "").length,
+              grouped: raw.includes(","),
+              start: match.index,
+              end: match.index + raw.length,
+            };
+          }
+          function format(n, info) {
+            const fixed = n.toFixed(info.decimals);
+            if (!info.grouped) return fixed;
+            const [int, dec] = fixed.split(".");
+            const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            return dec ? `${grouped}.${dec}` : grouped;
+          }
+
+          const jobs = new Set();
+          let looping = false;
+          function tick(now) {
+            for (const job of jobs) {
+              if (now < job.t0) continue;
+              if (!job.started) {
+                job.started = true;
+                job.owner.setAttribute("data-counting", "");
+              }
+              const p = Math.min(1, (now - job.t0) / job.duration);
+              if (p < 1) {
+                job.node.data =
+                  job.original.slice(0, job.info.start) +
+                  format(job.info.value * easeOut(p), job.info) +
+                  job.original.slice(job.info.end);
+                continue;
+              }
+              job.node.data = job.original;
+              job.owner.removeAttribute("data-counting");
+              jobs.delete(job);
+            }
+            if (jobs.size) requestAnimationFrame(tick);
+            else looping = false;
+          }
+          function schedule(job) {
+            jobs.add(job);
+            if (!looping) {
+              looping = true;
+              requestAnimationFrame(tick);
+            }
+          }
+
+          function countNumbers(root = document) {
+            if (reduced) return;
+            $$("[data-count]", root).forEach((owner) => {
+              const node = owner.firstChild;
+              if (!node || node.nodeType !== Node.TEXT_NODE) return;
+              if (owner.dataset.counted) return;
+              const original = node.data;
+              const info = parse(original);
+              if (!info) return;
+              owner.dataset.counted = "1";
+              const index = Number(
+                owner.closest("[style*='--enter-i']")?.style.getPropertyValue("--enter-i") || 0
+              );
+              const narrow = matchMedia("(max-width: 1000px)").matches;
+              schedule({
+                node, owner, original, info,
+                duration: narrow ? 600 : 900,
+                t0: performance.now() + 160 + (narrow ? 0 : index * 60),
+                started: false,
+              });
+            });
+          }
+
+          function enter(root = document) {
+            stagger(root);
+            countNumbers(root);
+          }
+          function leave(content) {
+            if (reduced) return Promise.resolve();
+            content.classList.add("is-leaving");
+            return new Promise((resolve) => setTimeout(resolve, 170));
+          }
+          return { enter, leave, stagger, countNumbers, reduced };
+        })();
+
+        /* ── 画布自适应（搬自 viewport.js） ─────────────────────── */
+        const narrow = matchMedia("(max-width: 1000px)");
+        function sizeStage() {
+          const stage = document.documentElement.style;
+          const width = document.documentElement.clientWidth;
+          const height = document.documentElement.clientHeight;
+          const ratio = Math.min(2.2, Math.max(1.6, width / height));
+          const stageHeight = 1920 / ratio;
+          stage.setProperty("--stage-h", `${stageHeight}px`);
+          stage.setProperty("--scale", narrow.matches ? 1 : Math.min(width / 1920, height / stageHeight));
+        }
+
+        /* ── 片段 ──────────────────────────────────────────────── */
+        const secTitle = (title, aside = "") =>
+          `<div class="sec-title"><h3>${title}</h3><small>${aside}</small></div>`;
+
+        const panel = (cls, title, aside, body, glow = false) =>
+          `<section class="cut panel-cut ${cls} ${glow ? "has-glow" : ""}" data-anim="1">` +
+          `<span class="cut-bg" aria-hidden="true"></span>` +
+          (glow ? `<span class="glow-line" aria-hidden="true"></span>` : "") +
+          `<div class="cut-body">${secTitle(title, aside)}${body}</div></section>`;
+
+        const moduleValues = (moduleIndex) => {
+          const [, fields] = overviewDemo[moduleIndex];
+          return fields.map(([label, unit, byPeriod]) => ({
+            label,
+            unit,
+            amount: byPeriod[period],
+            text: num(byPeriod[period], unit === "亿元" ? 2 : 0),
+          }));
+        };
+
+        function leftPanel(moduleIndex, title) {
+          const list = moduleValues(moduleIndex);
+          const body =
+            `<div class="metric-list">` +
+            list
+              .map(
+                (m, i) =>
+                  `<div class="metric-row ${i === 0 ? "is-main" : ""}"><span>${m.label}</span>` +
+                  `<strong data-count>${m.text}<em>${m.unit}</em></strong></div>`
+              )
+              .join("") +
+            `</div>`;
+          return panel("", title, "演示数据", body, true);
+        }
+
+        function travelPanel() {
+          const list = moduleValues(3);
+          const body =
+            `<div class="metric-grid">` +
+            list
+              .map(
+                (m) =>
+                  `<div class="metric-cell"><span>${m.label}</span>` +
+                  `<strong data-count>${m.text}<em>${m.unit}</em></strong></div>`
+              )
+              .join("") +
+            `</div>`;
+          return panel("", "进出境旅客及运输工具", "演示数据", body, false);
+        }
+
+        function statCards(moduleIndex, moduleName) {
+          return moduleValues(moduleIndex)
+            .map(
+              (m) =>
+                `<div class="stat-card" data-module="${moduleName}"><strong data-count>${m.text}<em>${m.unit}</em></strong>` +
+                `<span>${m.label}</span></div>`
+            )
+            .join("");
+        }
+
+        function rankPanel() {
+          const index = tradeIndex();
+          const sorted = sortedRows();
+          const max = sorted[0][index];
+          const body =
+            `<div class="county-rank" role="listbox" tabindex="0" aria-label="13 县区进出口排名，上下方向键选择县区" aria-activedescendant="rank-${selected}">` +
+            sorted
+              .map(
+                (row, i) =>
+                  `<div class="rank-row ${i < 3 ? "is-top" : ""}" role="option" id="rank-${row[0]}" ` +
+                  `aria-selected="${selected === row[0]}" data-county="${row[0]}">` +
+                  `<span class="no">${i + 1}</span><span class="nm">${row[0]}</span>` +
+                  `<span class="bar" style="width:${((100 * row[index]) / max).toFixed(2)}%"></span>` +
+                  `<span class="val">${num(row[index])}</span></div>`
+              )
+              .join("") +
+            `</div>`;
+          return panel("", "县区外贸分布", "进出口总值 · 亿元", body, true);
+        }
+
+        function tableColgroup() {
+          /* 用百分比而不是 px：窄屏下表格随容器收缩，不会横向溢出 */
+          return `<colgroup><col style="width:18%"><col style="width:21%"><col style="width:19%"><col style="width:21%"><col style="width:21%"></colgroup>`;
+        }
+        function tableHead() {
+          return `<thead><tr><th scope="col">县区</th><th scope="col">进出口</th><th scope="col">同比</th>` +
+            `<th scope="col" class="col-out">出口</th><th scope="col" class="col-in">进口</th></tr></thead>`;
+        }
+        function tableRow(row) {
+          const index = tradeIndex();
+          const active = selected === row[0];
+          return `<tr data-county="${row[0]}" tabindex="${active ? 0 : -1}" aria-selected="${active}">` +
+            `<td>${row[0]}</td><td>${get(row, index)}</td><td>${change(row, index + 1)}</td>` +
+            `<td class="col-out">${get(row, index + 4)}</td><td class="col-in">${get(row, index + 8)}</td></tr>`;
+        }
+        function countyTablePanel() {
+          const sorted = sortedRows();
+          const head = sorted.slice(0, 7);
+          const tail = sorted.slice(7);
+          const col = (rowsHtml, count, label) =>
+            `<div class="ct-col"><span class="ct-count" aria-hidden="true">${count}</span>` +
+            `<table class="county-table">${tableColgroup()}` +
+            `<caption class="sr-only">${label}</caption>` +
+            `${tableHead()}<tbody>${rowsHtml}</tbody></table></div>`;
+          const body =
+            `<div class="county-tables">` +
+            col(head.map(tableRow).join(""), "1 / 2", "县区外贸明细（第 1 张，共 2 张），人民币亿元。上下方向键选择县区") +
+            col(tail.map(tableRow).join(""), "2 / 2", "县区外贸明细（第 2 张，共 2 张），人民币亿元。上下方向键选择县区") +
+            `</div>`;
+          return panel("", "县区外贸明细", "人民币 · 亿元", body, true);
+        }
+
+        function countyDetail(row) {
+          const index = tradeIndex();
+          return (
+            `<h3>${row[0]}</h3><div class="cd-items">` +
+            ["进出口", "出口", "进口"]
+              .map((name, i) => {
+                const col = index + 4 * i;
+                return (
+                  `<div class="cd-item ${i === 0 ? "is-primary" : ""}">` +
+                  `<small><span>${name}</span>${change(row, col + 1)}</small>` +
+                  `<strong data-count>${get(row, col)}<em>亿元</em></strong></div>`
+                );
+              })
+              .join("") +
+            `</div>`
+          );
+        }
+        function countyDetailPanel() {
+          const row = rows.find((r) => r[0] === selected);
+          return panel(
+            "",
+            "选中县区",
+            "点击排名条或表格行切换",
+            `<div class="county-detail-body">${countyDetail(row)}</div>`,
+            true
+          );
+        }
+
+        function coreBlock() {
+          const index = tradeIndex();
+          const total = city[index];
+          const out = city[index + 4];
+          const inn = city[index + 8];
+          const share = total ? (100 * out) / total : 0;
+          const C = 2 * Math.PI * 108;
+          const l1 = Math.max(0, (C * share) / 100 - 1.5);
+          const l2 = Math.max(0, (C * (100 - share)) / 100 - 1.5);
+          const label =
+            `进出口总值 ${num(total)} 亿元，出口 ${num(out)} 亿元占比 ${num(share, 1)}%，` +
+            `进口 ${num(inn)} 亿元占比 ${num(100 - share, 1)}%`;
+          return (
+            `<div class="core-ring" role="img" aria-label="${label}">` +
+            `<div class="ring-wrap">` +
+            `<svg class="ring-svg" viewBox="0 0 460 300" aria-hidden="true">` +
+            `<circle class="ring-outer" cx="230" cy="150" r="150"/>` +
+            `<circle class="ring-tick" cx="230" cy="150" r="132"/>` +
+            `<circle class="ring-share is-out" cx="230" cy="150" r="108" transform="rotate(-90 230 150)" ` +
+            `stroke-dasharray="${l1.toFixed(2)} ${(C - l1).toFixed(2)}" stroke-dashoffset="-1.5"/>` +
+            `<circle class="ring-share is-in" cx="230" cy="150" r="108" transform="rotate(-90 230 150)" ` +
+            `stroke-dasharray="${l2.toFixed(2)} ${(C - l2).toFixed(2)}" stroke-dashoffset="${(-(l1 + 4.5)).toFixed(2)}"/>` +
+            `<path class="ring-arc" d="M68.9 49.3 A190 190 0 0 0 68.9 250.7"/>` +
+            `<path class="ring-arc" d="M391.1 49.3 A190 190 0 0 1 391.1 250.7"/>` +
+            `</svg>` +
+            `<div class="core-center"><span>进出口总值</span>` +
+            `<strong data-count>${num(total)}<em>亿元</em></strong></div>` +
+            `</div>` +
+            `<div class="core-mix">` +
+            `<span class="mix-end is-out"><i aria-hidden="true"></i>出口<b data-count>${num(out)}</b><em>亿元</em>` +
+            `<span class="pct">${num(share, 1)}%</span></span>` +
+            `<div class="mix-rail" style="--share:${share.toFixed(2)}%"></div>` +
+            `<span class="mix-end is-in"><i aria-hidden="true"></i>进口<b data-count>${num(inn)}</b><em>亿元</em>` +
+            `<span class="pct">${num(100 - share, 1)}%</span></span>` +
+            `</div></div>`
+          );
+        }
+
+        function portCards() {
+          return Object.entries(ports)
+            .map(
+              ([id, [title, subtitle]], i) =>
+                `<a class="cut port-cut" href="${PORT_URLS[id]}" data-port="${id}" data-anim="1">` +
+                `<span class="cut-bg" aria-hidden="true"></span>` +
+                `<div class="cut-body">` +
+                `<span class="port-art" aria-hidden="true"><img src="../assets/${id}-preview.jpg" alt=""></span>` +
+                `<span class="port-text"><strong>${title}</strong><small>${subtitle}</small></span>` +
+                `<span class="port-num" aria-hidden="true">0${i + 1}</span>` +
+                `<span class="port-arrow" aria-hidden="true">›</span>` +
+                `</div></a>`
+            )
+            .join("");
+        }
+
+        /* ── 渲染 ──────────────────────────────────────────────── */
+        function render() {
+          const content = $("#content");
+          content.classList.remove("is-leaving");
+          content.innerHTML =
+            `<div class="main">` +
+            `<div class="col col-left">${leftPanel(0, "税收入库")}${leftPanel(1, "加贸保税")}</div>` +
+            `<div class="core" data-anim="1">` +
+            `<div class="card-col">${statCards(2, "新兴业态")}</div>` +
+            coreBlock() +
+            `<div class="card-col">${statCards(4, "报关单位备案")}</div>` +
+            `</div>` +
+            `<div class="col col-right">${travelPanel()}${rankPanel()}</div>` +
+            `</div>` +
+            `<div class="row-a">${countyTablePanel()}${countyDetailPanel()}</div>` +
+            `<nav class="ports" aria-label="业务专题">${portCards()}</nav>`;
+
+          $$("[data-anim]", content).forEach((el) => el.classList.add("anim-panel"));
+          $("#source").textContent =
+            "外贸数据：泉州市 13 县区外贸数据表 · 左侧业务数据：方案 7 演示数据";
+        }
+
+        /* ── 县区选择 ──────────────────────────────────────────── */
+        function announce(text) {
+          const live = $("#ov-live");
+          if (live) live.textContent = text;
+        }
+
+        function syncCounty() {
+          const row = rows.find((r) => r[0] === selected);
+          $$("[data-county]").forEach((el) => {
+            const active = el.dataset.county === selected;
+            el.setAttribute("aria-selected", String(active));
+            el.classList.toggle("is-active", active);
+            /* roving tabindex：只有表格行占 Tab 站；排名条由 role=listbox 容器持有焦点 */
+            if (el.matches("tr")) el.setAttribute("tabindex", active ? "0" : "-1");
+          });
+          const rank = $(".county-rank");
+          if (rank) rank.setAttribute("aria-activedescendant", `rank-${selected}`);
+          const body = $(".county-detail-body");
+          if (body && row) {
+            body.innerHTML = countyDetail(row);
+            body.querySelectorAll("[data-count]").forEach((el) => el.removeAttribute("data-counted"));
+            motion.countNumbers(body);
+          }
+        }
+
+        function selectCounty(name) {
+          if (!rows.some((r) => r[0] === name) || selected === name) return;
+          selected = name;
+          syncCounty();
+        }
+
+        function moveCounty(delta, toEnd) {
+          const order = sortedRows().map((r) => r[0]);
+          let i = order.indexOf(selected);
+          if (toEnd === "home") i = 0;
+          else if (toEnd === "end") i = order.length - 1;
+          else i = (i + delta + order.length) % order.length;
+          const name = order[i];
+          const before = selected;
+          selectCounty(name);
+          if (before === selected) return;
+          const target =
+            $(`.county-table tr[data-county="${name}"]`) || $(`.rank-row[data-county="${name}"]`);
+          target?.scrollIntoView({ block: "nearest" });
+        }
+
+        /* ── 事件 ──────────────────────────────────────────────── */
+        const content = $("#content");
+        /* 切换按钮在标题条里，事件挂在 #screen 上（#content 只装内容区） */
+        const stage = $("#screen");
+
+        stage.addEventListener("click", (event) => {
+          const county = event.target.closest("[data-county]");
+          if (county) {
+            selectCounty(county.dataset.county);
+            return;
+          }
+          const periodBtn = event.target.closest("[data-period]");
+          if (periodBtn) {
+            const next = Number(periodBtn.dataset.period);
+            if (period === next) return;
+            period = next;
+            try { localStorage.setItem("qz-period", String(next)); } catch { /* 写不进去不影响本次会话 */ }
+            render();
+            content.classList.add("is-soft");
+            content.querySelectorAll("[data-count]").forEach((el) => el.removeAttribute("data-counted"));
+            motion.countNumbers(content);
+            /* 切换按钮在标题条里，不会被 render() 重建，这里手动同步 aria-pressed + 焦点 */
+            stage.querySelectorAll("[data-period]").forEach((b) =>
+              b.setAttribute("aria-pressed", String(b === periodBtn))
+            );
+            periodBtn.focus();
+            announce(`已切换到${periods[next]}数据`);
+          }
+        });
+
+        /* roving tabindex：方向键移动并即时选中 */
+        content.addEventListener("keydown", (event) => {
+          const inRank = event.target.closest(".county-rank");
+          const inTable = event.target.closest(".county-table");
+          if (!inRank && !inTable) return;
+          const key = event.key;
+          if (key === "ArrowDown" || key === "ArrowRight") { event.preventDefault(); moveCounty(1); }
+          else if (key === "ArrowUp" || key === "ArrowLeft") { event.preventDefault(); moveCounty(-1); }
+          else if (key === "Home") { event.preventDefault(); moveCounty(0, "home"); }
+          else if (key === "End") { event.preventDefault(); moveCounty(0, "end"); }
+        });
+
+        /* 方案切换：真实跳转（两套方案是独立文件） */
+        document.querySelectorAll("[data-scheme]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const target = SCHEME_URLS[button.dataset.scheme];
+            if (target && button.getAttribute("aria-pressed") !== "true") location.href = target;
+          });
+        });
+
+        /* 主题切换 */
+        const THEMES = ["a", "c"];
+        const THEME_KEY = "qz-theme";
+        const themeButton = $("#theme");
+        function applyTheme(name) {
+          document.documentElement.dataset.theme = name;
+          themeButton.textContent = name.toUpperCase();
+        }
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (THEMES.includes(saved)) applyTheme(saved);
+        } catch { /* 读不到就用默认 A */ }
+        themeButton.addEventListener("click", () => {
+          const now = document.documentElement.dataset.theme;
+          const next = THEMES[(THEMES.indexOf(now) + 1) % THEMES.length];
+          applyTheme(next);
+          try { localStorage.setItem(THEME_KEY, next); } catch { /* 无痕模式写不进去 */ }
+        });
+
+        addEventListener("resize", sizeStage);
+        sizeStage();
+        $$("[data-period]").forEach((b) =>
+          b.setAttribute("aria-pressed", String(Number(b.dataset.period) === period))
+        );
+        render();
+        motion.enter(content);
+      })();
+    </script>
+  </body>
+</html>

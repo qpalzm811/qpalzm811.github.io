@@ -1,0 +1,24 @@
+=== t1 base ===
+脚本返回： {"viewport":[768,1024],"docScrollW":768,"docScrollH":2134,"switchTopRows":[63,61],"switchBox":[16,550],"outOfView":[],"tables":[],"title":"泉州海关业务运行监控中心"}
+已保存 shots/revise/narrow-t1-base.png
+无 console error
+=== t1 one ===
+脚本返回： {"viewport":[768,1024],"docScrollW":768,"docScrollH":2856,"switchTopRows":[117,113],"switchBox":[16,752],"outOfView":[],"tables":[{"scrollW":338,"clientW":338,"parentScrollW":338,"parentClientW":338},{"scrollW":338,"clientW":338,"parentScrollW":338,"parentClientW":338}],"title":"静态业务总览"}
+已保存 shots/revise/narrow-t1-one.png
+无 console error
+=== t1 two ===
+脚本返回： {"viewport":[768,1024],"docScrollW":768,"docScrollH":1211,"switchTopRows":[57,55],"switchBox":[123,752],"outOfView":[],"tables":[{"scrollW":736,"clientW":736,"parentScrollW":736,"parentClientW":736}],"title":"泉州海关业务运行监控中心"}
+已保存 shots/revise/narrow-t1-two.png
+无 console error
+=== t2 base ===
+脚本返回： {"viewport":[390,844],"docScrollW":390,"docScrollH":2226,"switchTopRows":[59,101,149],"switchBox":[16,219],"outOfView":[],"tables":[],"title":"泉州海关业务运行监控中心"}
+已保存 shots/revise/narrow-t2-base.png
+无 console error
+=== t2 one ===
+脚本返回： {"viewport":[390,844],"docScrollW":390,"docScrollH":3672,"switchTopRows":[111,155,209],"switchBox":[16,374],"outOfView":[],"tables":[{"scrollW":310,"clientW":310,"parentScrollW":310,"parentClientW":310},{"scrollW":310,"clientW":310,"parentScrollW":310,"parentClientW":310}],"title":"静态业务总览"}
+已保存 shots/revise/narrow-t2-one.png
+无 console error
+=== t2 two ===
+脚本返回： {"viewport":[390,844],"docScrollW":390,"docScrollH":1140,"switchTopRows":[75,123,177],"switchBox":[16,374],"outOfView":[],"tables":[{"scrollW":358,"clientW":358,"parentScrollW":358,"parentClientW":358}],"title":"泉州海关业务运行监控中心"}
+已保存 shots/revise/narrow-t2-two.png
+无 console error

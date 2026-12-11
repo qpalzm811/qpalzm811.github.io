@@ -1,0 +1,328 @@
+#screen.is-petro {
+  --hud-blue: #88d9f9;
+  --hud-white: #edf8ff;
+  --hud-secondary: #b3c7d8;
+  --hud-amber: #dfad79;
+  --hud-line: #679fc64f;
+  grid-template-rows: 95px minmax(0, 1fr) 38px;
+  padding: 0 34px;
+  gap: 0;
+  background: #091421;
+}
+#screen.is-petro::before {
+  display: none;
+}
+.is-petro .masthead {
+  border: 0;
+  background: linear-gradient(180deg, #0714228f, #07132429 66%, transparent);
+}
+.is-petro .masthead::before {
+  left: 19%;
+  right: 19%;
+  height: 77px;
+  background: linear-gradient(180deg, #4b83b337, #229acc22 80%, #74dcff33);
+  border-top: 1px solid #709fcc93;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    96% 72%,
+    82% 72%,
+    78% 100%,
+    22% 100%,
+    18% 72%,
+    4% 72%
+  );
+}
+.is-petro .masthead::after {
+  left: 16%;
+  right: 16%;
+  top: 76px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #6cb0e862 18%,
+    #b0e3ff 50%,
+    #6cb0e862 82%,
+    transparent
+  );
+  box-shadow: 0 0 14px #78cfff89;
+}
+.is-petro .brand {
+  height: 69px;
+}
+.is-petro .brand .mark {
+  display: none;
+}
+.is-petro .brand h1 {
+  color: #eef9ff;
+  font-size: 39px;
+  text-shadow: 0 0 18px #8cc7ff73;
+}
+.is-petro #back,
+.is-petro #full {
+  border-color: var(--hud-line);
+  background: #10263b8c;
+}
+.is-petro #back,
+.is-petro .tools {
+  bottom: 17px;
+}
+.is-petro footer {
+  border-color: #6498ad38;
+  color: #a3bbc9;
+}
+.is-petro footer span:first-child::before {
+  background: #7fd9f8;
+}
+.detail.petro {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 53px;
+  gap: 0;
+}
+.petro-stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #081929 url("assets/petro-scene.webp") center / cover no-repeat;
+}
+.petro-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.petro-stage::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 71% 55% at 50% -14%, #adcce3f0 0%, #6797c2a6 55%, transparent 100%),
+    linear-gradient(180deg, #132a4352, transparent 34%, transparent 78%, #091524d4 97%);
+}
+.petro-berth {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  pointer-events: none;
+  transform: translate(-50%, 15px);
+  padding: 3px 10px;
+  background: #0a243ad6;
+  color: #e4f8ff;
+  font-size: 15px;
+  white-space: nowrap;
+  border-bottom: 1px solid #74d7fd8c;
+  text-shadow: 0 1px 4px #020c18;
+}
+.petro-berth::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1px;
+  height: 14px;
+  background: #8cdcffbd;
+}
+.petro-berth::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2px);
+  bottom: calc(100% + 13px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b6ecff;
+  box-shadow: 0 0 8px #2fcdff;
+}
+.petro-webgl .petro-berth {
+  display: block;
+}
+.petro-hud {
+  display: grid;
+  grid-template-columns: 395px minmax(0, 1fr) 395px;
+  padding: 24px 0 0;
+  align-items: start;
+  min-height: 0;
+  pointer-events: none;
+}
+.petro-rail {
+  display: grid;
+  min-width: 0;
+  padding: 9px 22px 14px;
+  pointer-events: auto;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(12, 28, 47, var(--panel-opacity)),
+      rgba(9, 23, 40, calc(var(--panel-opacity) * 0.55))
+    ),
+    linear-gradient(180deg, #172d492e, transparent 60%);
+  border-top: 1px solid #7fb4d56b;
+  box-shadow: inset 1px 0 #5c8eae35;
+  backdrop-filter: blur(5px);
+}
+.petro-left {
+  grid-column: 1;
+}
+.petro-right {
+  grid-column: 3;
+  background:
+    linear-gradient(
+      270deg,
+      rgba(12, 28, 47, var(--panel-opacity)),
+      rgba(9, 23, 40, calc(var(--panel-opacity) * 0.55))
+    ),
+    linear-gradient(180deg, #172d492e, transparent 60%);
+  box-shadow: inset -1px 0 #5c8eae35;
+}
+.petro-rail .panel {
+  padding: 0 0 16px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.petro-rail .panel + .panel {
+  border-top: 1px solid var(--hud-line);
+  padding-top: 5px;
+}
+.petro-rail .panel:last-child {
+  padding-bottom: 1px;
+}
+.petro-rail .section-title {
+  min-height: 43px;
+  margin: 0 0 9px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.petro-rail .section-title h2 {
+  gap: 9px;
+  color: var(--hud-white);
+  font-size: 20px;
+}
+.petro-rail .section-title h2::before {
+  clip-path: none;
+  flex-basis: 3px;
+  height: 13px;
+  background: var(--hud-blue);
+}
+.petro-rail .section-title small {
+  color: var(--hud-secondary);
+  font-size: 14px;
+}
+.petro-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 16px;
+}
+.petro-kpis .petro-primary {
+  grid-column: 1 / -1;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hud-line);
+}
+.petro-kpis span {
+  display: block;
+  font-size: 15px;
+  color: var(--hud-secondary);
+}
+.petro-kpis strong {
+  display: block;
+  color: var(--hud-white);
+  font: 600 33px/1.13 var(--numbers);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.petro-kpis .petro-primary strong {
+  font-size: 55px;
+  color: #bdeaff;
+}
+.petro-kpis strong small {
+  color: var(--hud-secondary);
+  font:
+    14px "Microsoft YaHei UI",
+    sans-serif;
+}
+.petro-rail .split,
+.petro-rail .item {
+  font-size: 16px;
+}
+.petro-rail .split b,
+.petro-rail .item b {
+  color: #d0ecff;
+}
+.petro-rail .rail {
+  height: 5px;
+  margin: 5px 0 12px;
+  background: #6596b329;
+}
+.petro-rail .rail i {
+  background: linear-gradient(90deg, #4a86bc, #88dbf6);
+}
+.petro-rail .ring-layout {
+  grid-template-columns: 93px minmax(0, 1fr);
+  gap: 18px;
+  min-height: 111px;
+}
+.petro-rail .ring {
+  width: 89px;
+  height: 89px;
+}
+.petro-rail .item {
+  padding: 8px 0;
+  border-color: #74a5c12b;
+}
+.petro-rail .calendar {
+  gap: 4px;
+}
+.petro-rail .calendar button {
+  min-height: 35px;
+  border: 0;
+  background: #7bb5e115;
+}
+.petro-rail .calendar button.scheduled {
+  box-shadow: inset 0 -1px var(--hud-amber);
+}
+.petro-rail .calendar button[aria-pressed="true"] {
+  background: #7ec9ee45;
+  color: #eefaff;
+  box-shadow: inset 0 -2px #99deff;
+}
+.petro-rail .calendar + .item {
+  margin-top: 13px;
+  min-height: 48px;
+  color: #daf3ff;
+}
+.petro-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--hud-line);
+  color: var(--hud-white);
+  font-size: 16px;
+}
+.petro-controls label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.petro-controls input {
+  width: 138px;
+  accent-color: var(--hud-blue);
+  cursor: pointer;
+}
+.petro-controls output {
+  width: 43px;
+  color: var(--hud-blue);
+  text-align: right;
+  font-family: var(--numbers);
+}
+.petro-site::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--hud-blue);
+  margin-right: 8px;
+}

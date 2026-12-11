@@ -1,0 +1,2039 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="a">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>静态业务总览 · 方案二 错列网格</title>
+    <style>
+      /* ══════════════════════════════════════════════════════════════
+         方案二：错列网格 · 竖排标题 · 胶囊细环
+         自包含：内联全部 CSS / JS，不引 ../screen.css / ../screen.js / ../themes.css
+         形状语言：零描边、零圆角区域 + 1px 细线 / 虚线分层 + 胶囊标签
+         ══════════════════════════════════════════════════════════════ */
+
+      * { box-sizing: border-box; }
+
+      :root {
+        color-scheme: dark;
+
+        --bg-rgb: 5 14 28;
+        --bg-deep-rgb: 3 8 18;
+        --bg-top-rgb: 7 20 38;
+        --fg-rgb: 220 235 248;
+        --muted-rgb: 143 169 195;
+        --dim-rgb: 106 133 162;
+        --head-rgb: 244 249 255;
+
+        --acc-rgb: 47 214 240;
+        --acc-soft-rgb: 127 230 247;
+        --acc-glow-rgb: 126 232 250;
+        --num-rgb: 245 250 255;
+        --num-acc-rgb: 98 226 248;
+        --blue-rgb: 91 140 255;
+        --green-rgb: 79 220 174;
+        --gold-rgb: 240 178 94;
+        --red-rgb: 255 127 140;
+
+        --panel-rgb: 21 46 75;
+        --panel-deep-rgb: 9 21 38;
+        --ink-rgb: 6 20 36;
+
+        --stage-glow-rgb: 28 96 150;
+        --stage-glow2-rgb: 20 66 110;
+        --grid-rgb: 96 170 214;
+
+        --title-shadow-rgb: 83 190 238;
+        --chip-text-rgb: 234 252 255;
+        --vignette-rgb: 2 6 13;
+        --line-rgb: 125 180 220;
+
+        --county-scale-from-rgb: 20 51 80;
+        --county-scale-to-rgb: 26 150 212;
+        --county-fill-rgb: 20 132 184;
+        --county-label-rgb: 230 247 255;
+        --county-stroke-rgb: 11 36 64;
+        --county-hover-rgb: 207 245 255;
+        --county-shadow-rgb: 2 10 23;
+        --county-glow-rgb: 126 200 240;
+        --county-info-rgb: 140 215 245;
+
+        --bg: rgb(var(--bg-rgb));
+        --bg-deep: rgb(var(--bg-deep-rgb));
+        --fg: rgb(var(--fg-rgb));
+        --muted: rgb(var(--muted-rgb));
+        --dim: rgb(var(--dim-rgb));
+        --head: rgb(var(--head-rgb));
+        --acc: rgb(var(--acc-rgb));
+        --acc-soft: rgb(var(--acc-soft-rgb));
+        --num: rgb(var(--num-rgb));
+        --num-acc: rgb(var(--num-acc-rgb));
+        --blue: rgb(var(--blue-rgb));
+        --green: rgb(var(--green-rgb));
+        --gold: rgb(var(--gold-rgb));
+        --red: rgb(var(--red-rgb));
+
+        --line: rgb(var(--line-rgb) / 0.13);
+        --edge: rgb(var(--line-rgb) / 0.2);
+
+        --numbers: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      /* ══ C 版：政务标准大屏 ══ */
+      [data-theme="c"] {
+        --bg-rgb: 10 26 60;
+        --bg-deep-rgb: 6 16 40;
+        --bg-top-rgb: 14 36 80;
+        --fg-rgb: 192 216 240;
+        --muted-rgb: 107 147 184;
+        --dim-rgb: 84 120 158;
+        --head-rgb: 230 247 255;
+
+        --acc-rgb: 0 212 255;
+        --acc-soft-rgb: 128 232 255;
+        --acc-glow-rgb: 0 212 255;
+        --num-rgb: 230 247 255;
+        --num-acc-rgb: 0 212 255;
+        --blue-rgb: 58 123 213;
+        --green-rgb: 0 242 169;
+        --gold-rgb: 255 184 77;
+        --red-rgb: 255 95 95;
+
+        --panel-rgb: 16 40 84;
+        --panel-deep-rgb: 10 26 60;
+        --ink-rgb: 8 20 48;
+
+        --stage-glow-rgb: 0 120 200;
+        --stage-glow2-rgb: 0 80 160;
+        --grid-rgb: 0 180 255;
+
+        --title-shadow-rgb: 0 190 240;
+        --chip-text-rgb: 230 247 255;
+        --vignette-rgb: 4 10 26;
+        --line-rgb: 30 93 143;
+
+        --county-scale-from-rgb: 14 40 86;
+        --county-scale-to-rgb: 0 170 230;
+        --county-fill-rgb: 20 120 190;
+        --county-label-rgb: 230 247 255;
+        --county-stroke-rgb: 8 22 52;
+        --county-hover-rgb: 200 240 255;
+        --county-shadow-rgb: 4 10 26;
+        --county-glow-rgb: 0 190 240;
+        --county-info-rgb: 120 200 240;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        background: var(--bg-deep);
+        color: var(--fg);
+        font: 18px/1.5 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+      }
+      body { display: grid; place-items: center; overflow: hidden; }
+
+      h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
+      button { font: inherit; color: inherit; }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      /* ══ 舞台 ══════════════════════════════════════════════════
+         行 = 标题行 64 | 内容区 1fr | 来源行 30，gap 8×2 = 16
+         → #content = 1080 − 64 − 30 − 16 = 970px                        */
+      #screen {
+        position: fixed;
+        inset: 50% auto auto 50%;
+        width: 1920px;
+        height: var(--stage-h, 1080px);
+        transform: translate(-50%, -50%) scale(var(--scale, 1));
+        padding: 0 32px;
+        display: grid;
+        grid-template-rows: 64px minmax(0, 1fr) 30px;
+        gap: 8px;
+        background:
+          radial-gradient(ellipse 70% 46% at 50% -6%, rgb(var(--stage-glow-rgb) / 0.4), transparent 70%),
+          radial-gradient(ellipse 46% 40% at 88% 108%, rgb(var(--stage-glow2-rgb) / 0.26), transparent 72%),
+          linear-gradient(180deg, rgb(var(--bg-top-rgb)) 0%, var(--bg) 46%, var(--bg-deep) 100%);
+        isolation: isolate;
+        container-type: size;
+        container-name: stage;
+      }
+      #screen::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgb(var(--grid-rgb) / 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgb(var(--grid-rgb) / 0.055) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
+      }
+      #screen::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 120% 100% at 50% 50%,
+          transparent 58%,
+          rgb(var(--vignette-rgb) / 0.5) 100%
+        );
+      }
+
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        color: var(--dim);
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      /* ══ 顶部标题行（单层 64px）：无底板、无装饰线 ═══════════════ */
+      .ov-head {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+        min-height: 0;
+      }
+      .ov-head h1 { flex: none; display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: 0.04em; color: var(--head); white-space: nowrap; }
+      .ov-head h1::before {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--acc);
+        box-shadow: 0 0 10px rgb(var(--acc-rgb) / 0.6);
+      }
+      .ov-sub {
+        flex: none;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--muted);
+        border-left: 1px solid rgb(var(--line-rgb) / 0.3);
+        padding-left: 14px;
+        margin-left: 16px;
+        white-space: nowrap;
+      }
+      .ov-line {
+        flex: 1;
+        min-width: 0;
+        height: 1px;
+        background: linear-gradient(90deg, rgb(var(--line-rgb) / 0.35), transparent);
+      }
+
+      /* ══ 右上角切换组（胶囊风） ══════════════════════════════════ */
+      .ov-switch {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      /* 主题按钮：胶囊，与方案二胶囊语言一致；放在周期组左边 */
+      #theme {
+        flex: none;
+        width: 40px;
+        height: 36px;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: rgb(var(--ink-rgb) / 0.6);
+        color: var(--muted);
+        font: 600 15px var(--numbers);
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: background 0.2s var(--ease), color 0.2s var(--ease);
+      }
+      #theme:hover { background: rgb(var(--acc-rgb) / 0.14); color: rgb(var(--chip-text-rgb)); }
+      #theme:focus-visible { outline: 2px solid rgb(var(--acc-soft-rgb)); outline-offset: 2px; }
+      .seg {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        height: 36px;
+        padding: 3px;
+        border: 0;
+        border-radius: 999px;
+        background: rgb(var(--ink-rgb) / 0.6);
+      }
+      .seg button {
+        height: 30px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 999px;
+        background: none;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background 0.2s var(--ease), color 0.2s var(--ease);
+      }
+      .seg button:hover { background: rgb(var(--acc-rgb) / 0.14); }
+      .seg button[aria-pressed="true"] {
+        background: var(--acc);
+        color: rgb(var(--ink-rgb));
+        font-weight: 600;
+        box-shadow: 0 0 14px rgb(var(--acc-glow-rgb) / 0.4);
+      }
+      .seg button:disabled { opacity: 0.4; cursor: not-allowed; }
+      .seg button:focus-visible,
+      .port-pill:focus-visible {
+        outline: 2px solid rgb(var(--acc-soft-rgb));
+        outline-offset: 2px;
+      }
+      .seg button .ico {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 6px;
+        vertical-align: -1px;
+        background: currentColor;
+      }
+      .ico-cut { clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px); }
+      .ico-round { border-radius: 50%; }
+      .ico-base { border-radius: 2px; opacity: 0.75; }
+
+      /* ══ 内容区：970px ═══════════════════════════════════════════
+         R1 132 | R2 204 | R3 1fr（510）| R4 88，gap 12×3 = 970       */
+      #content {
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: 132px 204px minmax(0, 1fr) 88px;
+        gap: 12px;
+        transition: opacity 0.18s var(--ease-io);
+      }
+      #content.is-leaving { opacity: 0; }
+
+      .grid-row {
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      /* ══ 无框模块区 ════════════════════════════════════════════ */
+      .zone {
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 12px;
+      }
+      /* 竖排标题条右侧的 1px 竖线（通高） */
+      .zone::before {
+        content: "";
+        position: absolute;
+        left: 34px;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: rgb(var(--line-rgb) / 0.3);
+        pointer-events: none;
+      }
+      .zone-title {
+        position: relative;
+        width: 34px;
+        padding: 6px 9px 0;
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.08em;
+        color: var(--head);
+        white-space: nowrap;
+      }
+      /* 标题锚点：3px 宽强调色短竖条 */
+      .zone-title::after {
+        content: "";
+        position: absolute;
+        right: -2px;
+        top: 8px;
+        width: 3px;
+        height: 28px;
+        background: var(--acc);
+      }
+      /* 竖排里的阿拉伯数字：横向合成一个字位（纵中横） */
+      .tcy { text-combine-upright: all; }
+      .zone-body {
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 6px 0;
+      }
+      /* R1 两块：极淡底 + 上下 16px 内边距（金额最大两块需要「重量」） */
+      .zone.is-heavy { background: rgb(var(--panel-rgb) / 0.16); }
+      .zone.is-heavy > .zone-body { padding: 16px 0; }
+      /* 空白改为呼吸空间：指标行 flex 撑满固定行高，2 项块 68px / 3 项块约 45px */
+      .m-row { flex: 1 1 auto; height: auto; min-height: 44px; }
+      .zone.rows-2 .m-row { max-height: 68px; }
+      .zone.rows-3 .m-row { max-height: 46px; }
+
+      /* ══ 主指标（模块第一项） ════════════════════════════════════ */
+      .m-main {
+        flex: none;
+        min-height: 68px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .m-main > span {
+        display: block;
+        font-size: 16px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .m-main > strong {
+        display: block;
+        margin-top: 2px;
+        font: 600 40px/1.05 var(--numbers);
+        letter-spacing: -0.01em;
+        color: var(--num-acc);
+        white-space: nowrap;
+      }
+      .m-main > strong em,
+      .m-row > strong em,
+      .t-row > strong em,
+      .ms-item > strong em {
+        font: 400 14px/1 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-style: normal;
+        color: var(--dim);
+        margin-left: 4px;
+      }
+
+      /* ══ 指标行：flex 撑满所在模块（44–68px） ═══════════════════
+         [载体 44px] [标签 16px] [3px 细条 flex:1] [数值 32px 右对齐]   */
+      .m-row {
+        display: grid;
+        grid-template-columns: 44px 128px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        /* 第二版块内已无「行」，分隔线只有列间 1px 实线，这里不再画 dashed */
+        border-bottom: 0;
+      }
+      .m-row:last-child { border-bottom: 0; }
+      .m-row > .car {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+      }
+      .car-ring svg { display: block; width: 44px; height: 44px; }
+      .car-ring .trk { fill: none; stroke: rgb(var(--line-rgb) / 0.22); stroke-width: 5; }
+      .car-ring .val { fill: none; stroke: var(--acc); stroke-width: 5; stroke-linecap: round; }
+      .car-dot > i,
+      .car-bar > i {
+        display: block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgb(var(--line-rgb) / 0.5);
+      }
+      .car-bar > i { background: var(--acc); }
+      .m-row > .nm {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        font-size: 16px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .tag {
+        flex: none;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: rgb(var(--line-rgb) / 0.14);
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+      }
+      .m-row > .track {
+        height: 3px;
+        border-radius: 99px;
+        background: rgb(var(--line-rgb) / 0.16);
+        overflow: hidden;
+      }
+      .m-row > .track > i {
+        display: block;
+        height: 100%;
+        border-radius: 99px;
+        background: var(--acc);
+      }
+      .m-row > .track.is-empty { background: none; }
+      .m-row > strong {
+        font: 600 32px/1.1 var(--numbers);
+        color: var(--num);
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      /* ══ R3 左：进出口业务 ═════════════════════════════════════ */
+      .t-row {
+        flex: none;
+        height: 62px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+      }
+      .t-row.is-total { height: 74px; }
+      .t-row > span {
+        font-size: 16px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .t-row > strong {
+        font: 600 32px/1.1 var(--numbers);
+        color: var(--num);
+        white-space: nowrap;
+      }
+      .t-row.is-total > strong {
+        font-size: 48px;
+        line-height: 1.05;
+        color: var(--num-acc);
+      }
+      .t-row.is-total > span { font-size: 16px; color: var(--head); }
+      .t-mix { flex: none; margin-top: 10px; }
+      .mix-pill {
+        display: flex;
+        height: 10px;
+        border-radius: 999px;
+        overflow: hidden;
+        gap: 3px;
+      }
+      .mix-pill > i { display: block; height: 100%; }
+      .mix-pill > i.is-out { background: var(--acc); border-radius: 999px 0 0 999px; }
+      .mix-pill > i.is-in { background: var(--blue); border-radius: 0 999px 999px 0; }
+      .mix-tags {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .pill {
+        padding: 3px 10px;
+        border-radius: 999px;
+        font: 600 14px/1.4 var(--numbers);
+        white-space: nowrap;
+      }
+      .pill.is-out { background: rgb(var(--acc-rgb) / 0.16); color: var(--acc-soft); }
+      .pill.is-in { background: rgb(var(--blue-rgb) / 0.16); color: var(--blue); }
+
+      /* ══ R3 中：县区地图 + 选中详情 ════════════════════════════ */
+      .map-zone {
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: center;
+        gap: 24px;
+        padding: 0;
+      }
+      .mapbox {
+        flex: 0 0 310px;
+        min-width: 0;
+        min-height: 0;
+        position: relative;
+      }
+      .mapbox:focus-visible { outline: 2px solid rgb(var(--acc-soft-rgb)); outline-offset: 4px; }
+      .map {
+        display: block;
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 10px 14px rgb(var(--county-shadow-rgb) / 0.9));
+      }
+      .region {
+        stroke: rgb(var(--county-glow-rgb) / 0.55);
+        stroke-width: 1;
+        transition: fill 0.3s var(--ease), stroke 0.3s var(--ease);
+      }
+      .region[data-county] { cursor: pointer; }
+      .region[data-county]:hover,
+      .region.is-preview {
+        fill: rgb(var(--county-fill-rgb)) !important;
+        stroke: rgb(var(--acc-glow-rgb));
+        stroke-width: 2.2;
+      }
+      .region.selected {
+        fill: rgb(var(--county-fill-rgb)) !important;
+        stroke: rgb(var(--acc-glow-rgb));
+        stroke-width: 2.2;
+      }
+      .region.is-preview { stroke-dasharray: 4 3; }
+      .map-label {
+        fill: rgb(var(--county-label-rgb));
+        stroke: rgb(var(--county-stroke-rgb));
+        stroke-width: 2.2;
+        paint-order: stroke;
+        text-anchor: middle;
+        dominant-baseline: central;
+        font: 11px "Microsoft YaHei", sans-serif;
+        pointer-events: none;
+      }
+      .map-side {
+        flex: 0 0 210px;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        padding-left: 20px;
+        /* 列间分隔统一 1px 实线：块内不再混用 dashed */
+        border-left: 1px solid rgb(var(--line-rgb) / 0.3);
+      }
+      .map-side h4 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--head);
+        white-space: nowrap;
+      }
+      .ms-item > small {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        font-size: 14px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .ms-item > strong {
+        display: block;
+        font: 600 32px/1.15 var(--numbers);
+        color: var(--num);
+        white-space: nowrap;
+      }
+      .ms-item.is-primary > strong { color: var(--num-acc); }
+      .chip {
+        padding: 1px 8px;
+        border-radius: 999px;
+        font: 600 14px/1.5 var(--numbers);
+        white-space: nowrap;
+      }
+      .chip.up { background: rgb(var(--green-rgb) / 0.16); color: var(--green); }
+      .chip.down { background: rgb(var(--red-rgb) / 0.16); color: var(--red); }
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 4px;
+        color: var(--dim);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .legend .scale {
+        flex: 1;
+        height: 6px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgb(var(--county-scale-from-rgb)), rgb(var(--county-scale-to-rgb)));
+      }
+
+      /* ══ R3 右：13 县区明细表 ═══════════════════════════════════ */
+      .table-zone { padding: 12px 0; justify-content: flex-start; }
+      .county-table {
+        width: 100%;
+        box-sizing: border-box;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      .county-table caption { text-align: left; }
+      .county-table th {
+        height: 24px;
+        padding: 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--dim);
+        text-align: right;
+        /* 表格内只用 dashed 一种分隔线，表头不再用实线 */
+        border-bottom: 1px dashed rgb(var(--line-rgb) / 0.3);
+        white-space: nowrap;
+      }
+      .county-table th:first-child { text-align: left; }
+      .county-table td {
+        height: 26px;
+        padding: 0;
+        font-size: 16px;
+        font-family: var(--numbers);
+        color: var(--fg);
+        text-align: right;
+        border-bottom: 1px dashed rgb(var(--line-rgb) / 0.12);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        line-height: 20px;
+      }
+      .county-table td:first-child {
+        font-size: 16px;
+        font-family: inherit;
+        text-align: left;
+      }
+      .county-table tbody tr { cursor: pointer; }
+      .county-table tbody tr:hover { background: rgb(var(--acc-rgb) / 0.06); }
+      .county-table tbody tr[aria-selected="true"] {
+        background: rgb(var(--acc-rgb) / 0.1);
+        box-shadow: inset 3px 0 0 var(--acc);
+      }
+      .county-table tbody tr[aria-selected="true"] td { color: var(--head); }
+      .county-table tbody tr[aria-selected="true"]:hover { background: rgb(var(--acc-rgb) / 0.16); }
+      .county-table tbody tr:focus-visible {
+        outline: 2px solid rgb(var(--acc-soft-rgb));
+        outline-offset: -2px;
+      }
+      .positive { color: var(--green); }
+      .negative { color: var(--red); }
+
+      /* ══ R4：3 个胶囊专题入口（611 × 88） ═══════════════════════ */
+      .port-pill {
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr) 36px;
+        align-items: center;
+        gap: 16px;
+        padding: 0 22px 0 12px;
+        border-radius: 44px;
+        background: rgb(var(--panel-rgb) / 0.22);
+        text-decoration: none;
+        color: inherit;
+        transition: background 0.2s var(--ease);
+      }
+      .port-pill:hover { background: rgb(var(--panel-rgb) / 0.38); }
+      .port-pill:active { transform: translateY(1px); }
+      .port-art {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: rgb(var(--ink-rgb) / 0.6);
+      }
+      .port-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .port-text { min-width: 0; }
+      .port-text strong {
+        display: block;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--head);
+        white-space: nowrap;
+      }
+      .port-text small {
+        display: block;
+        margin-top: 3px;
+        font-size: 14px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .port-arrow {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgb(var(--acc-rgb) / 0.16);
+        color: var(--acc);
+        font-size: 18px;
+        line-height: 1;
+        transition: transform 0.2s var(--ease);
+      }
+      .port-pill:hover .port-arrow,
+      .port-pill:focus-visible .port-arrow { transform: translateX(4px); }
+
+      /* ══ 第二轮：块内多列铺开（消掉 label 左 / 数值右 的长条空白） ══
+         T1 单层 N 列 / T2 主跨全宽 + 2 子列 / T2b 2×2
+         列不做卡片、不加底色圆角阴影，只留列间 1px 竖线               */
+      .zone-body { padding: 0; justify-content: stretch; }
+      .zone.is-heavy > .zone-body { padding: 0; }
+      .kpi-cols {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+        /* 必须 stretch：center 会让列收缩到内容高，列间竖线只到内容底、
+           块底再留一排空（上次「二次空白」就是这么来的）。内容靠 .kpi-col
+           的 justify-content 在撑满后的列内垂直居中。 */
+        align-items: stretch;
+        padding: 16px 0;
+      }
+      .kpi-cols > .kpi-col { padding: 0 12px; }
+      .kpi-cols > .kpi-col:first-child { padding-left: 0; }
+      .kpi-cols > .kpi-col + .kpi-col {
+        border-left: 1px solid rgb(var(--line-rgb) / 0.3);
+      }
+      .kpi-stack {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 0;
+      }
+      .kpi-grid2 {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(0, 1fr);
+        padding: 20px 0;
+      }
+      .kpi-subgrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-col {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+      }
+      .kpi-subgrid > .kpi-col { padding: 0 14px; }
+      .kpi-subgrid > .kpi-col:first-child { padding-left: 0; }
+      .kpi-subgrid > .kpi-col + .kpi-col {
+        border-left: 1px solid rgb(var(--line-rgb) / 0.3);
+      }
+      .kpi-grid2 > .kpi-col { padding: 0 14px; }
+      .kpi-grid2 > .kpi-col:nth-child(odd) { padding-left: 0; }
+      .kpi-grid2 > .kpi-col:nth-child(even) {
+        border-left: 1px solid rgb(var(--line-rgb) / 0.3);
+      }
+      .kpi-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        font-size: 16px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .kpi-value {
+        font: 600 32px/1.1 var(--numbers);
+        letter-spacing: -0.01em;
+        color: var(--num);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .kpi-col.is-main .kpi-value { font-size: 40px; color: var(--num-acc); }
+      .kpi-value em {
+        font: 400 14px/1 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-style: normal;
+        color: var(--dim);
+        margin-left: 5px;
+      }
+      .kpi-track {
+        height: 3px;
+        border-radius: 99px;
+        background: rgb(var(--line-rgb) / 0.16);
+        overflow: hidden;
+        margin-top: 2px;
+      }
+      .kpi-track > i {
+        display: block;
+        height: 100%;
+        border-radius: 99px;
+        background: var(--acc);
+      }
+      .kpi-dot {
+        flex: none;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgb(var(--line-rgb) / 0.5);
+      }
+      .kpi-dot.is-on { background: var(--acc); }
+
+      /* ══ R3 进出口业务：300px 细环 + 环下出口/进口两列 ══════════ */
+      .trade-body { padding: 18px 0; justify-content: space-between; }
+      .trade-ring {
+        position: relative;
+        flex: none;
+        width: 300px;
+        height: 300px;
+        margin: 0 auto;
+      }
+      .trade-ring svg { display: block; width: 300px; height: 300px; }
+      .trade-ring .trk {
+        fill: none;
+        stroke: rgb(var(--line-rgb) / 0.18);
+        stroke-width: 16;
+      }
+      .trade-ring .out { fill: none; stroke: var(--acc); stroke-width: 18; }
+      .trade-ring .in { fill: none; stroke: var(--blue); stroke-width: 18; }
+      .trade-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .trade-center > span { font-size: 16px; color: var(--muted); }
+      .trade-center > strong {
+        font: 600 48px/1.05 var(--numbers);
+        color: var(--num-acc);
+        white-space: nowrap;
+      }
+      .trade-center em {
+        font: 400 14px/1 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-style: normal;
+        color: var(--dim);
+        margin-left: 4px;
+      }
+      .trade-lower {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .trade-foot {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .trade-foot > div {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 0 14px;
+      }
+      .trade-foot > div:first-child { padding-left: 0; }
+      .trade-foot > div + div {
+        border-left: 1px solid rgb(var(--line-rgb) / 0.3);
+      }
+      .trade-foot span { font-size: 16px; color: var(--muted); }
+      .trade-foot strong {
+        font: 600 32px/1.1 var(--numbers);
+        color: var(--num);
+        white-space: nowrap;
+      }
+      .trade-foot em {
+        font: 400 14px/1 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        font-style: normal;
+        color: var(--dim);
+        margin-left: 4px;
+      }
+      .trade-mix { width: 100%; }
+
+      /* R3 地图：440×470 + 侧栏 240（第二轮 .zone-body 的 justify-content:stretch
+         会盖掉上面的 center，这里显式写回，否则 440+24+240 会在右边缘留 16px 偏斜） */
+      .map-zone { padding: 20px 0; gap: 24px; justify-content: center; }
+      .mapbox { flex: 0 0 440px; height: 470px; }
+      .map-side { flex: 0 0 240px; }
+
+      /* R3 县区表：行高 34，字号保持 16（.zone-body 的 stretch 会盖掉
+         justify-content，这里写回 center，让 466px 的表在 510px 块里上下居中） */
+      .table-zone { padding: 10px 0; justify-content: center; }
+      .county-table td { height: 34px; line-height: 24px; }
+
+      /* ══ C 主题覆盖段（本方案无 .panel，不引 themes.css） ═══════ */
+      [data-theme="c"] .zone.is-heavy { background: rgb(var(--panel-rgb) / 0.3); }
+      [data-theme="c"] .port-pill { background: rgb(var(--panel-rgb) / 0.4); }
+      [data-theme="c"] .port-pill:hover { background: rgb(var(--panel-rgb) / 0.58); }
+      [data-theme="c"] .seg { background: rgb(var(--ink-rgb) / 0.78); }
+
+      /* ══ 矮舞台（视口宽高比 > 1.92，即 21:9 / 32:9 超宽屏） ══════
+         舞台高由 viewport 逻辑算成 1920 / clamp(宽高比, 1.6, 2.2)，最矮 872px。
+         内容区只剩 762px，R1/R3 的 fr 轨道会被压到内容高度以下、指标行溢进下一行。
+         这里按舞台高度（不是视口宽度）压缩行高与入口高度，1080p / 4K 完全不受影响。 */
+      @container stage (max-height: 1000px) {
+        #content {
+          gap: 10px;
+          grid-template-rows:
+            minmax(0, 240fr) auto minmax(0, 320fr) 76px;
+        }
+        .m-main > strong { font-size: 32px; }
+        .m-row { height: 36px; }
+        .zone.is-heavy .m-row { min-height: 34px; }
+        .t-row { height: 56px; }
+        .t-row.is-total > strong { font-size: 38px; }
+        /* 第二版 R3 是 300px 环 + 440×470 地图，矮舞台 R3 只有 268px，
+           不压会溢出到 footer（实测 12 处越界）。按同一「压缩」契约等比收小；
+           占比条 .t-mix 在矮屏省略，环本身已经表达出口/进口占比。 */
+        .trade-body { padding: 8px 0; }
+        .trade-ring { width: 180px; height: 180px; }
+        .trade-ring svg { width: 180px; height: 180px; }
+        .trade-center > span { font-size: 14px; }
+        .trade-center > strong { font-size: 32px; }
+        .trade-center em { font-size: 12px; }
+        .trade-lower { gap: 4px; }
+        .trade-foot span { font-size: 14px; }
+        .trade-foot strong { font-size: 24px; }
+        .trade-foot em { font-size: 12px; }
+        .t-mix { display: none; }
+        .map-zone { padding: 12px 0; gap: 16px; }
+        .mapbox { flex: 0 0 300px; height: 100%; }
+        .map-side { flex: 0 0 180px; }
+        .map-side h4 { font-size: 16px; }
+        .ms-item > strong { font-size: 24px; }
+        .ms-item > small, .legend { font-size: 12px; }
+        .chip { font-size: 12px; }
+        .table-zone { padding: 6px 0; }
+        /* td 的 height 只是下限，必须同时降字号和 line-height 才压得下去 */
+        .county-table th { height: 18px; font-size: 12px; }
+        .county-table td { height: 16px; font-size: 12px; line-height: 1.2; }
+        .county-table td:first-child { font-size: 12px; }
+        .port-pill { height: 72px; border-radius: 36px; }
+      }
+
+      /* ══ 动效 ══════════════════════════════════════════════════ */
+      @keyframes page-enter {
+        from { opacity: 0; transform: translate3d(0, 14px, 0); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes panel-enter {
+        from { opacity: 0; transform: translate3d(0, 20px, 0); filter: blur(6px); }
+        to { opacity: 1; transform: none; filter: blur(0); }
+      }
+      @keyframes rail-grow {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes row-enter {
+        from { opacity: 0; transform: translate3d(-8px, 0, 0); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes map-settle {
+        from { opacity: 0; transform: scale(1.04); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes value-swap {
+        0% { opacity: 0.25; transform: translate3d(0, 6px, 0); }
+        100% { opacity: 1; transform: none; }
+      }
+
+      #content > * { animation: page-enter 0.5s var(--ease) both; }
+      .anim-panel {
+        animation: panel-enter 0.62s var(--ease) both;
+        animation-delay: calc(var(--enter-i, 0) * 60ms + 60ms);
+      }
+      [data-counting] { animation: value-swap 0.35s var(--ease) both; }
+      .m-row > .track > i,
+      .mix-pill > i {
+        transform-origin: left center;
+        animation: rail-grow 0.9s var(--ease) both;
+        animation-delay: calc(var(--enter-i, 0) * 60ms + 320ms);
+      }
+      .county-table tbody tr,
+      .m-row,
+      .t-row {
+        animation: row-enter 0.45s var(--ease) both;
+        animation-delay: calc(var(--row-i, 0) * 28ms + 200ms);
+      }
+      .map { animation: map-settle 0.9s var(--ease) both; animation-delay: 0.2s; }
+      #content.is-soft *,
+      #content.is-soft *::before,
+      #content.is-soft *::after { animation: none !important; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.001ms !important;
+          animation-delay: 0ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+        #content > *,
+        .anim-panel,
+        .m-row > .track > i,
+        .mix-pill > i,
+        .county-table tbody tr,
+        .m-row,
+        .t-row,
+        .map,
+        [data-counting] { animation: none !important; }
+        .port-arrow, .port-pill { transition: none !important; }
+      }
+
+      /* ══ 窄屏 T1：601–1000px ════════════════════════════════════ */
+      @media (max-width: 1000px) {
+        body { display: block; overflow: auto; }
+        #screen {
+          position: relative;
+          inset: auto;
+          width: 100%;
+          height: auto;
+          min-height: 100dvh;
+          transform: none;
+          /* 中段必须 auto：1fr 在 min-height 舞台上会把 #content 锁在首屏高度，
+             多列模块会溢出到 footer 后面 */
+          grid-template-rows: auto auto auto;
+          gap: 14px;
+          padding: 0 16px;
+          /* size containment 会让 height:auto 的 #screen 按 min-height(100dvh) 定高，
+             多列模块就全部溢出到 footer 后面。窄屏改成 inline-size 容器，
+             高度重新由内容撑开（宽度的 @container 查询也用不到）。 */
+          container-type: inline-size;
+        }
+        .ov-head { flex-wrap: wrap; padding-block: 12px 6px; gap: 10px 14px; }
+        .ov-head h1 { font-size: 26px; }
+        .ov-sub { font-size: 16px; margin-left: 0; padding-left: 12px; }
+        .ov-line { display: none; }
+        .ov-switch { margin-left: auto; flex-wrap: wrap; gap: 10px; }
+        .seg { height: 44px; }
+        .seg button { height: 40px; padding: 0 20px; }
+
+        /* 窄屏：min-height:0 会让 auto 行按 0 收紧，必须按内容高度排 */
+        #content {
+          grid-template-rows: auto;
+          grid-auto-rows: max-content;
+          align-content: start;
+          gap: 14px;
+        }
+        .grid-row {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          grid-auto-rows: max-content;
+          gap: 12px;
+          min-height: auto;
+        }
+        .zone { min-height: auto; }
+        .zone, .port-pill { grid-column: span 6 !important; }
+        /* T1 的 r2 三块各占整行：并排时「新兴业态」只有 3 项，会被同一行高的
+           「进出境旅客及运输工具」拉开约 100px 连续空白，正是要消掉的毛病。 */
+        .grid-row[data-row="r3"] > .zone:nth-child(1),
+        .grid-row[data-row="r3"] > .zone:nth-child(2) { grid-column: span 3 !important; }
+        /* T1 入口改单列：span2 时每张只有约 237px，扣掉 56px 圆形缩略图 + 箭头后
+           文字列只剩约 99px，「陆地港非贸业务」20px 需 140px，放不下。 */
+        .grid-row[data-row="r4"] > .port-pill { grid-column: span 6 !important; }
+
+        /* 竖排标题条改横排 */
+        .zone { grid-template-columns: minmax(0, 1fr); gap: 0; }
+        .zone::before {
+          left: 0;
+          right: 0;
+          top: 30px;
+          bottom: auto;
+          width: auto;
+          height: 1px;
+        }
+        .zone-title {
+          width: auto;
+          height: 30px;
+          padding: 0;
+          writing-mode: horizontal-tb;
+          text-orientation: mixed;
+          display: flex;
+          align-items: center;
+          letter-spacing: 0.06em;
+        }
+        .zone-title::after {
+          right: auto;
+          left: 0;
+          top: auto;
+          bottom: -1px;
+          width: 28px;
+          height: 3px;
+        }
+        .zone-body { padding: 0; }
+        .zone.is-heavy > .zone-body { padding: 0; justify-content: flex-start; }
+        /* 窄屏块内重排：T1 两列 / T2b 两列 */
+        .kpi-cols {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-auto-rows: minmax(88px, auto);
+          padding: 12px 0;
+        }
+        .kpi-cols > .kpi-col:nth-child(odd) {
+          padding-left: 0;
+          border-left: 0;
+        }
+        .kpi-stack, .kpi-grid2 { padding: 12px 0; }
+        .kpi-stack { gap: 16px; }
+        .kpi-grid2 { grid-auto-rows: minmax(88px, auto); }
+        /* 2×2 的主指标在 179px 列里放不下（「1,219,603 人次」约 228px），
+           横跨整行；其余 3 项仍 2 列 */
+        .kpi-grid2 > .kpi-col.is-main { grid-column: 1 / -1; }
+        .trade-body { padding: 12px 0; gap: 16px; }
+        .map-zone { flex-direction: column; justify-content: flex-start; gap: 12px; padding: 12px 0; }
+        .mapbox { flex: none; width: min(100%, 320px); height: 368px; margin: 0 auto; }
+        .map-side {
+          flex: none;
+          width: auto;
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 8px 18px;
+          padding: 10px 0 0;
+          border-left: 0;
+          border-top: 1px solid rgb(var(--line-rgb) / 0.3);
+        }
+        .map-side h4 { width: 100%; }
+        .legend { width: 100%; }
+        .county-table th { height: 38px; font-size: 14px; }
+        .county-table td { height: 36px; font-size: 14px; }
+        .county-table td:first-child { font-size: 15px; }
+        .port-pill { height: 76px; border-radius: 38px; grid-template-columns: 56px minmax(0, 1fr) 32px; }
+        .port-art { width: 56px; height: 56px; }
+        .port-arrow { width: 32px; height: 32px; }
+        footer { flex-wrap: wrap; gap: 0 14px; padding-block: 8px; }
+        .anim-panel { animation-delay: 0ms; }
+      }
+
+      /* ══ 窄屏 T2：≤600px ════════════════════════════════════════ */
+      @media (max-width: 600px) {
+        .ov-head h1 { font-size: 22px; }
+        .ov-sub { font-size: 14px; }
+        footer { white-space: normal; }
+        footer span { min-width: 0; overflow-wrap: anywhere; }
+        .ov-switch { width: 100%; flex-direction: column; align-items: stretch; }
+        #theme { align-self: flex-start; }
+        .seg { width: 100%; }
+        .seg button { flex: 1; padding: 0 8px; font-size: 14px; }
+        .grid-row { grid-template-columns: minmax(0, 1fr); }
+        /* T2：把 4 个 grid-row 摊平，所有块成为 #content 的直接子项，
+           这样 order 才能跨行按业务重要性全局排序 */
+        /* 摊平后 8 个 zone 是 #content 的隐式网格行；min-height:0 会让 auto 行
+           被压到 20px 造成整页重叠，这里显式按内容高度排并顶部对齐 */
+        #content {
+          grid-template-columns: minmax(0, 1fr);
+          grid-auto-rows: max-content;
+          align-content: start;
+        }
+        .zone { min-height: auto; }
+        /* T2：块内全部改单列，避免 40/32px 数值在 179px 列宽里溢出 */
+        .kpi-cols, .kpi-grid2 {
+          grid-template-columns: minmax(0, 1fr);
+          grid-auto-rows: auto;
+        }
+        .kpi-cols > .kpi-col,
+        .kpi-grid2 > .kpi-col {
+          padding-left: 0;
+          border-left: 0;
+        }
+        .kpi-cols > .kpi-col + .kpi-col,
+        .kpi-grid2 > .kpi-col:nth-child(even) { border-left: 0; }
+        .trade-ring { width: 280px; height: 280px; }
+        .trade-ring svg { width: 100%; height: 100%; }
+        .grid-row { display: contents; }
+        .zone, .port-pill,
+        .grid-row[data-row="r2"] > .zone:nth-child(1),
+        .grid-row[data-row="r2"] > .zone:nth-child(2),
+        .grid-row[data-row="r3"] > .zone:nth-child(1),
+        .grid-row[data-row="r3"] > .zone:nth-child(2),
+        .grid-row[data-row="r4"] > .port-pill { grid-column: span 1 !important; }
+        /* 进出口业务 → 税收入库 → 加贸保税 → 旅客运具 → 新兴业态 → 报关备案 → 地图 → 表 → 入口 */
+        .grid-row[data-row="r3"] > .zone:nth-child(1) { order: 1; }
+        .grid-row[data-row="r1"] > .zone:nth-child(1) { order: 2; }
+        .grid-row[data-row="r1"] > .zone:nth-child(2) { order: 3; }
+        .grid-row[data-row="r2"] > .zone:nth-child(2) { order: 4; }
+        .grid-row[data-row="r2"] > .zone:nth-child(1) { order: 5; }
+        .grid-row[data-row="r2"] > .zone:nth-child(3) { order: 6; }
+        .grid-row[data-row="r3"] > .zone:nth-child(2) { order: 7; }
+        .grid-row[data-row="r3"] > .zone:nth-child(3) { order: 8; }
+        .grid-row[data-row="r4"] > .port-pill { order: 9; }
+        .mapbox { flex: none; width: min(100%, 300px); height: 345px; margin: 0 auto; }
+        .county-table .col-out,
+        .county-table .col-in { display: none; }
+        .county-table col:nth-child(1) { width: 34% !important; }
+        .county-table col:nth-child(2) { width: 33% !important; }
+        .county-table col:nth-child(3) { width: 33% !important; }
+        .county-table col:nth-child(n + 4) { width: 0 !important; }
+        .county-table th,
+        .county-table td { height: 44px; font-size: 15px; }
+        .county-table td:first-child { font-size: 15px; }
+        .port-pill { height: 72px; border-radius: 36px; grid-template-columns: 52px minmax(0, 1fr) 32px; padding: 0 18px 0 10px; }
+        .port-art { width: 52px; height: 52px; }
+        .port-text strong { font-size: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="screen">
+      <header class="ov-head">
+        <h1>泉州海关业务运行监控中心</h1>
+        <h2 class="ov-sub">静态业务总览</h2>
+        <span class="ov-line" aria-hidden="true"></span>
+        <div class="ov-switch">
+          <button type="button" id="theme" title="切换视觉版本（A 现状深海蓝 / C 政务标准大屏）" aria-label="切换视觉版本">A</button>
+          <div class="seg" role="group" aria-label="统计周期">
+            <button type="button" data-period="0" aria-pressed="true">1 至 10 月累计</button>
+            <button type="button" data-period="1" aria-pressed="false">10 月当月</button>
+          </div>
+          <div class="seg" role="group" aria-label="排版方案">
+            <button type="button" data-scheme="base" aria-pressed="false"><i class="ico ico-base" aria-hidden="true"></i>当前版</button>
+            <button type="button" data-scheme="one" aria-pressed="false"><i class="ico ico-cut" aria-hidden="true"></i>方案一</button>
+            <button type="button" data-scheme="two" aria-pressed="true"><i class="ico ico-round" aria-hidden="true"></i>方案二</button>
+          </div>
+        </div>
+      </header>
+      <div id="content"></div>
+      <footer><span>泉州海关业务运行监控中心</span><span id="source"></span></footer>
+    </main>
+    <p class="sr-only" aria-live="polite" id="ov-live"></p>
+
+    <script src="../assets/data.js"></script>
+    <script src="../assets/overview-demo.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        const $ = (s, root = document) => root.querySelector(s);
+        const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+
+        /* ── 配置项：专题入口地址（演示版不跳转） ───────────────── */
+        const PORT_URLS = {
+          petro: "../index.html?from=two#petro",
+          land: "../index.html?from=two#land",
+          air: "../index.html?from=two#air",
+        };
+        const SCHEME_URLS = {
+          base: "../index.html",
+          one: "./方案一_切角梯形.html",
+          two: "./方案二_错列网格.html",
+        };
+
+        const ports = {
+          petro: ["惠安石化", "船舶、货运与码头作业"],
+          land: ["陆地港非贸业务", "进境快件流向与监管作业"],
+          air: ["空港旅检", "旅客、航班与行李查验"],
+        };
+
+        /* ── 模块定义：kind 显式声明载体，渲染层不做单位推断 ───────
+           main  模块主指标（40px 大数字）
+           ring  真部分-整体关系（细环，满值 = 模块内显式合计项）
+           bar   同单位并列（3px 细条，满值 = 模块内同单位最大值，不写百分比）
+           dot   跨单位 / 存量-流量（6px 圆点，不画条）               */
+        const MODULES = [
+          { title: "税收入库", row: "r1", span: 7, heavy: true, full: "入库总额", metrics: [
+            { label: "入库总额", unit: "亿元", kind: "main" },
+            { label: "关税", unit: "亿元", kind: "ring", of: "入库总额" },
+            { label: "进口环节税", unit: "亿元", kind: "ring", of: "入库总额" },
+            { label: "其他税费", unit: "亿元", kind: "ring", of: "入库总额" },
+          ] },
+          { title: "加贸保税", row: "r1", span: 5, heavy: true, metrics: [
+            { label: "加工贸易进出口", unit: "亿元", kind: "main" },
+            { label: "保税物流", unit: "亿元", kind: "bar" },
+            { label: "在册加工贸易企业", unit: "家", kind: "dot", tag: "存量" },
+          ] },
+          { title: "新兴业态", row: "r2", span: 5, metrics: [
+            { label: "跨境电商", unit: "票", kind: "main" },
+            { label: "快件", unit: "票", kind: "none" },
+            { label: "邮件", unit: "件", kind: "dot" },
+          ] },
+          { title: "进出境旅客及运输工具", row: "r2", span: 4, metrics: [
+            { label: "进出境旅客", unit: "人次", kind: "main" },
+            { label: "船舶", unit: "艘次", kind: "dot", tag: "单位" },
+            { label: "航空器", unit: "架次", kind: "dot", tag: "单位" },
+            { label: "车辆", unit: "辆次", kind: "dot", tag: "单位" },
+          ] },
+          { title: "报关单位备案", row: "r2", span: 3, metrics: [
+            { label: "累计备案", unit: "家", kind: "main" },
+            { label: "本期新增", unit: "家", kind: "dot", tag: "本期" },
+            { label: "本期注销", unit: "家", kind: "dot", tag: "本期" },
+          ] },
+        ];
+
+        /* overviewDemo → 指标值查表 */
+        const DEMO = new Map();
+        for (const [, fields] of overviewDemo) {
+          for (const [label, unit, byPeriod] of fields) DEMO.set(label, { unit, byPeriod });
+        }
+        const valueOf = (label) => {
+          const entry = DEMO.get(label);
+          if (!entry) return { amount: 0, text: "—", unit: "" };
+          const amount = entry.byPeriod[period];
+          return { amount, text: num(amount, entry.unit === "亿元" ? 2 : 0), unit: entry.unit };
+        };
+
+        let period = 0;
+        try {
+          const saved = localStorage.getItem("qz-period");
+          if (saved === "0" || saved === "1") period = Number(saved);
+        } catch { /* 无痕模式读不到则用累计 */ }
+        let selected = "晋江市";
+        let preview = null; /* 地图方向键预览（Enter 才确认） */
+
+        const rows = source.rows.slice(0, 13);
+        const city = source.rows[13];
+        const periods = ["1 至 10 月累计", "10 月当月"];
+
+        /* ── 数值格式化（沿用 screen.js） ───────────────────────── */
+        function num(n, d = 2) {
+          return n == null
+            ? "—"
+            : n.toLocaleString("zh-CN", { minimumFractionDigits: d, maximumFractionDigits: d });
+        }
+        const tradeIndex = () => (period === 1 ? 3 : 1);
+        const get = (row, col) => num(row[col]);
+        const change = (row, col) => {
+          const amount = row[col];
+          if (amount == null) return "—";
+          return `<span class="${amount >= 0 ? "positive" : "negative"}">${amount > 0 ? "+" : ""}${num(amount)}%</span>`;
+        };
+        const chip = (row, col) => {
+          const amount = row[col];
+          if (amount == null) return `<span class="chip">—</span>`;
+          return `<span class="chip ${amount >= 0 ? "up" : "down"}">${amount > 0 ? "+" : ""}${num(amount)}%</span>`;
+        };
+        const sortedRows = () => {
+          const index = tradeIndex();
+          return [...rows].sort((a, b) => b[index] - a[index]);
+        };
+
+        /* ── 主题色读取（SVG fill 用逗号写法） ───────────────────── */
+        function themeRgb(name) {
+          const raw = getComputedStyle(document.documentElement)
+            .getPropertyValue(`--${name}-rgb`)
+            .trim();
+          const parts = raw.split(/\s+/).filter(Boolean).map(Number);
+          return parts.length === 3 ? parts : [0, 0, 0];
+        }
+        const rgbStr = (p) => `rgb(${p[0]}, ${p[1]}, ${p[2]})`;
+        const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+        function countyFill(strength) {
+          return rgbStr(mix(themeRgb("county-scale-from"), themeRgb("county-scale-to"), strength));
+        }
+
+        /* ── 动效引擎（搬自 motion.js） ─────────────────────────── */
+        const motion = (() => {
+          const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+          function stagger(root) {
+            $$(".anim-panel", root).forEach((node, index) => {
+              node.style.setProperty("--enter-i", Math.min(index, 14));
+              $$("tbody tr, .m-row, .t-row", node).forEach((row, rowIndex) => {
+                row.style.setProperty("--row-i", Math.min(rowIndex, 16));
+              });
+            });
+          }
+
+          const pattern = /-?[\d,]*\.?\d+/;
+          function parse(text) {
+            const match = text.match(pattern);
+            if (!match) return null;
+            const raw = match[0];
+            const value = Number(raw.replace(/,/g, ""));
+            if (!Number.isFinite(value) || value === 0) return null;
+            return {
+              value,
+              decimals: (raw.split(".")[1] || "").length,
+              grouped: raw.includes(","),
+              start: match.index,
+              end: match.index + raw.length,
+            };
+          }
+          function format(n, info) {
+            const fixed = n.toFixed(info.decimals);
+            if (!info.grouped) return fixed;
+            const [int, dec] = fixed.split(".");
+            const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            return dec ? `${grouped}.${dec}` : grouped;
+          }
+
+          const jobs = new Set();
+          let looping = false;
+          function tick(now) {
+            for (const job of jobs) {
+              if (now < job.t0) continue;
+              if (!job.started) {
+                job.started = true;
+                job.owner.setAttribute("data-counting", "");
+              }
+              const p = Math.min(1, (now - job.t0) / job.duration);
+              if (p < 1) {
+                job.node.data =
+                  job.original.slice(0, job.info.start) +
+                  format(job.info.value * easeOut(p), job.info) +
+                  job.original.slice(job.info.end);
+                continue;
+              }
+              job.node.data = job.original;
+              job.owner.removeAttribute("data-counting");
+              jobs.delete(job);
+            }
+            if (jobs.size) requestAnimationFrame(tick);
+            else looping = false;
+          }
+          function schedule(job) {
+            jobs.add(job);
+            if (!looping) {
+              looping = true;
+              requestAnimationFrame(tick);
+            }
+          }
+
+          function countNumbers(root = document) {
+            if (reduced) return;
+            $$("[data-count]", root).forEach((owner) => {
+              const node = owner.firstChild;
+              if (!node || node.nodeType !== Node.TEXT_NODE) return;
+              if (owner.dataset.counted) return;
+              const original = node.data;
+              const info = parse(original);
+              if (!info) return;
+              owner.dataset.counted = "1";
+              const index = Number(
+                owner.closest("[style*='--enter-i']")?.style.getPropertyValue("--enter-i") || 0
+              );
+              const narrow = matchMedia("(max-width: 1000px)").matches;
+              schedule({
+                node, owner, original, info,
+                duration: narrow ? 600 : 900,
+                t0: performance.now() + 160 + (narrow ? 0 : index * 60),
+                started: false,
+              });
+            });
+          }
+
+          function enter(root = document) {
+            stagger(root);
+            countNumbers(root);
+          }
+          function leave(content) {
+            if (reduced) return Promise.resolve();
+            content.classList.add("is-leaving");
+            return new Promise((resolve) => setTimeout(resolve, 170));
+          }
+          return { enter, leave, stagger, countNumbers, reduced };
+        })();
+
+        /* ── 画布自适应（搬自 viewport.js） ─────────────────────── */
+        const narrow = matchMedia("(max-width: 1000px)");
+        function sizeStage() {
+          const stage = document.documentElement.style;
+          const width = document.documentElement.clientWidth;
+          const height = document.documentElement.clientHeight;
+          const ratio = Math.min(2.2, Math.max(1.6, width / height));
+          const stageHeight = 1920 / ratio;
+          stage.setProperty("--stage-h", `${stageHeight}px`);
+          stage.setProperty("--scale", narrow.matches ? 1 : Math.min(width / 1920, height / stageHeight));
+        }
+
+        /* ── 县区地图布局（搬自 screen.js） ─────────────────────── */
+        function parseSvgPolygons(d) {
+          return d
+            .split("M")
+            .slice(1)
+            .map((part) =>
+              part
+                .replace(/Z$/i, "")
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean)
+                .map((token) => token.split(",").map(Number))
+            )
+            .filter((ring) => ring.length >= 3);
+        }
+        function polygonArea(ring) {
+          let area = 0;
+          for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+            area += ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+          }
+          return Math.abs(area) * 0.5;
+        }
+        function pointToSegmentDist(px, py, ax, ay, bx, by) {
+          let x = ax;
+          let y = ay;
+          const dx = bx - ax;
+          const dy = by - ay;
+          if (dx !== 0 || dy !== 0) {
+            const t = ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy);
+            if (t > 1) { x = bx; y = by; }
+            else if (t > 0) { x += dx * t; y += dy * t; }
+          }
+          return Math.hypot(px - x, py - y);
+        }
+        function pointToPolygonDist(x, y, rings) {
+          let inside = false;
+          let minDistSq = Infinity;
+          for (const ring of rings) {
+            for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+              const [ax, ay] = ring[i];
+              const [bx, by] = ring[j];
+              if ((ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) {
+                inside = !inside;
+              }
+              const d = pointToSegmentDist(x, y, ax, ay, bx, by);
+              if (d * d < minDistSq) minDistSq = d * d;
+            }
+          }
+          return (inside ? 1 : -1) * Math.sqrt(minDistSq);
+        }
+        function polylabel(rings, precision = 0.25) {
+          let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+          for (const [x, y] of rings[0]) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+          const width = maxX - minX;
+          const height = maxY - minY;
+          const cellSize = Math.min(width, height);
+          if (!cellSize) return [minX, minY, 0];
+          const h = cellSize / 2;
+          const queue = [];
+          const makeCell = (x, y, half) => {
+            const d = pointToPolygonDist(x, y, rings);
+            return { x, y, h: half, d, max: d + half * Math.SQRT2 };
+          };
+          for (let x = minX; x < maxX; x += cellSize) {
+            for (let y = minY; y < maxY; y += cellSize) {
+              queue.push(makeCell(x + h, y + h, h));
+            }
+          }
+          let area = 0, cx = 0, cy = 0;
+          const pts = rings[0];
+          for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+            const [ax, ay] = pts[i];
+            const [bx, by] = pts[j];
+            const f = ax * by - bx * ay;
+            cx += (ax + bx) * f;
+            cy += (ay + by) * f;
+            area += f * 3;
+          }
+          let best = area ? makeCell(cx / area, cy / area, 0) : makeCell(pts[0][0], pts[0][1], 0);
+          const bboxCell = makeCell(minX + width / 2, minY + height / 2, 0);
+          if (bboxCell.d > best.d) best = bboxCell;
+          while (queue.length) {
+            queue.sort((a, b) => a.max - b.max);
+            const cell = queue.pop();
+            if (cell.d > best.d) best = cell;
+            if (cell.max - best.d <= precision) continue;
+            const h2 = cell.h / 2;
+            queue.push(
+              makeCell(cell.x - h2, cell.y - h2, h2),
+              makeCell(cell.x + h2, cell.y - h2, h2),
+              makeCell(cell.x - h2, cell.y + h2, h2),
+              makeCell(cell.x + h2, cell.y + h2, h2)
+            );
+          }
+          return [best.x, best.y, best.d];
+        }
+        const countyLayout = (() => {
+          let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+          const labels = source.county.map(([name, d]) => {
+            const rings = parseSvgPolygons(d);
+            for (const ring of rings) {
+              for (const [x, y] of ring) {
+                if (x < minX) minX = x;
+                if (y < minY) minY = y;
+                if (x > maxX) maxX = x;
+                if (y > maxY) maxY = y;
+              }
+            }
+            const mainRing = rings.reduce((a, b) => (polygonArea(b) > polygonArea(a) ? b : a));
+            const [x, y, r] = polylabel([mainRing]);
+            const size = Math.min(11, Math.max(6.8, r * 0.9));
+            return { name, x, y, size };
+          });
+          const pad = 3;
+          return {
+            viewBox: `${(minX - pad).toFixed(1)} ${(minY - pad).toFixed(1)} ${(maxX - minX + pad * 2).toFixed(1)} ${(maxY - minY + pad * 2).toFixed(1)}`,
+            labels,
+          };
+        })();
+
+        /* ── 片段 ──────────────────────────────────────────────── */
+        const RING_C = 2 * Math.PI * 18;
+
+        /* 块内单列：label 上、数值左对齐；3px 条只出现在税收 3 子项与保税物流 */
+        function kpiCol(metric, isMain, full, peerMax) {
+          const v = valueOf(metric.label);
+          const tag = metric.tag
+            ? `<span class="tag">${metric.tag === "单位" ? metric.unit : metric.tag}</span>`
+            : "";
+          const dot = metric.kind === "dot"
+            ? `<i class="kpi-dot${isMain ? " is-on" : ""}" aria-hidden="true"></i>`
+            : "";
+          let track = "";
+          if (metric.kind === "bar" || metric.kind === "ring") {
+            const base = metric.kind === "ring" ? full : peerMax;
+            const w = base > 0 ? Math.min(100, (100 * v.amount) / base) : 0;
+            track =
+              `<span class="kpi-track" aria-hidden="true" title="相对本模块最大值">` +
+              `<i style="width:${w.toFixed(2)}%"></i></span>`;
+          }
+          return (
+            `<div class="kpi-col${isMain ? " is-main" : ""}">` +
+            `<span class="kpi-label">${dot}${metric.label}${tag}</span>` +
+            `<strong class="kpi-value" data-count>${v.text}<em>${metric.unit}</em></strong>` +
+            track +
+            `</div>`
+          );
+        }
+
+        function moduleZone(mod) {
+          const main = mod.metrics[0];
+          const mainValue = valueOf(main.label);
+          const full = mod.full ? valueOf(mod.full).amount : 0;
+          const peerMax = mod.metrics
+            .filter((m) => m.kind === "bar" && m.unit === main.unit)
+            .reduce((max, m) => Math.max(max, valueOf(m.label).amount), mainValue.amount);
+          const mainCol = kpiCol(main, true, full, peerMax);
+          const subs = mod.metrics.slice(1).map((m) => kpiCol(m, false, full, peerMax)).join("");
+          let body;
+          if (mod.row === "r1") {
+            /* T1 单层 N 列 */
+            body = `<div class="kpi-cols" style="--cols:${mod.metrics.length}">${mainCol}${subs}</div>`;
+          } else if (mod.metrics.length === 4) {
+            /* T2b 2×2 */
+            body = `<div class="kpi-grid2">${mainCol}${subs}</div>`;
+          } else {
+            /* T2 主跨全宽 + 2 子列 */
+            body = `<div class="kpi-stack">${mainCol}<div class="kpi-subgrid">${subs}</div></div>`;
+          }
+          return (
+            `<section class="zone ${mod.heavy ? "is-heavy" : ""}" style="grid-column: span ${mod.span}" data-anim="1">` +
+            `<h3 class="zone-title">${mod.title}</h3>` +
+            `<div class="zone-body">${body}</div></section>`
+          );
+        }
+
+        function tradeZone() {
+          const index = tradeIndex();
+          const total = city[index];
+          const out = city[index + 4];
+          const inn = city[index + 8];
+          const share = total ? (100 * out) / total : 0;
+          const C = 2 * Math.PI * 120;
+          const l1 = Math.max(0, (C * share) / 100 - 2);
+          const l2 = Math.max(0, (C * (100 - share)) / 100 - 2);
+          const label =
+            `进出口总值 ${num(total)} 亿元，出口 ${num(out)} 亿元占比 ${num(share, 1)}%，` +
+            `进口 ${num(inn)} 亿元占比 ${num(100 - share, 1)}%`;
+          return (
+            `<section class="zone" style="grid-column: span 3" data-anim="1">` +
+            `<h3 class="zone-title">进出口业务</h3>` +
+            `<div class="zone-body trade-body">` +
+            `<div class="trade-ring" role="img" aria-label="${label}">` +
+            `<svg viewBox="0 0 300 300" aria-hidden="true">` +
+            `<circle class="trk" cx="150" cy="150" r="120"/>` +
+            `<circle class="out" cx="150" cy="150" r="120" transform="rotate(-90 150 150)" ` +
+            `stroke-dasharray="${l1.toFixed(2)} ${(C - l1).toFixed(2)}" stroke-dashoffset="-1"/>` +
+            `<circle class="in" cx="150" cy="150" r="120" transform="rotate(-90 150 150)" ` +
+            `stroke-dasharray="${l2.toFixed(2)} ${(C - l2).toFixed(2)}" stroke-dashoffset="${(-(l1 + 4)).toFixed(2)}"/>` +
+            `</svg>` +
+            `<div class="trade-center"><span>进出口总值</span>` +
+            `<strong data-count>${num(total)}<em>亿元</em></strong></div>` +
+            `</div>` +
+            `<div class="trade-lower">` +
+            `<div class="trade-foot">` +
+            `<div><span>出口总值</span><strong data-count>${num(out)}<em>亿元</em></strong></div>` +
+            `<div><span>进口总值</span><strong data-count>${num(inn)}<em>亿元</em></strong></div>` +
+            `</div>` +
+            `<div class="t-mix trade-mix" ${total ? "" : "hidden"}>` +
+            `<div class="mix-pill" role="img" aria-label="出口占比 ${num(share, 1)}%，进口占比 ${num(100 - share, 1)}%">` +
+            `<i class="is-out" style="width:${share.toFixed(2)}%"></i>` +
+            `<i class="is-in" style="width:${(100 - share).toFixed(2)}%"></i></div>` +
+            `<div class="mix-tags"><span class="pill is-out">出口 ${num(share, 1)}%</span>` +
+            `<span class="pill is-in">进口 ${num(100 - share, 1)}%</span></div>` +
+            `</div></div></div></section>`
+          );
+        }
+
+        function mapZone() {
+          const index = tradeIndex();
+          const sorted = sortedRows();
+          const max = sorted[0][index];
+          const paths = source.county
+            .map(([name, d]) => {
+              const row = rows.find((r) => r[0] === name);
+              const strength = row ? Math.sqrt(row[index] / max) : 0;
+              const active = selected === name;
+              return (
+                `<path class="region ${active ? "selected" : ""}" id="map-${name}" ` +
+                `${row ? `data-county="${name}"` : ""} fill="${countyFill(strength)}" d="${d}">` +
+                `<title>${name}${row ? " · " + get(row, index) + " 亿元" : ""}</title></path>`
+              );
+            })
+            .join("");
+          const labels = countyLayout.labels
+            .map(
+              ({ name, x, y, size }) =>
+                `<text class="map-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${size.toFixed(1)}px">${name}</text>`
+            )
+            .join("");
+          const sr = rows
+            .map((r) => {
+              const changeText = r[index + 1];
+              return (
+                `<p class="sr-only" id="mapsr-${r[0]}">${r[0]}，进出口 ${get(r, index)} 亿元，` +
+                `同比 ${changeText == null ? "—" : (changeText > 0 ? "+" : "") + num(changeText) + "%"}</p>`
+              );
+            })
+            .join("");
+          return (
+            `<section class="zone" style="grid-column: span 5" data-anim="1">` +
+            `<h3 class="zone-title">县区外贸分布</h3>` +
+            `<div class="zone-body map-zone">` +
+            `<div class="mapbox" role="group" tabindex="0" ` +
+            `aria-label="泉州市县区外贸分布，按进出口总值从高到低排序，方向键移动、回车确认" ` +
+            `aria-activedescendant="map-${selected}">` +
+            `<svg class="map" viewBox="${countyLayout.viewBox}" aria-hidden="true">${paths}${labels}</svg>` +
+            sr +
+            `</div>` +
+            `<div class="map-side">${mapSide()}</div>` +
+            `</div></section>`
+          );
+        }
+
+        function mapSide() {
+          const row = rows.find((r) => r[0] === selected);
+          const index = tradeIndex();
+          return (
+            `<h4>${row[0]}</h4>` +
+            ["进出口", "出口", "进口"]
+              .map((name, i) => {
+                const col = index + 4 * i;
+                return (
+                  `<div class="ms-item ${i === 0 ? "is-primary" : ""}">` +
+                  `<small><span>${name}</span>${chip(row, col + 1)}</small>` +
+                  `<strong data-count>${get(row, col)}<em>亿元</em></strong></div>`
+                );
+              })
+              .join("") +
+            `<div class="legend">低<span class="scale"></span>高</div>`
+          );
+        }
+
+        function tableZone() {
+          const index = tradeIndex();
+          const sorted = sortedRows();
+          const body = sorted
+            .map((row) => {
+              const active = selected === row[0];
+              return (
+                `<tr data-county="${row[0]}" tabindex="${active ? 0 : -1}" aria-selected="${active}">` +
+                `<td>${row[0]}</td><td>${get(row, index)}</td><td>${change(row, index + 1)}</td>` +
+                `<td class="col-out">${get(row, index + 4)}</td>` +
+                `<td class="col-in">${get(row, index + 8)}</td></tr>`
+              );
+            })
+            .join("");
+          return (
+            `<section class="zone" style="grid-column: span 4" data-anim="1">` +
+            `<h3 class="zone-title">县区外贸明细</h3>` +
+            `<div class="zone-body table-zone">` +
+            `<table class="county-table">` +
+            `<caption class="sr-only">县区外贸明细，人民币亿元。上下方向键选择县区</caption>` +
+            `<colgroup><col style="width:18%"><col style="width:20%"><col style="width:18%">` +
+            `<col style="width:22%"><col style="width:22%"></colgroup>` +
+            `<thead><tr><th scope="col">县区</th><th scope="col">进出口</th><th scope="col">同比</th>` +
+            `<th scope="col" class="col-out">出口</th><th scope="col" class="col-in">进口</th></tr></thead>` +
+            `<tbody>${body}</tbody></table></div></section>`
+          );
+        }
+
+        function portPills() {
+          return Object.entries(ports)
+            .map(
+              ([id, [title, subtitle]]) =>
+                `<a class="port-pill" style="grid-column: span 4" href="${PORT_URLS[id]}" data-port="${id}" data-anim="1">` +
+                `<span class="port-art" aria-hidden="true"><img src="../assets/${id}-preview.jpg" alt=""></span>` +
+                `<span class="port-text"><strong>${title}</strong><small>${subtitle}</small></span>` +
+                `<span class="port-arrow" aria-hidden="true">›</span></a>`
+            )
+            .join("");
+        }
+
+        /* ── 渲染 ──────────────────────────────────────────────── */
+        function render() {
+          const content = $("#content");
+          content.classList.remove("is-leaving");
+          const byRow = (id) => MODULES.filter((m) => m.row === id).map(moduleZone).join("");
+          content.innerHTML =
+            `<div class="grid-row" data-row="r1">${byRow("r1")}</div>` +
+            `<div class="grid-row" data-row="r2">${byRow("r2")}</div>` +
+            `<div class="grid-row" data-row="r3">${tradeZone()}${mapZone()}${tableZone()}</div>` +
+            `<nav class="grid-row" data-row="r4" aria-label="业务专题">${portPills()}</nav>`;
+
+          $$("[data-anim]", content).forEach((el) => el.classList.add("anim-panel"));
+          $("#source").textContent =
+            "外贸数据：泉州市 13 县区外贸数据表 · 左侧业务数据：方案 7 演示数据";
+        }
+
+        /* ── 县区选择 ──────────────────────────────────────────── */
+        function announce(text) {
+          const live = $("#ov-live");
+          if (live) live.textContent = text;
+        }
+
+        function syncCounty() {
+          $$("[data-county]").forEach((el) => {
+            const active = el.dataset.county === selected;
+            if (el.matches("tr")) {
+              /* roving tabindex：整个 tbody 只占 1 个 Tab 站 */
+              el.setAttribute("aria-selected", String(active));
+              el.setAttribute("tabindex", active ? "0" : "-1");
+            } else {
+              el.classList.toggle("selected", active);
+              el.classList.remove("is-preview");
+            }
+          });
+          const box = $(".mapbox");
+          if (box) box.setAttribute("aria-activedescendant", `map-${selected}`);
+          const side = $(".map-side");
+          if (side) {
+            side.innerHTML = mapSide();
+            side.querySelectorAll("[data-count]").forEach((el) => el.removeAttribute("data-counted"));
+            motion.countNumbers(side);
+          }
+        }
+
+        function selectCounty(name) {
+          if (!rows.some((r) => r[0] === name) || selected === name) return;
+          selected = name;
+          preview = null;
+          syncCounty();
+        }
+
+        function moveCounty(delta, toEnd) {
+          const order = sortedRows().map((r) => r[0]);
+          let i = order.indexOf(selected);
+          if (toEnd === "home") i = 0;
+          else if (toEnd === "end") i = order.length - 1;
+          else i = (i + delta + order.length) % order.length;
+          const name = order[i];
+          const before = selected;
+          selectCounty(name);
+          if (before === selected) return;
+          $(`.county-table tr[data-county="${name}"]`)?.scrollIntoView({ block: "nearest" });
+        }
+
+        /* 地图：方向键只移动预览，Enter 才确认 */
+        function movePreview(delta, toEnd) {
+          const order = sortedRows().map((r) => r[0]);
+          const cur = order.indexOf(preview || selected);
+          let i = cur;
+          if (toEnd === "home") i = 0;
+          else if (toEnd === "end") i = order.length - 1;
+          else i = (cur + delta + order.length) % order.length;
+          preview = order[i];
+          $$(".region").forEach((el) => el.classList.toggle("is-preview", el.id === `map-${preview}`));
+          $(".mapbox")?.setAttribute("aria-activedescendant", `map-${preview}`);
+        }
+
+        /* 主题切换：地图 fill 是 JS 从 CSS 变量算的，切主题必须重算；
+           但只改 fill 属性，不重渲染整页，所以不播入场动画、数字文本节点也不变。 */
+        function repaintMap() {
+          const index = tradeIndex();
+          const sorted = sortedRows();
+          const max = sorted[0][index];
+          $$(".region").forEach((el) => {
+            const name = el.dataset.county || el.id.replace(/^map-/, "");
+            const row = rows.find((r) => r[0] === name);
+            const strength = row ? Math.sqrt(row[index] / max) : 0;
+            el.setAttribute("fill", countyFill(strength));
+          });
+        }
+
+        /* ── 事件 ──────────────────────────────────────────────── */
+        const content = $("#content");
+        /* 切换按钮在标题行里，事件挂在 #screen 上（#content 只装内容区） */
+        const stage = $("#screen");
+
+        stage.addEventListener("click", (event) => {
+          const county = event.target.closest("[data-county]");
+          if (county) {
+            selectCounty(county.dataset.county);
+            return;
+          }
+          const periodBtn = event.target.closest("[data-period]");
+          if (periodBtn) {
+            const next = Number(periodBtn.dataset.period);
+            if (period === next) return;
+            period = next;
+            try { localStorage.setItem("qz-period", String(next)); } catch { /* 写不进去不影响本次会话 */ }
+            preview = null;
+            render();
+            content.classList.add("is-soft");
+            content.querySelectorAll("[data-count]").forEach((el) => el.removeAttribute("data-counted"));
+            motion.countNumbers(content);
+            /* 切换按钮在标题行里，不会被 render() 重建，这里手动同步 aria-pressed + 焦点 */
+            stage.querySelectorAll("[data-period]").forEach((b) =>
+              b.setAttribute("aria-pressed", String(b === periodBtn))
+            );
+            periodBtn.focus();
+            announce(`已切换到${periods[next]}数据`);
+          }
+        });
+
+        content.addEventListener("keydown", (event) => {
+          const key = event.key;
+          const inTable = event.target.closest(".county-table");
+          const inMap = event.target.closest(".mapbox");
+          if (!inTable && !inMap) return;
+          if (inTable) {
+            /* 表格：浏览即选中 */
+            if (key === "ArrowDown" || key === "ArrowRight") { event.preventDefault(); moveCounty(1); }
+            else if (key === "ArrowUp" || key === "ArrowLeft") { event.preventDefault(); moveCounty(-1); }
+            else if (key === "Home") { event.preventDefault(); moveCounty(0, "home"); }
+            else if (key === "End") { event.preventDefault(); moveCounty(0, "end"); }
+            return;
+          }
+          /* 地图：方向键预览，Enter / Space 确认 */
+          if (key === "ArrowDown" || key === "ArrowRight") { event.preventDefault(); movePreview(1); }
+          else if (key === "ArrowUp" || key === "ArrowLeft") { event.preventDefault(); movePreview(-1); }
+          else if (key === "Home") { event.preventDefault(); movePreview(0, "home"); }
+          else if (key === "End") { event.preventDefault(); movePreview(0, "end"); }
+          else if (key === "Enter" || key === " ") {
+            event.preventDefault();
+            if (preview) selectCounty(preview);
+          }
+        });
+
+        document.querySelectorAll("[data-scheme]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const target = SCHEME_URLS[button.dataset.scheme];
+            if (target && button.getAttribute("aria-pressed") !== "true") location.href = target;
+          });
+        });
+
+        /* 主题切换 */
+        const THEMES = ["a", "c"];
+        const THEME_KEY = "qz-theme";
+        const themeButton = $("#theme");
+        function applyTheme(name) {
+          document.documentElement.dataset.theme = name;
+          themeButton.textContent = name.toUpperCase();
+        }
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (THEMES.includes(saved)) applyTheme(saved);
+        } catch { /* 读不到就用默认 A */ }
+        themeButton.addEventListener("click", () => {
+          const now = document.documentElement.dataset.theme;
+          const next = THEMES[(THEMES.indexOf(now) + 1) % THEMES.length];
+          applyTheme(next);
+          try { localStorage.setItem(THEME_KEY, next); } catch { /* 无痕模式写不进去 */ }
+          /* 只重绘地图 fill，不整页重渲染 → 不播入场、不滚数字 */
+          repaintMap();
+        });
+
+        addEventListener("resize", sizeStage);
+        sizeStage();
+        $$("[data-period]").forEach((b) =>
+          b.setAttribute("aria-pressed", String(Number(b.dataset.period) === period))
+        );
+        render();
+        motion.enter(content);
+      })();
+    </script>
+  </body>
+</html>

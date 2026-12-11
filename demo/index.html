@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="a">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>泉州海关业务运行监控中心</title>
+    <link rel="stylesheet" href="screen.css" />
+    <link rel="stylesheet" href="petro.css" />
+    <link rel="stylesheet" href="airport.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="themes.css" />
+    <link rel="stylesheet" href="responsive.css" />
+  </head>
+  <body>
+    <main id="screen">
+      <header class="masthead">
+        <span class="sweep" aria-hidden="true"></span>
+        <a href="#overview" id="back" hidden>‹ 返回总览</a>
+        <div class="brand">
+          <div class="mark" aria-hidden="true">关</div>
+          <h1></h1>
+        </div>
+        <div class="ov-switch" role="group" aria-label="显示设置">
+          <button type="button" id="theme" title="切换视觉版本（A 现状深海蓝 / C 政务标准大屏）" aria-label="切换视觉版本">A</button>
+          <div class="seg" role="group" aria-label="统计周期">
+            <button type="button" data-period="0" aria-pressed="true">1 至 10 月累计</button>
+            <button type="button" data-period="1" aria-pressed="false">10 月当月</button>
+          </div>
+          <div class="seg" role="group" aria-label="排版方案">
+            <button type="button" data-scheme="base" aria-pressed="true"><i class="ico ico-base" aria-hidden="true"></i>当前版</button>
+            <button type="button" data-scheme="one" aria-pressed="false"><i class="ico ico-cut" aria-hidden="true"></i>方案一</button>
+            <button type="button" data-scheme="two" aria-pressed="false"><i class="ico ico-round" aria-hidden="true"></i>方案二</button>
+          </div>
+        </div>
+        <div class="tools">
+          <time></time>
+          <button type="button" id="preview" title="分辨率预览" aria-label="分辨率预览" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="17" height="12" rx="2"/><path d="M6 20h7m-3.5-5v5"/><rect x="16" y="10" width="6" height="11" rx="1.5"/></svg>
+          </button>
+          <button id="full" title="切换全屏" aria-label="切换全屏">⛶</button>
+        </div>
+      </header>
+      <p class="sr-only" aria-live="polite" id="ov-live"></p>
+      <div id="content"></div>
+      <footer>
+        <span>泉州海关业务运行监控中心</span><span id="source"></span>
+      </footer>
+    </main>
+    <dialog id="viewport-preview" aria-labelledby="viewport-title">
+      <div class="viewport-dialog-content">
+        <header class="viewport-controls">
+          <h2 id="viewport-title">视口预览</h2>
+          <label><span class="sr-only">预览尺寸</span><select id="viewport-size">
+            <optgroup label="大屏与桌面">
+              <option value="1920x1080">全高清 · 1920 × 1080 · 16:9</option>
+              <option value="2560x1440">QHD · 2560 × 1440 · 16:9</option>
+              <option value="3840x2160">4K UHD · 3840 × 2160 · 16:9</option>
+              <option value="1366x768">窄桌面 · 1366 × 768 · 16:9</option>
+              <option value="1920x1200">宽屏桌面 · 1920 × 1200 · 16:10</option>
+            </optgroup>
+            <optgroup label="平板与手机">
+              <option value="768x1024">平板 · 768 × 1024 · 3:4</option>
+              <option value="360x800">窄屏手机 · 360 × 800 · 9:20</option>
+              <option value="390x844">手机 · 390 × 844 · 9:19.5</option>
+              <option value="414x896">宽屏手机 · 414 × 896 · 9:19.5</option>
+            </optgroup>
+          </select></label>
+          <form method="dialog"><button type="submit" aria-label="关闭预览">×</button></form>
+        </header>
+        <div class="viewport-frame-area"><div class="viewport-frame-box"><iframe title="当前页面的分辨率预览"></iframe></div></div>
+      </div>
+    </dialog>
+    <script src="assets/data.js"></script>
+    <script src="assets/overview-demo.js"></script>
+    <script src="assets/land-demo.js"></script>
+    <script src="assets/vendor/three.min.js"></script>
+    <script src="scene-entry.js"></script>
+    <script src="land-map.js"></script>
+    <script src="petro-scene.js"></script>
+    <script src="assets/vendor/xlsx.full.min.js"></script>
+    <script src="assets/vendor/echarts.min.js"></script>
+    <script src="theme.js"></script>
+    <script src="chart-tools.js"></script>
+    <script src="assets/icons/manifest.js"></script>
+    <script src="airport-data.js"></script>
+    <script src="airport.js"></script>
+    <script src="motion.js"></script>
+    <script src="viewport.js"></script>
+    <script src="screen.js"></script>
+  </body>
+</html>

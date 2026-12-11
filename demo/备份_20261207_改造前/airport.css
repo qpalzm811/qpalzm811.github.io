@@ -1,0 +1,572 @@
+/* 空港旅检专题。颜色与间距统一走 screen.css 的 token。 */
+
+.detail.air {
+  grid-template-rows: 46px minmax(0, 1fr);
+  --air-current: #3ed9ee;
+  --air-prior: #658bfb;
+  --air-green: #4fdcae;
+  --air-coral: #ff7f8c;
+}
+
+/* ── 工具条 ───────────────────────────────────────────────── */
+.air-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.air-toolbar strong {
+  color: var(--head);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding-left: 12px;
+  border-left: 3px solid var(--acc);
+}
+.air-source {
+  margin-right: auto;
+  color: var(--acc-soft);
+  font-size: 15px;
+}
+.air-action,
+.air-dialog button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  color: #cff9ff;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: rgba(12, 43, 67, 0.7);
+  font: inherit;
+  font-size: 15px;
+}
+.air-action:hover,
+.air-dialog button:hover {
+  background: rgba(22, 65, 94, 0.9);
+  border-color: rgba(126, 232, 250, 0.55);
+}
+
+/* ── 三列骨架 ─────────────────────────────────────────────── */
+.air-grid {
+  display: grid;
+  grid-template-columns: 510px minmax(0, 1fr) 434px;
+  min-height: 0;
+  gap: 14px;
+}
+.air-left,
+.air-right {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  gap: 14px;
+}
+.air-left {
+  grid-template-rows: 138px 452px minmax(0, 1fr);
+}
+.air-right {
+  grid-template-rows: 196px minmax(0, 1fr);
+}
+.air-panel,
+.air-scene {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+.air-passengers > .air-panel {
+  height: 100%;
+}
+.air .section-title {
+  flex: none;
+}
+.air .up {
+  color: var(--air-green);
+}
+.air .down {
+  color: var(--air-coral);
+}
+
+/* ── 指标格：数字近白、标签灰蓝、同比小字 ─────────────────── */
+.air-stats,
+.air-daily,
+.air-risk,
+.air-device-summary {
+  display: grid;
+  text-align: center;
+}
+.air-stats,
+.air-device-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.air-stat,
+.air-daily > div,
+.air-device-summary > div {
+  min-width: 0;
+}
+.air-stat + .air-stat,
+.air-daily > div + div,
+.air-device-summary > div + div {
+  border-left: 1px solid var(--line);
+}
+.air-stats dt,
+.air-risk dt,
+.air-daily dt,
+.air-device-summary dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+.air-stats dt small,
+.air-daily dd small {
+  margin-left: 5px;
+  color: var(--dim);
+}
+.air-stats dd,
+.air-daily dd,
+.air-risk dd,
+.air-device-summary dd {
+  color: var(--num);
+  font: 600 31px / 1.2 var(--numbers);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.air-change {
+  color: var(--dim);
+  font: 15px var(--numbers);
+}
+.air-change.up {
+  color: var(--air-green);
+}
+.air-change.down {
+  color: var(--air-coral);
+}
+
+/* ── 旅客对比图 ───────────────────────────────────────────── */
+.air-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 29px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.air-legend span:last-child {
+  margin-left: auto;
+  color: var(--dim);
+}
+.air-legend i,
+.air-route-list i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 6px;
+  background: var(--route, var(--air-current));
+}
+.air-legend span:nth-child(2) i {
+  background: var(--air-prior);
+}
+.air-compare-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.air-compare-controls > div {
+  display: flex;
+  padding: 2px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(6, 20, 36, 0.7);
+}
+.air-compare-controls button,
+.air-compare-controls select {
+  min-height: 32px;
+  padding: 3px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: rgba(12, 43, 67, 0.7);
+  color: #d3edf8;
+  font: inherit;
+  font-size: 15px;
+}
+.air-compare-controls > div button {
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  box-shadow: none;
+}
+.air-compare-controls > div button + button {
+  margin-left: 0;
+}
+.air-compare-controls button[aria-pressed="true"] {
+  background: rgba(47, 214, 240, 0.18);
+  color: #eafcff;
+}
+.air-compare-controls :focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.air-plot {
+  position: relative;
+  flex: 1;
+  min-height: 140px;
+  margin-top: 6px;
+}
+.air-period-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 8px;
+  margin-top: 7px;
+  padding: 8px 3px 2px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.air-period-detail > small {
+  grid-column: 1 / -1;
+  color: var(--dim);
+}
+.air-period-detail > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.air-period-detail b {
+  color: var(--num);
+  font-family: var(--numbers);
+  font-weight: 600;
+}
+.air-period-detail em {
+  display: inline-block;
+  margin-left: 3px;
+  font-style: normal;
+}
+
+/* ── 航线占比 ─────────────────────────────────────────────── */
+.air-routes {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+.air-donut {
+  width: 142px;
+  height: 142px;
+  margin-inline: auto;
+}
+.air-route-list {
+  margin: 0;
+  padding: 0 6px 0 0;
+  max-height: 100%;
+  overflow: auto;
+  list-style: none;
+}
+.air-route-list li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto 52px;
+  align-items: center;
+  gap: 8px;
+  min-height: 31px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--muted);
+  transition: background 0.2s var(--ease);
+}
+.air-route-list li:last-child {
+  border-bottom: 0;
+}
+.air-route-list li:hover,
+.air-route-list li:focus-visible {
+  background: rgba(62, 217, 238, 0.09);
+}
+.air-route-list b {
+  color: var(--num);
+  font-family: var(--numbers);
+  font-weight: 600;
+}
+.air-route-list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.air-route-list small,
+.air-route-list b {
+  text-align: right;
+}
+.air-route-list small {
+  color: var(--dim);
+  font-family: var(--numbers);
+}
+
+/* ── 业务图标：本地 PNG + 轻微流光 ───────────────────────── */
+.air-business-icon {
+  display: inline-grid;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  vertical-align: middle;
+  flex: none;
+  background: radial-gradient(ellipse at center, rgba(35, 125, 158, 0.2), transparent 71%);
+}
+.air-business-icon img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 2px rgba(101, 221, 252, 0.32));
+}
+.air-business-icon .air-icon-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: brightness(1.5);
+  opacity: 0.65;
+  animation: air-icon-glow 6s ease-in-out infinite;
+}
+@keyframes air-icon-glow {
+  0%,
+  60% {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  92%,
+  100% {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+    opacity: 0;
+  }
+  76% {
+    clip-path: polygon(30% 0, 48% 0, 22% 100%, 4% 100%);
+    opacity: 0.65;
+  }
+  86% {
+    clip-path: polygon(76% 0, 94% 0, 68% 100%, 50% 100%);
+    opacity: 0.65;
+  }
+}
+
+.air-stat dt,
+.air-risk dt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.air-stat dt small {
+  margin-left: 0;
+}
+.air-daily > div {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  text-align: left;
+  padding: 0 8px;
+}
+.air-daily .air-business-icon {
+  grid-row: 1 / 3;
+  width: 34px;
+  height: 34px;
+}
+.air-daily dt {
+  white-space: nowrap;
+}
+.air-daily dd {
+  font-size: 25px;
+}
+.air-daily dd small {
+  margin-left: 2px;
+  font-size: 13px;
+}
+
+/* ── 中部现场画面 ─────────────────────────────────────────── */
+.air-scene {
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #061425;
+  box-shadow: var(--glow);
+}
+.air-daily {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  flex: none;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(21, 46, 75, 0.6), rgba(9, 21, 38, 0.5));
+}
+.air-figure {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #061425;
+}
+.air-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 画面四周压暗，把视线收向中部 */
+.air-figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 78% 72% at 50% 52%, transparent 42%, rgba(4, 12, 24, 0.72) 100%),
+    linear-gradient(180deg, rgba(6, 20, 37, 0.55), transparent 22%, transparent 80%, rgba(6, 20, 37, 0.6));
+}
+/* 泉州位置的信标脉冲，让中部画面有"在线"感 */
+.air-figure::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 49.5%;
+  top: 40.7%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 206, 131, 0.85);
+  pointer-events: none;
+  animation: air-beacon 2.8s var(--ease-io) infinite;
+}
+@keyframes air-beacon {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+/* ── 风险与设备 ───────────────────────────────────────────── */
+.air-risk {
+  flex: 1;
+  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.air-risk > div + div {
+  border-left: 1px solid var(--line);
+}
+.air-risk dd small {
+  font-weight: 400;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.air-device-summary {
+  flex: none;
+  padding: 10px 0 15px;
+  border-bottom: 1px solid var(--line);
+}
+.air-device-list {
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 2px;
+}
+.air-device-list table {
+  width: 100%;
+  table-layout: fixed;
+}
+.air-device-list th,
+.air-device-list td {
+  padding: 12px 8px;
+}
+.air-device-list th:first-child,
+.air-device-list td:first-child {
+  text-align: left;
+  width: 66%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg);
+}
+.air-device-list td:last-child {
+  overflow-wrap: anywhere;
+}
+.air-device-list thead {
+  position: sticky;
+  top: 0;
+  background: #0c253b;
+}
+.air-device-status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 7px 2px 0;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.air-device-status.maintenance {
+  color: var(--gold);
+}
+.air-empty {
+  padding: 16px 7px;
+  color: var(--dim);
+}
+
+/* ── 导入对话框 ───────────────────────────────────────────── */
+.air-dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 22px;
+  color: #e4f7ff;
+  border: 1px solid rgba(110, 176, 206, 0.5);
+  border-radius: 12px;
+  background: #092239;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+}
+.air-dialog::backdrop {
+  background: rgba(2, 11, 20, 0.73);
+  backdrop-filter: blur(3px);
+}
+.air-dialog form {
+  display: grid;
+  gap: 14px;
+}
+.air-dialog label,
+.air-dialog p {
+  font-size: 15px;
+}
+.air-dialog label {
+  color: var(--muted);
+}
+.air-dialog input {
+  max-width: 100%;
+}
+.air-dialog form > div {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+}
+.air-dialog .air-error {
+  color: #ffb1aa;
+}
+.air-dialog .air-error:empty {
+  display: none;
+}
+.air-dialog button[type="submit"] {
+  background: #115476;
+  border-color: rgba(126, 232, 250, 0.5);
+}
+.air-dialog button:disabled {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .air-business-icon .air-icon-shine,
+  .air-figure::before {
+    display: none;
+  }
+}

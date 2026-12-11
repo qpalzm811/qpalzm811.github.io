@@ -1,0 +1,76 @@
+=== 1080p a two ===
+脚本返回： {"errors":[],"overflow":[],"budget":{"contentH":970,"rows":[{"cls":"grid-row","h":132},{"cls":"grid-row","h":204},{"cls":"grid-row","h":510},{"cls":"grid-row","h":88}],"titleH":64,"footerH":30,"screenH":1080,"contentW":1856},"tabs":11,"metrics":{"missing":[],"count":17,"dup":["快件","进出境旅客","船舶"]},"misc":{"docScroll":false,"bodyScroll":false,"contentScroll":false,"tabList":["button:","button:0","button:1","button:base","button:one","button:two","div:mapbox","tr:晋江市","a:port-pill anim-panel","a:port-pill anim-panel","a:port-pill anim-panel"],"switchOverlap":false,"switchBox":[1271,14,1888,50],"h1Box":[32,13,451,51],"clipped":[],"countyRowH":34,"segBtnH":30}}
+已保存 shots/revise/r2-two-1080p-a.png
+无 console error
+node:fs:1948
+  binding.unlink(getValidatedPath(path));
+          ^
+
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\w\AppData\Local\Temp\qznewshot-Bz61ML\CrashpadMetrics-active.pma'
+    at Object.unlinkSync (node:fs:1948:11)
+    at D:\LLM\WorkBuddy\versions\5.12.3\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:703:63
+    at _unlinkSync (node:internal/fs/rimraf:215:14)
+    at rimrafSync (node:internal/fs/rimraf:196:7)
+    at node:internal/fs/rimraf:254:9
+    at Array.forEach (<anonymous>)
+    at _rmdirSync (node:internal/fs/rimraf:251:7)
+    at rimrafSync (node:internal/fs/rimraf:194:7)
+    at Object.rmSync (node:fs:1239:10)
+    at Object.wrappedRmSync [as rmSync] (D:\LLM\WorkBuddy\versions\5.12.3\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:855:12) {
+  errno: -4082,
+  code: 'EBUSY',
+  syscall: 'unlink',
+  path: 'C:\\Users\\w\\AppData\\Local\\Temp\\qznewshot-Bz61ML\\CrashpadMetrics-active.pma'
+}
+
+Node.js v22.23.4
+=== 1080p c two ===
+脚本返回： {"errors":[],"overflow":[],"budget":{"contentH":970,"rows":[{"cls":"grid-row","h":132},{"cls":"grid-row","h":204},{"cls":"grid-row","h":510},{"cls":"grid-row","h":88}],"titleH":64,"footerH":30,"screenH":1080,"contentW":1856},"tabs":11,"metrics":{"missing":[],"count":17,"dup":["快件","进出境旅客","船舶"]},"misc":{"docScroll":false,"bodyScroll":false,"contentScroll":false,"tabList":["button:","button:0","button:1","button:base","button:one","button:two","div:mapbox","tr:晋江市","a:port-pill anim-panel","a:port-pill anim-panel","a:port-pill anim-panel"],"switchOverlap":false,"switchBox":[1271,14,1888,50],"h1Box":[32,13,451,51],"clipped":[],"countyRowH":34,"segBtnH":30}}
+已保存 shots/revise/r2-two-1080p-c.png
+无 console error
+node:fs:1948
+  binding.unlink(getValidatedPath(path));
+          ^
+
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\w\AppData\Local\Temp\qznewshot-JIEv0q\CrashpadMetrics-active.pma'
+    at Object.unlinkSync (node:fs:1948:11)
+    at D:\LLM\WorkBuddy\versions\5.12.3\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:703:63
+    at _unlinkSync (node:internal/fs/rimraf:215:14)
+    at rimrafSync (node:internal/fs/rimraf:196:7)
+    at node:internal/fs/rimraf:254:9
+    at Array.forEach (<anonymous>)
+    at _rmdirSync (node:internal/fs/rimraf:251:7)
+    at rimrafSync (node:internal/fs/rimraf:194:7)
+    at Object.rmSync (node:fs:1239:10)
+    at Object.wrappedRmSync [as rmSync] (D:\LLM\WorkBuddy\versions\5.12.3\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:855:12) {
+  errno: -4082,
+  code: 'EBUSY',
+  syscall: 'unlink',
+  path: 'C:\\Users\\w\\AppData\\Local\\Temp\\qznewshot-JIEv0q\\CrashpadMetrics-active.pma'
+}
+
+Node.js v22.23.4
+=== 4k a two ===
+脚本返回： {"errors":[],"overflow":[],"budget":{"contentH":970,"rows":[{"cls":"grid-row","h":132},{"cls":"grid-row","h":204},{"cls":"grid-row","h":510},{"cls":"grid-row","h":88}],"titleH":64,"footerH":30,"screenH":1080,"contentW":1856},"tabs":11,"metrics":{"missing":[],"count":17,"dup":["快件","进出境旅客","船舶"]},"misc":{"docScroll":false,"bodyScroll":false,"contentScroll":false,"tabList":["button:","button:0","button:1","button:base","button:one","button:two","div:mapbox","tr:晋江市","a:port-pill anim-panel","a:port-pill anim-panel","a:port-pill anim-panel"],"switchOverlap":false,"switchBox":[1271,14,1888,50],"h1Box":[32,13,451,51],"clipped":[],"countyRowH":34,"segBtnH":30}}
+已保存 shots/revise/r2-two-4k-a.png
+无 console error
+=== 4k c two ===
+脚本返回： {"errors":[],"overflow":[],"budget":{"contentH":970,"rows":[{"cls":"grid-row","h":132},{"cls":"grid-row","h":204},{"cls":"grid-row","h":510},{"cls":"grid-row","h":88}],"titleH":64,"footerH":30,"screenH":1080,"contentW":1856},"tabs":11,"metrics":{"missing":[],"count":17,"dup":["快件","进出境旅客","船舶"]},"misc":{"docScroll":false,"bodyScroll":false,"contentScroll":false,"tabList":["button:","button:0","button:1","button:base","button:one","button:two","div:mapbox","tr:晋江市","a:port-pill anim-panel","a:port-pill anim-panel","a:port-pill anim-panel"],"switchOverlap":false,"switchBox":[1271,14,1888,50],"h1Box":[32,13,451,51],"clipped":[],"countyRowH":34,"segBtnH":30}}
+已保存 shots/revise/r2-two-4k-c.png
+无 console error
+=== 1080p a one ===
+脚本返回： {"errors":[],"overflow":[],"budget":{"contentH":970,"rows":[{"cls":"main","h":608},{"cls":"row-a","h":254},{"cls":"ports","h":84}],"titleH":64,"footerH":30,"screenH":1080,"contentW":1856},"tabs":11,"metrics":{"missing":[],"count":17,"dup":["快件","进出境旅客","船舶"]},"misc":{"docScroll":false,"bodyScroll":false,"contentScroll":false,"tabList":["button:","button:0","button:1","button:base","button:one","button:two","div:county-rank","tr:晋江市","a:cut port-cut anim-panel","a:cut port-cut anim-panel","a:cut port-cut anim-panel"],"switchOverlap":false,"switchBox":[1294,16,1888,48],"h1Box":[871,16,1049,48],"clipped":[],"countyRowH":26,"segBtnH":26}}
+已保存 shots/revise/r2-one-1080p-a.png
+无 console error
+=== 1080p a base ===
+脚本返回： {"errors":[],"overflow":[],"budget":{"contentH":950,"rows":[{"cls":"home","h":950}],"titleH":80,"footerH":34,"screenH":1080,"contentW":1856},"tabs":24,"metrics":{"missing":[],"count":17},"misc":{"docScroll":false,"bodyScroll":false,"contentScroll":false,"switchOverlap":false,"switchBox":[1290,8,1888,40],"h1Box":[709,0,1211,70],"toolsBox":[1641,42,1888,74],"switchToolsOverlap":false}}
+已保存 shots/revise/r2-base-1080p-a.png
+无 console error
+=== narrow t1 two ===
+脚本返回： {"viewport":[768,1024],"docScrollW":768,"docScrollH":1199,"switchTopRows":[57,55],"switchBox":[123,752],"outOfView":[],"tables":[{"scrollW":736,"clientW":736,"parentScrollW":736,"parentClientW":736}],"title":"泉州海关业务运行监控中心"}
+已保存 shots/revise/r2-two-narrow-t1.png
+无 console error
+=== narrow t2 two ===
+脚本返回： {"viewport":[390,844],"docScrollW":390,"docScrollH":3705,"switchTopRows":[75,123,177],"switchBox":[16,374],"outOfView":[],"tables":[{"scrollW":358,"clientW":358,"parentScrollW":358,"parentClientW":358}],"title":"泉州海关业务运行监控中心"}
+已保存 shots/revise/r2-two-narrow-t2.png
+无 console error

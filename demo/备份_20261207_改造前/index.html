@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>泉州海关业务运行监控中心</title>
+    <link rel="stylesheet" href="screen.css" />
+    <link rel="stylesheet" href="petro.css" />
+    <link rel="stylesheet" href="airport.css" />
+    <link rel="stylesheet" href="motion.css" />
+  </head>
+  <body>
+    <main id="screen">
+      <header class="masthead">
+        <span class="sweep" aria-hidden="true"></span>
+        <a href="#overview" id="back" hidden>‹ 返回总览</a>
+        <div class="brand">
+          <div class="mark" aria-hidden="true">关</div>
+          <h1></h1>
+        </div>
+        <div class="tools">
+          <time></time>
+          <button id="full" title="切换全屏" aria-label="切换全屏">⛶</button>
+        </div>
+      </header>
+      <div id="content"></div>
+      <footer>
+        <span>泉州海关业务运行监控中心</span><span id="source"></span>
+      </footer>
+    </main>
+    <script src="assets/data.js"></script>
+    <script src="assets/overview-demo.js"></script>
+    <script src="assets/land-demo.js"></script>
+    <script src="assets/vendor/three.min.js"></script>
+    <script src="scene-entry.js"></script>
+    <script src="land-map.js"></script>
+    <script src="petro-scene.js"></script>
+    <script src="assets/vendor/xlsx.full.min.js"></script>
+    <script src="assets/vendor/echarts.min.js"></script>
+    <script src="airport-data.js"></script>
+    <script src="airport.js"></script>
+    <script src="motion.js"></script>
+    <script src="screen.js"></script>
+  </body>
+</html>

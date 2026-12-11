@@ -1,0 +1,215 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#preview {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  padding-inline: 6px;
+}
+#viewport-preview {
+  box-sizing: border-box;
+  width: min(1440px, calc(100vw - 24px));
+  height: min(900px, calc(100dvh - 24px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: var(--fg);
+  background: var(--bg-deep);
+}
+#viewport-preview::backdrop { background: rgb(0 0 0 / 0.72); }
+.viewport-dialog-content {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.viewport-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.viewport-controls h2 { margin-right: auto; white-space: nowrap; }
+.viewport-controls select {
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: var(--fg);
+  background: rgb(var(--panel-deep-rgb));
+  font: inherit;
+  font-size: 14px;
+}
+.viewport-controls button { padding: 4px 10px; }
+.viewport-frame-area {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.viewport-frame-box { overflow: hidden; outline: 1px solid var(--edge); }
+.viewport-frame-box iframe { display: block; border: 0; transform-origin: top left; }
+
+@media (max-width: 1000px) {
+  body { display: block; overflow: auto; }
+  #screen,
+  #screen.is-petro {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    padding: 0 16px;
+    transform: none;
+  }
+  .masthead,
+  .is-petro .masthead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: start;
+    gap: 9px;
+    padding-block: 15px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead::before,
+  .masthead::after,
+  .masthead .sweep { display: none; }
+  .masthead .brand,
+  .is-petro .masthead .brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    gap: 9px;
+    height: auto;
+  }
+  .masthead .brand h1,
+  .is-petro .brand h1 { font-size: 25px; letter-spacing: 0; }
+  .masthead .mark { width: 28px; height: 31px; font-size: 17px; flex: none; }
+  .masthead .ov-switch {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 4px;
+  }
+  .masthead .seg { height: 40px; }
+  .masthead .seg button { height: 36px; padding: 0 12px; font-size: 14px; }
+  .masthead #back,
+  .masthead .tools { position: static; grid-row: 3; }
+  .masthead .tools { grid-column: 2; gap: 8px; }
+  .masthead time { display: none; }
+  footer { flex-wrap: wrap; gap: 0 14px; padding-block: 8px; }
+  .home,
+  .detail,
+  .detail.land,
+  .detail.air,
+  .detail.petro { height: auto; grid-template-rows: auto; }
+  .workspace,
+  .land .topic-grid,
+  .air-grid { grid-template-columns: minmax(0, 1fr); }
+  .overview-core { grid-row: 1; grid-template-rows: auto; }
+  .overview-core .metrics { height: auto; }
+  .overview-core .metrics strong { font-size: 26px; }
+  .mapbox .map-body { min-height: 270px; }
+  .overview-modules { grid-template-rows: auto; }
+  .workspace > .panel { overflow: auto; }
+  .ports { grid-template-columns: 1fr; }
+  .port { grid-template-columns: minmax(70px, 28%) minmax(0, 1fr) 32px; gap: 12px; }
+  .port-art { height: 78px; }
+  .port strong { font-size: 18px; }
+  .port small { font-size: 13px; }
+  .land-middle { grid-row: 1; grid-template-rows: auto auto; }
+  .land-left,
+  .land-right { grid-template-rows: auto; }
+  .land-share { min-height: 258px; }
+  .land .heading strong { font-size: 17px; letter-spacing: 0; }
+  .land-meta { gap: 9px; }
+  .land-rules summary { white-space: nowrap; }
+  .land-rules-note { width: min(390px, calc(100vw - 32px)); }
+  .land-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .land-stage { height: clamp(225px, 53vw, 485px); }
+  .land-trend { flex: auto; height: 250px; }
+  .land-stats { grid-auto-rows: minmax(104px, 1fr); }
+  .land-vehicles { max-height: 330px; }
+  .air-toolbar { flex-wrap: wrap; gap: 6px 12px; padding-bottom: 8px; }
+  .air-scene { grid-row: 1; }
+  .air-figure { min-height: 230px; }
+  .air-left,
+  .air-right { grid-template: auto / minmax(0, 1fr); }
+  .air-passengers { min-width: 0; }
+  .air-plot { width: 100%; }
+  .air-passengers .air-dir { min-height: 190px; }
+  .air-grid .air-route-list { max-height: 155px; }
+  .petro-stage {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    min-height: 250px;
+    aspect-ratio: 16 / 9;
+  }
+  .petro-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 0 0; gap: 12px; }
+  .petro-right { grid-column: 2; }
+}
+
+@media (max-width: 600px) {
+  .masthead .ov-switch { flex-direction: column; align-items: stretch; }
+  .masthead .ov-switch > #theme { align-self: flex-start; }
+  .masthead .seg { width: 100%; }
+  .masthead .seg button { flex: 1; padding-inline: 4px; font-size: 13px; }
+  .viewport-controls { gap: 8px; padding: 8px; }
+  .viewport-controls h2 { font-size: 15px; }
+  .heading:has(.periods) { flex-wrap: wrap; }
+  .periods { font-size: 14px; }
+  .seg button { padding-inline: 8px; font-size: 13px; white-space: nowrap; }
+  .overview-core .metrics > div { padding-inline: 5px; font-size: 13px; }
+  .overview-core .metrics strong { font-size: 20px; }
+  .overview-core .metrics em { display: block; margin: 3px 0 0; font-size: 12px; }
+  .mapbox .map-body { grid-template-columns: 1fr; }
+  .mapbox .map { height: 235px; }
+  .overview-modules dl > div { gap: 6px; }
+  .overview-modules dd { font-size: 19px; }
+  .land-meta > .muted { display: none; }
+  .land-kpis { grid-template-columns: 1fr; gap: 7px; }
+  .land-kpi { grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 5px; padding: 8px; }
+  .land-kpi h2 { font-size: 15px; }
+  .land-kpi dt { font-size: 13px; }
+  .land-kpi dd { font-size: 20px; }
+  .land-kpi dd small { font-size: 11px; }
+  .flow-scene .section-title { padding-inline: 10px; }
+  .land .section-title h2 { font-size: 16px; }
+  .land .section-title small { font-size: 12px; }
+  .land-stat { padding-inline: 8px; }
+  .land-stats dt { font-size: 16px; }
+  .land-stats dd { font-size: 24px; }
+  .land-trend-legend { gap: 9px; font-size: 12px; }
+  .land-trend-legend i { width: 17px; }
+  .land-trend-legend i::after { left: 6px; }
+  .flow-selection { flex-wrap: wrap; gap: 4px 12px; padding-inline: 10px; }
+  .flow-selection select { min-width: 0; max-width: 100%; }
+  .flow-count { margin-left: auto; }
+  .air .section-title { flex-wrap: wrap; gap: 2px 6px; }
+  .air .section-title h2 { font-size: 17px; }
+  .air .section-title small { font-size: 12px; }
+  .air .air-stats,
+  .air .air-daily { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .air-risk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .air-compare-controls { flex-wrap: wrap; }
+  .air .air-routes { grid-template-columns: 110px minmax(0, 1fr); }
+  .air .air-donut { width: 110px; }
+  .air-dialog { max-width: calc(100vw - 28px); }
+  .petro-hud { grid-template-columns: minmax(0, 1fr); }
+  .petro-right { grid-column: 1; }
+}

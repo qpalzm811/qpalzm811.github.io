@@ -1,0 +1,82 @@
+[
+  {
+    "name": "方案一→petro",
+    "pass": true,
+    "detail": "href=../index.html?from=one#petro prevented=false url=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html?from=one#petro h1=惠安石化港区运行监控 back=[\"‹ 返回方案一\",\"新排版方案/方案一_切角梯形.html\"] errors=0"
+  },
+  {
+    "name": "方案一→land",
+    "pass": true,
+    "detail": "href=../index.html?from=one#land prevented=false url=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html?from=one#land h1=陆地港非贸业务运行监控 back=[\"‹ 返回方案一\",\"新排版方案/方案一_切角梯形.html\"] errors=0"
+  },
+  {
+    "name": "方案一→air",
+    "pass": true,
+    "detail": "href=../index.html?from=one#air prevented=false url=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html?from=one#air h1=晋江机场空港旅检运行监控 back=[\"‹ 返回方案一\",\"新排版方案/方案一_切角梯形.html\"] errors=0"
+  },
+  {
+    "name": "方案二→petro",
+    "pass": true,
+    "detail": "href=../index.html?from=two#petro prevented=false url=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html?from=two#petro h1=惠安石化港区运行监控 back=[\"‹ 返回方案二\",\"新排版方案/方案二_错列网格.html\"] errors=0"
+  },
+  {
+    "name": "方案二→land",
+    "pass": true,
+    "detail": "href=../index.html?from=two#land prevented=false url=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html?from=two#land h1=陆地港非贸业务运行监控 back=[\"‹ 返回方案二\",\"新排版方案/方案二_错列网格.html\"] errors=0"
+  },
+  {
+    "name": "方案二→air",
+    "pass": true,
+    "detail": "href=../index.html?from=two#air prevented=false url=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html?from=two#air h1=晋江机场空港旅检运行监控 back=[\"‹ 返回方案二\",\"新排版方案/方案二_错列网格.html\"] errors=0"
+  },
+  {
+    "name": "当前版→petro",
+    "pass": true,
+    "detail": "url=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html#petro h1=惠安石化港区运行监控 back=[\"‹ 返回总览\",\"#overview\"] errors=0"
+  },
+  {
+    "name": "当前版→land",
+    "pass": true,
+    "detail": "url=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html#land h1=陆地港非贸业务运行监控 back=[\"‹ 返回总览\",\"#overview\"] errors=0"
+  },
+  {
+    "name": "当前版→air",
+    "pass": true,
+    "detail": "url=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html#air h1=晋江机场空港旅检运行监控 back=[\"‹ 返回总览\",\"#overview\"] errors=0"
+  },
+  {
+    "name": "返回键 from=one",
+    "pass": true,
+    "detail": "back=[\"‹ 返回方案一\",\"新排版方案/方案一_切角梯形.html\"] landed=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/%E6%96%B0%E6%8E%92%E7%89%88%E6%96%B9%E6%A1%88/%E6%96%B9%E6%A1%88%E4%B8%80_%E5%88%87%E8%A7%92%E6%A2%AF%E5%BD%A2.html errors=0"
+  },
+  {
+    "name": "返回键 from=two",
+    "pass": true,
+    "detail": "back=[\"‹ 返回方案二\",\"新排版方案/方案二_错列网格.html\"] landed=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/%E6%96%B0%E6%8E%92%E7%89%88%E6%96%B9%E6%A1%88/%E6%96%B9%E6%A1%88%E4%BA%8C_%E9%94%99%E5%88%97%E7%BD%91%E6%A0%BC.html errors=0"
+  },
+  {
+    "name": "返回键 无 from",
+    "pass": true,
+    "detail": "back=[\"‹ 返回总览\",\"#overview\"] landed=file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html#overview errors=0"
+  },
+  {
+    "name": "互切 当前版→方案一→方案二→当前版",
+    "pass": true,
+    "detail": "file:///D:/Project/QZUI/最终版/新排版方案/方案一_切角梯形.html [\"base:false\",\"one:true\",\"two:false\"] | file:///D:/Project/QZUI/最终版/新排版方案/方案二_错列网格.html [\"base:false\",\"one:false\",\"two:true\"] | file:///D:/Project/QZUI/%E6%9C%80%E7%BB%88%E7%89%88/index.html [\"base:true\",\"one:false\",\"two:false\"] errors=0"
+  },
+  {
+    "name": "周期 localStorage 跨页 + 三版 aria 同步",
+    "pass": true,
+    "detail": "checks=[true,true,true,true,true,true,true,true] base=0:false,1:true one=0:false,1:true two=0:false,1:true afterClick=[\"0:true\",\"1:false\"]/\"0\" back=0:true,1:false currentClick=[\"0:false\",\"1:true\"]/\"1\" errors=[]"
+  },
+  {
+    "name": "专题页周期禁用/总览恢复",
+    "pass": true,
+    "detail": "topic=true,true overview=false,false"
+  },
+  {
+    "name": "文案替换 6 处（footer 数据源保留）",
+    "pass": true,
+    "detail": "[[\"index.html\",{\"bad\":0,\"good\":1,\"has13\":0}],[\"新排版方案/方案一_切角梯形.html\",{\"bad\":0,\"good\":3,\"has13\":0}],[\"新排版方案/方案二_错列网格.html\",{\"bad\":0,\"good\":2,\"has13\":0}]]"
+  }
+]
