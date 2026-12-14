@@ -37,22 +37,22 @@
   );
 }
 .is-petro .masthead::before {
-  left: 21%;
-  right: 21%;
+  left: calc(50% - 400px);
+  right: calc(50% - 400px);
   height: 74px;
   background: linear-gradient(180deg, rgba(75, 131, 179, 0.22), rgba(34, 154, 204, 0.13) 80%, rgba(116, 220, 255, 0.2));
   clip-path: polygon(0 0, 100% 0, 96% 72%, 82% 72%, 78% 100%, 22% 100%, 18% 72%, 4% 72%);
 }
 .is-petro .masthead::after {
-  left: 17%;
-  right: 17%;
+  left: calc(50% - 400px);
+  right: calc(50% - 400px);
   top: 73px;
   box-shadow: 0 0 14px rgba(120, 207, 255, 0.54);
 }
 .is-petro .masthead > .sweep {
   top: 72px;
-  left: 17%;
-  right: 17%;
+  left: calc(50% - 400px);
+  right: calc(50% - 400px);
 }
 .is-petro .brand {
   height: 68px;
@@ -70,7 +70,7 @@
   border-color: var(--hud-line);
   background: rgba(16, 38, 59, 0.55);
 }
-.is-petro #back,
+.is-petro .masthead time,
 .is-petro .tools {
   bottom: 17px;
 }

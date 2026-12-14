@@ -179,11 +179,7 @@
   animation-delay: calc(var(--enter-i, 0) * 60ms + 60ms);
 }
 
-.masthead::after {
-  overflow: hidden;
-  animation: masthead-sweep 1.4s var(--ease-io) 0.25s both;
-}
-/* 用一个独立的伪元素承载流光，避免覆盖底线本体 */
+/* 底线固定，流光只在标题下方的裁切区域内移动。 */
 .masthead {
   --sweep: 0;
 }

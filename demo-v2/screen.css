@@ -360,11 +360,12 @@ small {
   opacity: 0.94;
   filter: drop-shadow(0 0 10px rgb(var(--acc-glow-rgb) / 0.55));
 }
-/* 两侧翼线：从屏幕边缘拉到底板斜角，中间亮、两端淡 */
+/* 中轴 800px 包含底板与短翼线，两侧保留给时间和账号工具。 */
 .ov-wings {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  inset: 0 auto auto 50%;
+  transform: translateX(-50%);
+  width: 800px;
   height: 100%;
   pointer-events: none;
 }
@@ -450,7 +451,8 @@ small {
 .tools {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  max-width: 508px;
   position: absolute;
   right: 0;
   bottom: 6px;
@@ -460,16 +462,20 @@ small {
   height: 32px;
 }
 
-time {
-  font: 16px var(--numbers);
-  letter-spacing: 0.02em;
-  color: var(--muted);
+.masthead time {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  font: 17px/24px var(--numbers);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--head);
 }
 
 #back {
   position: absolute;
   left: 0;
-  bottom: 10px;
+  top: 7px;
   padding: 7px 14px;
   border-radius: 8px;
   border: 1px solid var(--edge);

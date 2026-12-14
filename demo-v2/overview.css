@@ -82,7 +82,7 @@
   #screen:has(.home) .ov-plate h1 { letter-spacing: 0; }
   #screen:has(.home) .ov-switch .seg button { padding-block: 0; line-height: 24px; }
   #screen:has(.home) .ov-plate::after { background: linear-gradient(180deg, rgb(var(--masthead-glow-rgb)), rgb(var(--ink-rgb))); }
-  .overview-period { position: absolute; left: 0; top: -76px; }
+  .overview-period { position: absolute; left: 0; top: -82px; }
   .home { grid-template-rows: minmax(0, 1fr) 58px; gap: 12px; padding-bottom: 12px; }
   .ov-panel[data-module="trade"] { grid-area: trade; }
   .ov-panel[data-module="new"] { grid-area: fresh; }
