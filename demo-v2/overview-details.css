@@ -1,0 +1,57 @@
+.brief-expand, #brief-details button {
+  order: 2; display: grid; place-items: center; flex: none;
+  width: 34px; height: 34px; padding: 0; color: var(--muted);
+  border: 0; background: transparent; border-radius: 4px; box-shadow: none;
+}
+.brief-expand:hover, #brief-details button:hover {
+  background-color: rgb(var(--acc-rgb) / .08); color: var(--head);
+}
+.brief-expand:focus-visible, #brief-details :focus-visible {
+  outline: 2px solid var(--acc-soft); outline-offset: -2px;
+}
+#brief-details {
+  color: var(--fg); border: 1px solid rgb(var(--chart-tip-border-rgb)); border-radius: 6px;
+  background: rgb(var(--panel-deep-rgb)); box-shadow: 0 16px 52px rgb(0 0 0 / .48);
+}
+#brief-details header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+
+/* 原生对话框在顶层，不能继承舞台 transform；按设计单位同步放大。 */
+#brief-details {
+  font-size: max(15px, calc(19px * var(--scale))); width: min(57em, 94%); max-width: none;
+  max-height: 90dvh; margin: auto; padding: 0; overflow: hidden;
+}
+#brief-details[open] { display: flex; flex-direction: column; }
+#brief-details::backdrop { background: rgb(var(--bg-deep-rgb) / .74); }
+#brief-details header { flex: none; padding: .7em 1.15em; border-bottom: 1px solid var(--line); }
+#brief-details h2 { font-size: 1.25em; color: var(--head); letter-spacing: 0; }
+#brief-details header span { color: var(--muted); }
+#brief-details form { margin-left: auto; }
+#brief-details button { font-size: 1em; width: 2em; height: 2em; }
+#brief-details svg { width: 1.4em; height: 1.4em; }
+.brief-empty { text-align: center; color: var(--muted); padding: 1.5em; }
+.brief-scroll {
+  min-height: 0; max-height: min(30em, 72dvh); overflow: auto; overscroll-behavior: contain;
+  scroll-padding-top: 2.5em; scrollbar-color: var(--muted) transparent;
+}
+#brief-details table { font: inherit; border-collapse: separate; border-spacing: 0; }
+#brief-details :is(td,th) { font-size: 1em; padding: .42em .85em; letter-spacing: 0; line-height: 1.42; }
+#brief-details thead th { position: sticky; top: 0; background: rgb(var(--panel-rgb)); color: var(--fg); z-index: 1; }
+#brief-details tbody th { padding-left: 1.2em; color: var(--head); }
+#brief-details .sub th { padding-left: 2.6em; font-weight: 400; color: rgb(var(--chart-axis-rgb)); }
+#brief-details td:nth-child(2) { color: var(--muted); }
+#brief-details[data-highlight="month"] td:is(:nth-child(3),:nth-child(4)),
+#brief-details[data-highlight="total"] td:is(:nth-child(5),:nth-child(6)) { background: rgb(var(--acc-rgb) / .05); }
+#brief-details .chosen { background: rgb(var(--acc-rgb) / .11); }
+#brief-details .chosen th { box-shadow: inset 3px 0 var(--acc); color: var(--num-acc); }
+@media (max-width: 800px) {
+  #brief-details header { padding: 10px; gap: 6px; }
+  #brief-details h2 { font-size: 17px; }
+  #brief-details header span { font-size: 13px; }
+  #brief-details :is(td,th) { padding: 9px 8px; font-size: 14px; }
+  #brief-details tr th:first-child { position: sticky; left: 0; white-space: normal; min-width: 8em; max-width: 9em; padding-left: 8px; }
+  #brief-details tbody th { background: rgb(var(--panel-deep-rgb)); }
+  #brief-details thead th:first-child { z-index: 2; }
+  #brief-details .sub th { padding-left: 15px; }
+}

@@ -1,0 +1,274 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#preview {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  padding-inline: 6px;
+}
+#viewport-preview {
+  box-sizing: border-box;
+  width: min(1440px, calc(100vw - 24px));
+  height: min(900px, calc(100dvh - 24px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: var(--fg);
+  background: var(--bg-deep);
+}
+#viewport-preview::backdrop { background: rgb(0 0 0 / 0.72); }
+.viewport-dialog-content {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.viewport-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.viewport-controls h2 { margin-right: auto; white-space: nowrap; }
+.viewport-controls select {
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: var(--fg);
+  background: rgb(var(--panel-deep-rgb));
+  font: inherit;
+  font-size: 14px;
+}
+.viewport-controls button { padding: 4px 10px; }
+.viewport-frame-area {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.viewport-frame-box { overflow: hidden; outline: 1px solid var(--edge); }
+.viewport-frame-box iframe { display: block; border: 0; transform-origin: top left; }
+
+@media (max-width: 1000px) {
+  body { display: block; overflow: auto; }
+  #screen,
+  #screen.is-petro {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    padding: 0 16px;
+    transform: none;
+  }
+  .masthead,
+  .is-petro .masthead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: start;
+    gap: 9px;
+    padding-block: 15px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead::before,
+  .masthead::after,
+  .masthead .sweep { display: none; }
+  .masthead .brand,
+  .is-petro .masthead .brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    gap: 9px;
+    height: auto;
+    /* 顶栏是 justify-items:start 的网格，品牌行默认按内容宽；
+       撑满一行，底板的 width:100% 才真的占满整行 */
+    justify-self: stretch;
+  }
+  .masthead .brand h1,
+  .is-petro .brand h1 { font-size: 25px; letter-spacing: 0; }
+  /* 窄屏没有横向空间给切角底板和翼线：底板撑满一行、去掉切角，翼线收起 */
+  .masthead .ov-plate { width: 100%; height: 40px; }
+  .masthead .ov-plate::before { clip-path: none; }
+  .masthead .ov-plate::after { inset: 1px; clip-path: none; }
+  .masthead .ov-wings { display: none; }
+  #screen:not(.is-petro) .ov-plate h1 { letter-spacing: 0; }
+  .masthead .ov-emblem { width: 21px; }
+  .masthead .ov-switch {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 4px;
+  }
+  .masthead .seg { height: 40px; }
+  .masthead .seg button { height: 36px; padding: 0 12px; font-size: 14px; }
+  .masthead #back,
+  .masthead .tools { position: static; grid-row: 3; }
+  .masthead .tools { grid-column: 2; gap: 8px; }
+  .masthead time { display: none; }
+  .home,
+  .detail,
+  .detail.land,
+  .detail.air,
+  .detail.petro { height: auto; grid-template-rows: auto; }
+  .workspace,
+  .land .topic-grid,
+  .air-grid { grid-template-columns: minmax(0, 1fr); }
+  /* 平台入口：768 档保持 3 列横排（标题式入口，没有缩略图和副标题） */
+  .ports { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .port { grid-template-columns: 3px minmax(0, 1fr) 32px; gap: 12px; }
+  .port strong { font-size: 18px; }
+  .land-middle { grid-row: 1; grid-template-rows: auto auto; }
+  .land-left,
+  .land-right { grid-template-rows: auto; }
+  .land-share { min-height: 258px; }
+  .land .heading strong { font-size: 17px; letter-spacing: 0; }
+  .land-meta { gap: 9px; }
+  .land-rules summary { white-space: nowrap; }
+  .land-rules-note { width: min(390px, calc(100vw - 32px)); }
+  .land-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .land-stage { height: clamp(225px, 53vw, 485px); }
+  .land-trend { flex: auto; height: 250px; }
+  .land-stats { grid-auto-rows: minmax(104px, 1fr); }
+  .land-vehicles { max-height: 330px; }
+  .air-toolbar { flex-wrap: wrap; gap: 6px 12px; padding-bottom: 8px; }
+  .air-scene { grid-row: 1; }
+  .air-figure { min-height: 230px; }
+  .air-left,
+  .air-right { grid-template: auto / minmax(0, 1fr); }
+  .air-passengers { min-width: 0; }
+  .air-plot { width: 100%; }
+  .air-passengers .air-dir { min-height: 190px; }
+  .air-grid .air-route-list { max-height: 155px; }
+  .petro-stage {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    min-height: 250px;
+    aspect-ratio: 16 / 9;
+  }
+  .petro-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 0 0; gap: 12px; }
+  .petro-right { grid-column: 2; }
+}
+
+@media (max-width: 600px) {
+  .masthead .ov-switch { flex-direction: column; align-items: stretch; }
+  .masthead .ov-switch > #theme { align-self: flex-start; }
+  .masthead .seg { width: 100%; }
+  .masthead .seg button { flex: 1; padding-inline: 4px; font-size: 13px; }
+  .viewport-controls { gap: 8px; padding: 8px; }
+  .viewport-controls h2 { font-size: 15px; }
+  .heading:has(.periods) { flex-wrap: wrap; }
+  .periods { font-size: 14px; }
+  .seg button { padding-inline: 8px; font-size: 13px; white-space: nowrap; }
+  .land-meta > .muted { display: none; }
+  .land-kpis { grid-template-columns: 1fr; gap: 7px; }
+  .land-kpi { grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 5px; padding: 8px; }
+  .land-kpi h2 { font-size: 15px; }
+  .land-kpi dt { font-size: 13px; }
+  .land-kpi dd { font-size: 20px; }
+  .land-kpi dd small { font-size: 11px; }
+  .flow-scene .section-title { padding-inline: 10px; }
+  .land .section-title h2 { font-size: 16px; }
+  .land .section-title small { font-size: 12px; }
+  .land-stat { padding-inline: 8px; }
+  .land-stats dt { font-size: 16px; }
+  .land-stats dd { font-size: 24px; }
+  .land-trend-legend { gap: 9px; font-size: 12px; }
+  .land-trend-legend i { width: 17px; }
+  .land-trend-legend i::after { left: 6px; }
+  .flow-selection { flex-wrap: wrap; gap: 4px 12px; padding-inline: 10px; }
+  .flow-selection select { min-width: 0; max-width: 100%; }
+  .flow-count { margin-left: auto; }
+  .air .section-title { flex-wrap: wrap; gap: 2px 6px; }
+  .air .section-title h2 { font-size: 17px; }
+  .air .section-title small { font-size: 12px; }
+  .air .air-stats,
+  .air .air-daily { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .air-risk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .air-compare-controls { flex-wrap: wrap; }
+  .air .air-routes { grid-template-columns: 110px minmax(0, 1fr); }
+  .air .air-donut { width: 110px; }
+  .air-dialog { max-width: calc(100vw - 28px); }
+  .petro-hud { grid-template-columns: minmax(0, 1fr); }
+  .petro-right { grid-column: 1; }
+
+  .ports { grid-template-columns: minmax(0, 1fr); }
+  .port { min-height: 56px; }
+}
+
+/* ── 总览图表版式的窄屏重排 ───────────────────────────────
+   桌面是 12 列两行一屏；1000px 以下改单列纵向滚动。
+   图表必须给固定高度 —— 窄屏面板高度是内容撑出来的，ECharts 会拿到 0。 */
+@media (max-width: 1000px) {
+  /* 窄屏不能用 grid 的 auto 行：面板是 min-height:0 的 flex 容器，
+     最小内容贡献算成 0，整块被压成 16px（只剩边框），内容全溢出到外面。
+     改用 flex 纵向，面板按内容自然撑高。 */
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  /* 加贸保税在桌面是 grid（环形和小卡左右并排），窄屏回到纵向堆叠 */
+  .ov-panel,
+  .ov-map-panel,
+  .ov-panel[data-module="bond"] {
+    display: flex;
+    flex-direction: column;
+    /* flex: none —— 面板里全是 min-height:0 的 flex/grid 子层，最小内容高度只有
+       16px，flex-shrink 会把整块压到只剩边框。窄屏页面本来就该纵向滚动，不许压。 */
+    flex: none;
+    min-height: auto;
+    overflow: visible;
+  }
+  /* 模块级的 flex-basis（vehicle / tax）也要一起覆盖，否则窄屏图表容器还是 165px，
+     而画布是 200px，内容直接溢出面板 */
+  .ov-charts,
+  .ov-panel[data-module="vehicle"] .ov-charts,
+  .ov-panel[data-module="tax"] .ov-charts { flex: none; }
+  .ov-canvas { height: 200px; min-height: 0; }
+  .ov-map-panel .map-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+  }
+  .map-figure .map { flex: none; height: 320px; }
+  .map-side { overflow: visible; }
+  .ov-rank { flex: none; overflow: visible; }
+  .ov-map-panel .section-title { flex-wrap: wrap; }
+  .ov-map-panel .map-note { white-space: normal; }
+}
+@media (max-width: 600px) {
+  .ov-kpis,
+  .ov-minors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 两列卡片只有 150px 宽，长指标名放不下就换行，不截断成省略号 */
+  .ov-kpi-name,
+  .ov-minor-name { white-space: normal; }
+  .ov-kpi { --ov-base: 22px; }
+  .ov-kpi.is-hero { --ov-base: 40px; }
+  .ov-charts { grid-template-columns: minmax(0, 1fr); }
+  .ov-canvas { height: 180px; }
+  .ov-rank-row {
+    grid-template-columns: 78px minmax(0, 1fr) 60px 54px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .map-figure .map { height: 260px; }
+  .ov-map-panel .seg { flex: 1 0 100%; }
+  .ov-map-panel .map-note { margin-left: 0; }
+}

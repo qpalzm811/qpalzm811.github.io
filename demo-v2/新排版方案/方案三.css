@@ -1,0 +1,149 @@
+/* 指挥中心：主数、区域和同比常驻，明细不占用静态展示空间。 */
+.home .section-title::after { order: 1; }
+.home .ov-kpi:is(:hover, :focus-visible) {
+  background-color: rgb(var(--acc-rgb) / .08); color: var(--head);
+}
+.home .ov-kpi { cursor: pointer; }
+.home .ov-kpi:focus-visible {
+  outline: 2px solid var(--acc-soft); outline-offset: -2px;
+}
+.brief-bond {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+  border-top: var(--rule); padding-top: 10px; color: var(--reading); font-size: 16px;
+}
+.brief-bond b { color: var(--muted); margin-left: 10px; font-weight: 400; }
+
+@media (min-width: 1001px) {
+  .home { --ov-donut-title: 26px; }
+  .workspace {
+    grid-template-columns: 456px minmax(0, 1fr) 456px;
+    grid-template-rows: minmax(0, 19fr) minmax(0, 31fr) minmax(0, 20fr) minmax(0, 12fr) minmax(0, 18fr);
+    grid-template-areas:
+      "trade trade trade"
+      "fresh map vehicle"
+      "fresh map tax"
+      "bond  map tax"
+      "bond  map unit";
+    gap: 12px;
+  }
+  .home .section-title { min-height: 52px; }
+  .home h2 { font-size: 22px; }
+  .home .ov-panel { gap: 6px; }
+  .home .ov-panel .ov-kpis { display: grid; grid-template-columns: 1fr; gap: 0; min-height: 0; }
+  .home .ov-panel .ov-kpi {
+    --ov-base: 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline; align-content: center; justify-items: stretch; gap: 0 8px;
+    border: 0; padding: 0 4px;
+  }
+  .home .ov-panel .ov-kpi-name { grid-column: 1 / -1; font-size: 18px; margin: 0; }
+  .home .ov-panel .ov-kpi-value { min-width: 0; gap: 8px; }
+  .home .ov-panel .ov-kpi-yoy { font-size: 18px; white-space: nowrap; }
+  .home .ov-kpi-value small, .home .ov-chart-title small { font-size: 16px; }
+  .home .ov-chart-title { font-size: 18px; }
+  .home .ov-panel .ov-chart-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .home .ov-panel .ov-kpi:first-child b { color: var(--num-acc); }
+
+  /* 横向三组核心数字，右侧只比较同一口径的进口与出口。 */
+  .home .ov-panel[data-module="trade"] {
+    display: grid; grid-template-columns: 76px minmax(0, 1fr) 422px; gap: 18px;
+    align-items: stretch; padding: 0 22px 0 0;
+    background: linear-gradient(104deg, rgb(var(--acc-rgb) / .09), transparent 50%), var(--surface);
+  }
+  .home [data-module="trade"] .section-title {
+    flex-direction: column; justify-content: center; gap: 2px; margin: 0; padding: 0;
+    border-right: var(--rule); background: rgb(var(--acc-rgb) / .06);
+  }
+  .home [data-module="trade"] h2 { writing-mode: vertical-rl; line-height: 1.25; }
+  .home [data-module="trade"] h2::before, .home [data-module="trade"] .section-title::after { display: none; }
+  .home .ov-panel[data-module="trade"] .ov-kpis { grid-template-columns: 1.1fr 1fr 1fr; align-items: center; }
+  .home .ov-panel[data-module="trade"] .ov-kpi {
+    --ov-base: 48px; grid-template-columns: minmax(0, 1fr); gap: 2px; padding-left: 34px;
+  }
+  .home .ov-panel[data-module="trade"] .ov-kpi:first-child { --ov-base: 58px; padding-left: 12px; }
+  .home [data-module="trade"] .ov-kpi + .ov-kpi { border-left: var(--rule); }
+  .home .ov-panel[data-module="trade"] .ov-kpi-name { font-size: 21px; }
+  .home [data-module="trade"] .ov-charts { margin-block: 14px; padding-left: 24px; border-left: var(--rule); }
+
+  /* 两翼纵向排列，长数给完整行。 */
+  .home .ov-panel[data-module="new"] .ov-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px 12px; }
+  .home .ov-panel[data-module="new"] .ov-kpi:first-child { grid-column: 1 / -1; --ov-base: 42px; }
+  .home .ov-panel[data-module="new"] .ov-kpi:not(:first-child) { grid-template-columns: minmax(0, 1fr); --ov-base: 36px; }
+  .home .ov-panel[data-module="new"] .ov-kpi:last-child { border-left: var(--rule); padding-left: 22px; }
+  .home [data-module="new"] .ov-charts { margin-top: 8px; padding-top: 10px; border-top: var(--rule); }
+  .home .ov-panel[data-module="new"] .ov-chart-body { grid-template-columns: minmax(0,1fr) 156px; }
+  .home .ov-legend { font-size: 17px; gap: 10px; }
+  .home .ov-legend li { grid-template-columns: 12px auto; gap: 0 9px; }
+  .home .ov-legend li::before { width: 12px; height: 12px; }
+  .home .ov-legend b { font-size: 23px; }
+  .home .ov-panel:is([data-module="bond"], [data-module="unit"], [data-module="tax"]) { display: flex; align-items: stretch; }
+  .home .ov-panel:is([data-module="bond"], [data-module="vehicle"], [data-module="unit"]) .ov-kpis { grid-template-rows: none; flex: 1; }
+  .home [data-module="vehicle"] .ov-kpi + .ov-kpi { border-top: var(--rule); }
+  .home [data-module="tax"] .ov-charts { padding: 6px 0 0; border-left: 0; border-top: var(--rule); }
+  .home [data-module="unit"] .section-title::after { display: block; }
+  .home .ov-panel[data-module="unit"] .ov-kpi { --ov-base: 36px; }
+  .home [data-module="unit"] .ov-kpis { padding-bottom: 12px; }
+  .home .ov-panel[data-module="bond"] .ov-kpi { --ov-base: 36px; }
+  .home .ov-map-panel .section-title { min-height: 70px; }
+  .home .city-summary { font-size: 16px; }
+  .home .city-summary b { font-size: 24px; }
+  .home .city-summary span:first-child b { font-size: 32px; }
+  .home .ov-map-panel .map-body { grid-template-columns: minmax(0,1fr) 398px; }
+  .home .ov-rank-row { grid-template-columns: 22px 90px minmax(0, 1fr) 80px 79px; font-size: 18px; }
+  .home .ov-rank-value { font-size: 20px; }
+  .home .ov-rank-yoy { font-size: 17px; }
+  .home .ov-rank-rail { height: 8px; }
+  .home .ov-rank li:not(.is-city) { border-bottom: var(--rule); }
+  .home .ov-map-panel .county-info { padding: 10px; background: rgb(var(--county-panel-rgb) / .25); }
+  .home .ov-map-panel .county-value strong { font-size: 28px; }
+  .home .ov-map-panel .county-value small, .home .ov-map-panel .county-value .yoy { font-size: 15px; }
+}
+
+@media (min-width: 1001px) and (min-aspect-ratio: 19/10) {
+  .workspace { gap: 8px 12px; }
+  .home .ov-panel { gap: 2px; }
+  .home .ov-panel .ov-kpi-name, .home .ov-panel .ov-kpi-yoy { line-height: 1.25; font-size: 16px; }
+  .home .ov-panel[data-module="trade"] .ov-kpi:first-child { --ov-base: 46px; }
+  .home .ov-panel[data-module="trade"] .ov-kpi { --ov-base: 40px; }
+  .home .ov-panel[data-module="trade"] h2 { font-size: 19px; }
+  .home .ov-panel[data-module="new"] .ov-kpis { row-gap: 5px; }
+  .home .ov-panel[data-module="new"] .ov-kpi:first-child { --ov-base: 36px; }
+  .home .ov-panel[data-module="new"] .ov-kpi:not(:first-child), .home .ov-panel[data-module="bond"] .ov-kpi { --ov-base: 30px; }
+  .home [data-module="new"] .ov-charts { padding-top: 4px; margin-top: 4px; }
+  .home .ov-legend b { font-size: 19px; }
+  .brief-bond { padding-top: 4px; font-size: 15px; }
+  .home .ov-map-panel .section-title { min-height: 52px; }
+  .home [data-module="unit"] .ov-kpis { padding-bottom: 0; }
+}
+@media (max-width: 1000px) {
+  .brief-bond { font-size: 14px; }
+  .home .ov-chart:not(.is-donut) .ov-canvas { height: 110px; }
+  .home .ov-panel .ov-kpi { align-items: stretch; }
+  .home .ov-panel .ov-kpi.is-hero { --ov-base: 32px; }
+  .home .ov-panel[data-module="bond"] .ov-kpis { grid-template-columns: 1fr 1fr; }
+  .home [data-module="new"] [data-ov-row="31"] { --ov-base: 30px; }
+  .home .ov-panel .section-title { gap: 6px; }
+}
+
+#brief-preview {
+  color: var(--fg); border: 1px solid rgb(var(--chart-tip-border-rgb)); border-radius: 6px;
+  background: rgb(var(--panel-deep-rgb)); box-shadow: 0 16px 52px rgb(0 0 0 / .48);
+}
+#brief-preview {
+  position: absolute; z-index: 2147483100; padding: 18px 22px; width: 454px;
+  font-size: 16px; border-top: 2px solid var(--acc);
+}
+#brief-preview header, .brief-total, .brief-shares {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+#brief-preview header strong { font-size: 19px; color: var(--head); }
+#brief-preview header span, .brief-part > span:first-child { color: rgb(var(--chart-axis-rgb)); }
+.brief-total { margin-block: 8px 12px; }
+.brief-total b { font: 600 26px var(--numbers); color: var(--num-acc); }
+.brief-rail { height: 8px; background: rgb(var(--chart-series-2-rgb)); margin: 6px 0 14px; }
+.brief-rail i { display: block; height: 100%; background: rgb(var(--chart-series-1-rgb)); }
+.brief-part {
+  display: grid; grid-template-columns: 1fr auto 86px; gap: 8px; align-items: center;
+  padding-block: 8px; border-top: 1px solid var(--line);
+}
+.brief-part b { font-weight: 500; }
+.brief-part > span:last-child { text-align: right; }

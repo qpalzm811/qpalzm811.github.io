@@ -1,0 +1,646 @@
+/* 空港旅检专题。颜色与间距统一走 screen.css 的 token。 */
+
+.detail.air {
+  grid-template-rows: 46px minmax(0, 1fr);
+  /* 空港图表色族：入境 / 出境 / 上年同期 / 语义色，与 ECharts 主题共用同一组三元组 */
+  --air-current-rgb: 62 217 238;
+  --air-prior-rgb: 101 139 251;
+  --air-green-rgb: 79 220 174;
+  --air-coral-rgb: 255 127 140;
+  --air-ink-rgb: 6 20 37;
+  --air-panel-rgb: 12 43 67;
+
+  --air-current: rgb(var(--air-current-rgb));
+  --air-prior: rgb(var(--air-prior-rgb));
+  --air-green: rgb(var(--air-green-rgb));
+  --air-coral: rgb(var(--air-coral-rgb));
+}
+
+/* ── 工具条 ───────────────────────────────────────────────── */
+.air-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.air-toolbar strong {
+  color: var(--head);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding-left: 12px;
+  border-left: 3px solid var(--acc);
+}
+.air-source {
+  margin-right: auto;
+  color: var(--acc-soft);
+  font-size: 15px;
+}
+.air-action,
+.air-dialog button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  color: #cff9ff;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: rgb(var(--air-panel-rgb) / 0.7);
+  font: inherit;
+  font-size: 15px;
+}
+.air-action:hover,
+.air-dialog button:hover {
+  background: rgba(22, 65, 94, 0.9);
+  border-color: rgb(var(--acc-glow-rgb) / 0.55);
+}
+
+/* ── 三列骨架 ─────────────────────────────────────────────── */
+.air-grid {
+  display: grid;
+  grid-template-columns: 510px minmax(0, 1fr) 434px;
+  min-height: 0;
+  gap: 14px;
+}
+.air-left,
+.air-right {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  gap: 14px;
+}
+.air-left {
+  /* 概览按内容定高（7 项三行），旅客图吃掉剩余空间。
+     航线占比已挪到右列底部，左列不再被它分走高度。 */
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.air-right {
+  /* 风险态势一行定高、设备列表吃剩余、航线占比定高 */
+  grid-template-rows: 148px minmax(0, 1fr) 204px;
+}
+.air-panel,
+.air-scene {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+.air-passengers > .air-panel {
+  height: 100%;
+}
+.air .section-title {
+  flex: none;
+}
+.air .up {
+  color: var(--air-green);
+}
+.air .down {
+  color: var(--air-coral);
+}
+
+/* ── 指标格：数字近白、标签灰蓝、同比小字 ─────────────────── */
+.air-stats,
+.air-daily,
+.air-risk,
+.air-device-summary {
+  display: grid;
+  text-align: center;
+}
+.air-stats,
+.air-device-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* 概览 7 项（三列三行）压成两行卡片：标签行 = 图标 + 指标名 + 单位，数值行 = 数字 + 同比。
+   这样左列还能留给旅客对比图。 */
+.air-stats {
+  flex: 1;
+  align-content: center;
+  gap: 8px 0;
+}
+/* 风险 4 项一行排开：右列省下一行高度给设备列表，6 台设备能一次看全 */
+.air-risk {
+  flex: 1;
+  align-content: center;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.air-stat,
+.air-risk > div,
+.air-daily > div,
+.air-device-summary > div {
+  min-width: 0;
+}
+.air-stat,
+.air-risk > div {
+  padding: 0 6px;
+  text-align: left;
+}
+.air-stat + .air-stat,
+.air-risk > div + div,
+.air-daily > div + div,
+.air-device-summary > div + div {
+  border-left: 1px solid var(--line);
+}
+/* 每行第一格不画竖线，否则换行后行首会多出一条 */
+.air-stat:nth-child(3n + 1) {
+  border-left: 0;
+}
+.air-stats dt,
+.air-risk dt,
+.air-daily dt,
+.air-device-summary dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+.air-stats dt small,
+.air-daily dd small {
+  margin-left: 5px;
+  color: var(--dim);
+}
+.air-stats dd,
+.air-daily dd,
+.air-risk dd,
+.air-device-summary dd {
+  color: var(--num);
+  font: 600 31px / 1.2 var(--numbers);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.air-stat dt,
+.air-risk dt {
+  font-size: 14px;
+}
+.air-stat dt small {
+  margin-left: 0;
+  font-size: 12px;
+}
+/* 指标卡图标 28px：没有外框了，图形顶满盒子，28px 已经很清楚 */
+.air-stat .air-business-icon,
+.air-risk .air-business-icon {
+  width: 28px;
+  height: 28px;
+}
+/* 风险一行 4 列，每格只有约 99px：图标和字号都要收，否则「截留物批次」放不下 */
+.air-risk .air-business-icon {
+  width: 20px;
+  height: 20px;
+}
+.air-risk dt {
+  gap: 3px;
+  font-size: 13px;
+}
+.air-risk dd {
+  font-size: 26px;
+}
+.air-risk dd small {
+  margin-left: 3px;
+  font-size: 12px;
+}
+.air-stat dd {
+  font-size: 24px;
+}
+.air-stat .air-change {
+  margin-left: 4px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.air-risk dd small {
+  margin-left: 4px;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.air-risk > div {
+  padding: 0 5px;
+}
+.air-change {
+  color: var(--dim);
+  font: 15px var(--numbers);
+}
+.air-change.up {
+  color: var(--air-green);
+}
+.air-change.down {
+  color: var(--air-coral);
+}
+
+/* ── 旅客对比图：入境、出境上下两张，共用月份轴和 y 轴上限 ───── */
+.air-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.air-legend span:last-child {
+  color: var(--dim);
+}
+.air-legend i,
+.air-route-list i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 6px;
+  background: var(--route, var(--air-current));
+}
+/* 上年同期：与本年同色但虚化，与柱状图里的虚化柱一致 */
+.air-legend i.is-prior {
+  background: var(--air-current);
+  opacity: 0.34;
+}
+/* 选择器和图例同一行：去掉粒度开关后有富余，省下一行高度给图表 */
+.air-compare-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.air-compare-controls .air-legend {
+  margin-left: auto;
+}
+.air-compare-controls select,
+.air-select {
+  min-height: 32px;
+  padding: 3px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: rgb(var(--air-panel-rgb) / 0.7);
+  color: #d3edf8;
+  font: inherit;
+  font-size: 15px;
+}
+.air-select {
+  min-height: 28px;
+  padding: 2px 8px;
+  font-size: 14px;
+}
+.air-title-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.air-compare-controls :focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.air-dir {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.air-dir + .air-dir {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.air-dir-head {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.air-dir-head b {
+  color: var(--head);
+  font-size: 15px;
+  font-weight: 600;
+}
+.air-dir-head span {
+  font-family: var(--numbers);
+  white-space: nowrap;
+}
+.air-dir-head em {
+  display: inline-block;
+  margin-left: 3px;
+  font-style: normal;
+}
+.air-plot {
+  position: relative;
+  flex: 1;
+  min-height: 96px;
+}
+
+/* ── 航线占比 ─────────────────────────────────────────────── */
+.air-routes {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+.air-donut {
+  width: 126px;
+  height: 126px;
+  margin-inline: auto;
+}
+.air-route-list {
+  margin: 0;
+  padding: 0 6px 0 0;
+  max-height: 100%;
+  overflow: auto;
+  list-style: none;
+}
+.air-route-list li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto 52px;
+  align-items: center;
+  gap: 8px;
+  min-height: 31px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--muted);
+  transition: background 0.2s var(--ease);
+}
+.air-route-list li:last-child {
+  border-bottom: 0;
+}
+.air-route-list li:hover,
+.air-route-list li:focus-visible {
+  background: rgb(var(--air-current-rgb) / 0.09);
+}
+.air-route-list b {
+  color: var(--num);
+  font-family: var(--numbers);
+  font-weight: 600;
+}
+.air-route-list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.air-route-list small,
+.air-route-list b {
+  text-align: right;
+}
+.air-route-list small {
+  color: var(--dim);
+  font-family: var(--numbers);
+}
+
+/* ── 业务图标：纯图形，内联 SVG，轻微流光 ─────────────────── */
+.air-business-icon {
+  display: inline-grid;
+  position: relative;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  vertical-align: middle;
+  flex: none;
+}
+/* 矢量图标，任意倍率都锐利。图形按 24×24 画满整个盒子，不套外框；
+   颜色全部吃 CSS 变量，A / C 两版换色不用重画图标。 */
+.glyph-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--acc-soft);
+  filter: drop-shadow(0 0 3px rgb(var(--acc-rgb) / 0.45));
+}
+.air-business-icon .air-icon-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: air-icon-glow 6s ease-in-out infinite;
+}
+.air-icon-shine {
+  fill: #fff;
+  filter: none;
+  opacity: 0.65;
+}
+@keyframes air-icon-glow {
+  0%,
+  60% {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  92%,
+  100% {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+    opacity: 0;
+  }
+  76% {
+    clip-path: polygon(30% 0, 48% 0, 22% 100%, 4% 100%);
+    opacity: 0.65;
+  }
+  86% {
+    clip-path: polygon(76% 0, 94% 0, 68% 100%, 50% 100%);
+    opacity: 0.65;
+  }
+}
+
+.air-stat dt,
+.air-risk dt {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  white-space: nowrap;
+}
+.air-daily > div {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  text-align: left;
+  padding: 0 8px;
+}
+.air-daily .air-business-icon {
+  grid-row: 1 / 3;
+  width: 38px;
+  height: 38px;
+}
+.air-daily dt {
+  white-space: nowrap;
+}
+.air-daily dd {
+  font-size: 25px;
+}
+.air-daily dd small {
+  margin-left: 2px;
+  font-size: 13px;
+}
+
+/* ── 中部现场画面 ─────────────────────────────────────────── */
+.air-scene {
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgb(var(--air-ink-rgb));
+  box-shadow: var(--glow);
+}
+.air-daily {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  flex: none;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgb(var(--panel-rgb) / 0.6), rgb(var(--panel-deep-rgb) / 0.5));
+}
+.air-figure {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: rgb(var(--air-ink-rgb));
+}
+.air-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 画面四周压暗，把视线收向中部 */
+.air-figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 78% 72% at 50% 52%, transparent 42%, rgba(4, 12, 24, 0.72) 100%),
+    linear-gradient(180deg, rgb(var(--air-ink-rgb) / 0.55), transparent 22%, transparent 80%, rgb(var(--air-ink-rgb) / 0.6));
+}
+/* 泉州位置的信标脉冲，让中部画面有"在线"感 */
+.air-figure::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 49.5%;
+  top: 40.7%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 206, 131, 0.85);
+  pointer-events: none;
+  animation: air-beacon 2.8s var(--ease-io) infinite;
+}
+@keyframes air-beacon {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+/* ── 风险与设备 ───────────────────────────────────────────── */
+/* 列数、间距和分隔线在上面「指标格」一节统一给，这里不再重复覆盖 */
+.air-device-summary {
+  flex: none;
+  padding: 10px 0 15px;
+  border-bottom: 1px solid var(--line);
+}
+.air-device-list {
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 2px;
+}
+.air-device-list table {
+  width: 100%;
+  table-layout: fixed;
+}
+.air-device-list th,
+.air-device-list td {
+  padding: 9px 8px;
+}
+.air-device-list th:first-child,
+.air-device-list td:first-child {
+  text-align: left;
+  width: 66%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg);
+}
+.air-device-list td:last-child {
+  overflow-wrap: anywhere;
+}
+.air-device-list thead {
+  position: sticky;
+  top: 0;
+  background: #0c253b;
+}
+.air-device-status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 7px 2px 0;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.air-device-status.maintenance {
+  color: var(--gold);
+}
+.air-empty {
+  padding: 16px 7px;
+  color: var(--dim);
+}
+
+/* ── 导入对话框 ───────────────────────────────────────────── */
+.air-dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 22px;
+  color: #e4f7ff;
+  border: 1px solid rgba(110, 176, 206, 0.5);
+  border-radius: 12px;
+  background: #092239;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+}
+.air-dialog::backdrop {
+  background: rgba(2, 11, 20, 0.73);
+  backdrop-filter: blur(3px);
+}
+.air-dialog form {
+  display: grid;
+  gap: 14px;
+}
+.air-dialog label,
+.air-dialog p {
+  font-size: 15px;
+}
+.air-dialog label {
+  color: var(--muted);
+}
+.air-dialog input {
+  max-width: 100%;
+}
+.air-dialog form > div {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+}
+.air-dialog .air-error {
+  color: #ffb1aa;
+}
+.air-dialog .air-error:empty {
+  display: none;
+}
+.air-dialog button[type="submit"] {
+  background: #115476;
+  border-color: rgb(var(--acc-glow-rgb) / 0.5);
+}
+.air-dialog button:disabled {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .air-business-icon .air-icon-shine,
+  .air-figure::before {
+    display: none;
+  }
+}

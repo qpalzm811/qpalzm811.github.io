@@ -1,0 +1,156 @@
+/* 当前版：横向总量带，中央全高县区，两翼原位巡展。 */
+.tour-control, .tour-nav button {
+  display: grid; place-items: center; background: none; border: 0; box-shadow: none; padding: 0;
+  color: var(--reading); width: 34px; height: 34px; border-radius: 4px;
+}
+.tour-control:hover, .home .ov-kpi:is(:hover, :focus-visible) { background-color: rgb(var(--acc-rgb) / .08); }
+.tour-control:not(.is-paused) .tour-play, .tour-control.is-paused .tour-pause { display: none; }
+.tour-control.is-paused { color: var(--gold); }
+.tour-totals {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center;
+  background: linear-gradient(90deg, transparent, rgb(var(--acc-rgb) / .07), transparent), var(--surface);
+  border-block: 1px solid var(--edge);
+}
+.home .ov-kpi { cursor: pointer; }
+.home .tour-totals .ov-kpi {
+  --ov-base: 52px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
+  padding: 0 34px; column-gap: 8px; border-left: var(--rule);
+}
+.home .tour-totals .ov-kpi:first-child { border: 0; }
+.tour-totals .ov-kpi-name { grid-column: 1 / -1; margin: 0; color: var(--head); font-size: 19px; }
+.home .tour-totals .ov-kpi b { color: var(--num-acc); line-height: 1.12; }
+.home .tour-totals [data-ov-row="53"] b { color: var(--gold); }
+.home .tour-totals small, .tour-totals .yoy { font-size: 18px; white-space: nowrap; }
+.home .ov-panel { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.home .ov-panel .section-title { margin: 0; padding: 0; gap: 8px; min-height: 50px; }
+.home .ov-panel .section-title::after { order: 1; }
+.home .ov-panel .brief-expand { order: 3; }
+.home h2 { font-size: 21px; }
+.tour-nav { display: flex; align-items: center; order: 2; color: var(--reading); font-size: 16px; }
+.tour-nav span { margin-right: 8px; }
+.tour-nav button { width: 24px; }
+.tour-nav button::before { content: ''; width: 8px; height: 8px; border-radius: 4px; background: var(--muted); opacity: .55; }
+.tour-nav button:hover::before, .tour-nav button[aria-pressed=true]::before { opacity: 1; background: var(--acc); }
+.tour-nav button[aria-pressed=true]::before { width: 20px; }
+.tour-stack { flex: 1; display: grid; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.tour-none { grid-area: 1 / 1; place-self: center; color: var(--reading); }
+/* 页共用同一格，非当前页保留图表实测尺寸，退出焦点顺序和无障碍树。 */
+.tour-page { grid-area: 1 / 1; display: grid; min-height: 0; min-width: 0; position: relative; }
+.tour-page[inert], .tour-page .ov-chart[inert] { visibility: hidden; pointer-events: none; }
+.tour-page .ov-chart[inert] { position: absolute; inset: 0; }
+.tour-page.with-chart:has(.tour-values:not([hidden])) { grid-template-columns: minmax(0, 1fr) 46%; gap: 14px; }
+.tour-page .ov-chart, .tour-page .ov-chart-body, .tour-page .ov-canvas { min-width: 0; min-height: 0; }
+.tour-page .ov-chart-title { justify-content: center; margin: 0; }
+.tour-page .is-donut .ov-chart-title { display: none; }
+.tour-page .is-donut .ov-chart-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0; }
+.tour-page .ov-legend { display: flex; justify-content: space-around; }
+.tour-page .ov-legend li { display: flex; gap: 5px; white-space: nowrap; }
+.tour-page .ov-legend li b { font-size: 15px; }
+.home [data-module="new"] .ov-legend li { display: grid; }
+.tour-values { min-width: 0; display: grid; grid-auto-rows: minmax(0, 1fr); align-items: stretch; }
+.home .tour-values .ov-kpi {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 6px; align-content: center;
+  align-items: baseline; padding: 0; margin: 0; border: 0; --ov-base: 32px;
+}
+.home .tour-values .ov-kpi + .ov-kpi { border-top: var(--rule); }
+.home .tour-values .ov-kpi-name { grid-column: 1 / -1; margin: 0; line-height: 1.3; font-size: 17px; }
+.home .tour-values .yoy { font-size: 16px; white-space: nowrap; }
+.home .tour-values .ov-kpi-value small { font-size: 15px; }
+.home .tour-values .ov-kpi:first-child b { color: var(--num-acc); }
+.home .tour-page.is-list .ov-kpi {
+  grid-template-columns: auto minmax(0, 1fr) minmax(114px, max-content); gap: 8px;
+}
+.home .tour-page.is-list .ov-kpi-name { grid-column: auto; }
+.home .tour-page.is-list .ov-kpi-value { justify-content: flex-end; }
+.tour-values .yoy { text-align: right; }
+.home [data-module="bond"] .with-chart .ov-kpi { --ov-base: 25px; }
+.home [data-module="bond"] .with-chart .ov-kpi-name { font-size: 15px; }
+.home [data-module="bond"] .with-chart .yoy { font-size: 14px; }
+.home [data-module="unit"] .ov-kpi.is-hero { --ov-base: 38px; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px; }
+.home [data-module="unit"] .ov-kpi-name { grid-column: auto; }
+.home [data-module="unit"] .ov-kpi-value { justify-content: center; }
+.home [data-module="tax"] .is-list .tour-values { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.home [data-module="tax"] .tour-page .tour-values .ov-kpi {
+  grid-template-columns: minmax(0, 1fr) auto; gap: 5px; border: none; --ov-base: 30px;
+}
+.home [data-module="tax"] .tour-page .tour-values .ov-kpi-name { grid-column: 1; }
+.home [data-module="tax"] .tour-page .tour-values .ov-kpi-value { grid-row: 2; grid-column: span 2; justify-content: start; }
+.home [data-module="tax"] .tour-page .ov-kpi.comparable::after {
+  content: ''; grid-column: span 2; height: 5px; border-radius: 2px;
+  background: linear-gradient(to right, var(--acc) var(--tax-share), rgb(var(--line-rgb) / .15) 0);
+}
+.home [data-module="tax"] .ov-kpi:nth-child(2)::after { --acc: var(--blue); }
+.home [data-module="vehicle"] .tour-values { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; grid-auto-flow: dense; grid-template-rows: 1.6fr 1fr 1fr; }
+.home [data-module="vehicle"] .tour-values .ov-kpi:nth-child(odd) { grid-column: 1; }
+.home [data-module="vehicle"] .tour-values .ov-kpi:nth-child(even) { grid-column: 2; }
+.home [data-module="vehicle"] .tour-page .tour-values .ov-kpi { --ov-base: 22px; grid-template-columns: auto minmax(0,1fr) auto; gap: 5px; }
+.home [data-module="vehicle"] .tour-values .yoy { font-size: 14px; }
+.home [data-module="vehicle"] .ov-kpi:nth-child(n+3) .yoy { display: none; }
+.home [data-module="vehicle"] .tour-page .tour-values .ov-kpi:nth-child(-n+2) { grid-template-columns: minmax(0,1fr) auto; --ov-base: 30px; border: 0; }
+.home [data-module="vehicle"] .tour-page .tour-values .ov-kpi:nth-child(-n+2) .ov-kpi-name { grid-column: 1 / -1; }
+.home [data-module="vehicle"] .tour-page .tour-values .ov-kpi:nth-child(-n+2) .ov-kpi-value { justify-content: start; }
+.home [data-module="vehicle"] .tour-values .ov-kpi:nth-child(2) b { color: var(--num-acc); }
+
+@media (min-width: 1001px) {
+  .home { grid-template-rows: 112px minmax(0, 1fr) 56px; --ov-donut-title: 26px; }
+  .home:has(.tour-totals[hidden]) { grid-template-rows: minmax(0, 1fr) 56px; }
+  .workspace {
+    grid-template-columns: 502px minmax(0, 1fr) 502px;
+    grid-template-rows: minmax(0, 38fr) minmax(0, 38fr) minmax(0, 4fr) minmax(0, 20fr);
+    grid-template-areas: 'trade map fresh' 'vehicle map bond' 'tax map bond' 'tax map unit';
+    gap: 12px;
+  }
+  .ov-map-panel .map-body { grid-template-columns: minmax(0, 1fr) 366px; gap: 10px 16px; }
+  .ov-map-panel .county-value + .county-value { padding-left: 8px; }
+  .ov-rank li:nth-child(even):not(.is-city) { background: rgb(var(--line-rgb) / .035); }
+  .home .ov-rank-row { font-size: 17px; grid-template-columns: 22px 86px minmax(0, 1fr) 70px 74px; }
+  .home .ov-rank-value { font-size: 19px; }
+}
+@media (min-width: 1001px) and (min-aspect-ratio: 19/10) {
+  .home { grid-template-rows: 90px minmax(0, 1fr) 48px; gap: 8px; }
+  .workspace { gap: 8px 12px; }
+  .home .tour-totals .ov-kpi { --ov-base: 46px; }
+  .home .ov-panel .section-title { min-height: 38px; }
+  .home .ov-panel { padding-bottom: 6px; }
+  .home [data-module="bond"] .with-chart .ov-kpi { --ov-base: 21px; }
+  .home [data-module="tax"] .tour-page .tour-values .ov-kpi { gap: 2px; --ov-base: 26px; }
+}
+@media (max-width: 1000px) {
+  .home .tour-totals { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; padding-block: 14px; }
+  .home .tour-totals .ov-kpi { --ov-base: 36px; padding: 0 16px; }
+  .home .tour-totals .ov-kpi:nth-child(odd) { border: 0; }
+  .tour-stack { flex: none; height: 252px; }
+  .tour-page .ov-canvas { height: 100%; }
+  [data-module="unit"] .tour-stack, [data-module="tax"] .tour-stack { height: 100px; }
+  .home .ov-panel[data-module="unit"] .section-title { gap: 8px; }
+}
+@media (max-width: 600px) {
+  .overview-period { gap: 4px; }
+  .overview-period .seg button { padding-inline: 4px; }
+  .home h2 { font-size: 17px; }
+  .home .ov-panel .section-title { gap: 3px; }
+  .tour-nav { font-size: 13px; }
+  .tour-nav button { width: 20px; }
+  .tour-nav span { margin-right: 4px; }
+  .home .tour-totals .ov-kpi { grid-column: auto; --ov-base: 30px; display: flex; padding: 0 10px; }
+  .home .tour-totals :is(.ov-kpi-name, small, .yoy) { font-size: 14px; }
+  .tour-stack { height: 304px; }
+  .tour-page.with-chart:has(.tour-values:not([hidden])) { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 6px; }
+  .tour-page .is-donut .ov-chart-body { grid-template-columns: 1fr auto; grid-template-rows: 1fr; gap: 10px; }
+  .tour-page .ov-legend { display: grid; }
+  .home .tour-page .tour-values .ov-kpi { grid-column: auto; --ov-base: 24px; }
+  .home .tour-page .tour-values :is(.ov-kpi-name, .yoy) { font-size: 14px; }
+  .home .tour-page.is-list .ov-kpi { grid-template-columns: minmax(0,1fr) auto; }
+  .home .tour-page.is-list .ov-kpi-name { grid-column: 1 / -1; }
+  .home .tour-page.is-list .ov-kpi-value { justify-content: start; }
+  .home [data-module="bond"] .with-chart .ov-kpi { grid-template-columns: 86px minmax(0,1fr) auto; --ov-base: 20px; min-height: 40px; gap: 2px; }
+  .home [data-module="bond"] .with-chart .ov-kpi-name { grid-column: auto; }
+  .home [data-module="unit"] .ov-kpi.is-hero { grid-template-columns: 1fr auto; --ov-base: 32px; gap: 4px; }
+  .home [data-module="unit"] .ov-kpi-name { grid-column: span 2; }
+  .home [data-module="unit"] .ov-kpi-value { justify-content: start; }
+  .home [data-module="vehicle"] .tour-values { column-gap: 12px; }
+  .home [data-module="vehicle"] .tour-page .tour-values .ov-kpi:nth-child(n) { display: flex; align-items: start; --ov-base: 22px; gap: 0; }
+  .home [data-module="tax"] .is-list .tour-values { gap: 16px; }
+  .home [data-module="tax"] .tour-page .tour-values .ov-kpi { display: flex; align-items: stretch; --ov-base: 22px; gap: 2px; }
+  .home [data-module="tax"] .tour-values .yoy { text-align: left; }
+}

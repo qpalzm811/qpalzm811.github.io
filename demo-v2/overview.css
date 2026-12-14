@@ -1,0 +1,258 @@
+/* 总览共用的指标、县区、图表和窄屏布局，位于各版桌面排版之前。 */
+.ov-switch .ico-brief { clip-path: polygon(0 0,100% 0,100% 30%,0 30%,0 46%,100% 46%,100% 100%,0 100%); }
+.home {
+  --reading: rgb(var(--chart-axis-rgb));
+  --rule: 1px solid var(--line);
+  --ov-donut-title: 22px;
+  position: relative;
+}
+.home h2, .home .port strong, .home .ov-rank-row { letter-spacing: 0; }
+.home .panel { border-radius: 6px; }
+.home .section-title { min-height: 44px; border: 0; }
+.home .section-title h2 { gap: 9px; }
+.home .section-title h2::before { height: 18px; box-shadow: none; }
+.home .section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--edge), transparent);
+}
+.home .ov-map-panel .section-title::after { display: none; }
+.overview-period, .city-summary { display: flex; align-items: center; gap: 16px; }
+.overview-period .ov-month {
+  height: 38px; width: 148px; padding: 0 10px; border: 1px solid var(--edge);
+  border-radius: 6px; background: var(--bg); color: var(--head); cursor: pointer;
+  font-family: inherit; font-size: 17px; font-weight: 500;
+}
+.ov-month:disabled { cursor: default; opacity: 1; }
+.ov-month:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.overview-period .seg { height: 38px; border-radius: 6px; }
+.overview-period .seg button { height: 30px; border-radius: 4px; color: var(--reading); }
+.overview-period .seg [aria-pressed="true"] { color: var(--head); background: rgb(var(--acc-rgb) / .21); }
+.city-summary { font-size: 14px; color: var(--reading); white-space: nowrap; }
+.city-summary b { margin-left: 4px; font: 600 22px var(--numbers); color: var(--num); }
+.city-summary span:first-child b { color: var(--num-acc); }
+
+/* 数字和单位始终为一组。主、次指标以字阶和留白区分，不再嵌套小卡。 */
+.home :is(.ov-kpi, .ov-minor) { background: none; border: 0; border-radius: 0; padding: 0; }
+.home :is(.ov-kpi-name, .ov-minor-name, .ov-chart-title, .ov-rank-title) { color: var(--reading); }
+.home :is(.ov-kpi-value, .ov-minor-value, .ov-chart-title, .ov-rank-title) small { color: var(--reading); font-size: 14px; }
+.home :is(.ov-kpi-value, .ov-minor-value) { min-width: 0; gap: 5px; }
+.home :is(.ov-kpi-value, .ov-minor-value) b { font-family: var(--numbers); line-height: 1.24; color: var(--num); }
+.home .ov-kpi-name { font-size: 16px; }
+.home .ov-minor-yoy { font-size: 14px; }
+.home .ov-kpi-yoy { margin-top: 0; }
+.home .ov-kpi-name, .home .ov-minor-name { white-space: normal; overflow: visible; }
+.home .ov-chart-title { font-size: 16px; }
+.home .ov-legend { gap: 6px; color: var(--reading); }
+.home .ov-legend li { display: grid; grid-template-columns: 9px auto; gap: 0 6px; align-items: center; padding: 2px; }
+.home .ov-legend li::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: rgb(var(--chart-series-1-rgb)); }
+.home .ov-legend li + li::before { background: rgb(var(--chart-series-2-rgb)); }
+.home .ov-legend b { grid-column: 2; font: 500 17px/1.25 var(--numbers); color: var(--head); }
+.home .ov-chart:not(.is-donut) .ov-chart-body { grid-template-columns: minmax(0, 1fr); }
+.home .ov-empty { font-size: 14px; line-height: 1.4; color: var(--muted); }
+
+/* 海图底纹限定在地图后方；只用真实轮廓，选区以金色边界和排行呼应。 */
+.home .map-figure {
+  background:
+    linear-gradient(rgb(var(--grid-rgb) / .068) 1px, transparent 1px) center / 34px 34px,
+    linear-gradient(90deg, rgb(var(--grid-rgb) / .068) 1px, transparent 1px) center / 34px 34px,
+    linear-gradient(145deg, rgb(var(--county-panel-rgb) / .36), transparent);
+}
+.home .map-figure .map { padding: 7px; filter: drop-shadow(0 5px 0 rgb(var(--county-stroke-rgb))) drop-shadow(0 4px 8px rgb(var(--county-shadow-rgb) / .75)); }
+.home .region.selected:not(:focus-visible) { stroke: var(--gold); }
+.home .map-label { font-weight: 500; }
+.home .legend { padding: 4px 8px; color: var(--reading); font-size: 14px; }
+.home .county-info h3 { color: var(--gold); }
+.home .ov-rank { counter-reset: position; }
+.home .ov-rank li:not(.is-city) { counter-increment: position; }
+.home .ov-rank-rail { height: 6px; background: rgb(var(--line-rgb) / .12); }
+.home .ov-rank-rail i { background: linear-gradient(90deg, var(--blue), var(--acc)); }
+.home .ov-rank-row[aria-pressed="true"] { background: rgb(var(--gold-rgb) / .10); }
+.home .ov-rank-row[aria-pressed="true"] .ov-rank-name { color: var(--gold); }
+.home .ov-rank-row[aria-pressed="true"] .ov-rank-rail i { background: var(--gold); }
+.home .is-city .ov-rank-rail { visibility: hidden; }
+.home .port { border-radius: 5px; }
+.home .port-bar { background: var(--topic, var(--acc)); box-shadow: none; }
+.home .port-arrow { color: var(--topic, var(--acc)); }
+.home [href="#land"] { --topic: var(--gold); }
+.home [href="#air"] { --topic: var(--green); }
+
+@media (min-width: 1001px) {
+  #screen:has(.home) .ov-plate h1 { letter-spacing: 0; }
+  #screen:has(.home) .ov-switch .seg button { padding-block: 0; line-height: 24px; }
+  #screen:has(.home) .ov-plate::after { background: linear-gradient(180deg, rgb(var(--masthead-glow-rgb)), rgb(var(--ink-rgb))); }
+  .overview-period { position: absolute; left: 0; top: -76px; }
+  .home { grid-template-rows: minmax(0, 1fr) 58px; gap: 12px; padding-bottom: 12px; }
+  .ov-panel[data-module="trade"] { grid-area: trade; }
+  .ov-panel[data-module="new"] { grid-area: fresh; }
+  .ov-panel[data-module="vehicle"] { grid-area: vehicle; }
+  .ov-panel[data-module="bond"] { grid-area: bond; }
+  .ov-panel[data-module="tax"] { grid-area: tax; }
+  .ov-panel[data-module="unit"] { grid-area: unit; }
+  .ov-map-panel { grid-area: map; }
+  .ov-panel { gap: 8px; }
+  .ov-canvas { min-height: 0; }
+  .ov-charts, .ov-panel[data-module="vehicle"] .ov-charts { flex: 1 1 0; gap: 16px; }
+  .ov-kpis { flex: none; gap: 0; }
+  .ov-kpi + .ov-kpi { border-left: var(--rule); padding-left: 16px; }
+  .ov-kpi { --ov-base: 30px; }
+  .ov-minor { --ov-base: 22px; }
+
+  [data-module="trade"] .ov-minor, [data-module="bond"] .ov-minor {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 76px;
+    gap: 6px;
+    align-items: center;
+  }
+  [data-module="trade"] .ov-minor + .ov-minor { border-top: var(--rule); }
+  .ov-minor-value { justify-content: end; margin: 0; }
+  .ov-minor-yoy { text-align: right; }
+
+  /* 左列：新业态的长数字独占宽列，加贸的四个指标与环图并排。 */
+  [data-module="new"] .ov-kpis { grid-template-columns: 1fr .94fr 1.54fr; }
+  [data-module="new"] .ov-kpi { --ov-base: 25px; }
+  [data-module="new"] .ov-kpi + .ov-kpi { padding-left: 10px; }
+  [data-module="new"] .ov-minors { border-top: var(--rule); padding-top: 8px; gap: 22px; }
+  [data-module="new"] .ov-minor { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+  [data-module="new"] .ov-minor-name { grid-column: 1 / -1; }
+  [data-module="new"] .ov-minor-value { justify-content: start; }
+  [data-module="new"] .ov-chart-body { gap: 0; }
+  .ov-panel[data-module="bond"] {
+    grid-template-columns: minmax(0, 1fr) 205px;
+    grid-template-rows: 44px minmax(0, 1fr) auto auto;
+    gap: 5px 14px;
+  }
+  .ov-panel[data-module="bond"] .ov-kpis { grid-column: 1; grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
+  [data-module="bond"] .ov-kpi { --ov-base: 23px; display: grid; grid-template-columns: 1fr auto; align-items: center; border: none; padding: 0; align-content: center; }
+  [data-module="bond"] .ov-kpi-name { grid-column: span 2; font-size: 14px; line-height: 1.25; margin: 0; }
+  [data-module="bond"] .ov-minors { grid-column: 1 / -1; border-top: var(--rule); padding-top: 6px; }
+  [data-module="bond"] .ov-charts { margin: 0; }
+  [data-module="bond"] .ov-chart-title { justify-content: center; }
+  [data-module="bond"] .ov-chart-body { gap: 0; }
+  .home [data-module="bond"] .ov-empty { font-size: 13px; }
+
+  /* 右列：旅客、税收、备案，随指标数逐级减小。 */
+  [data-module="vehicle"] .ov-kpis { gap: 16px; }
+  [data-module="vehicle"] .ov-kpi + .ov-kpi { padding-left: 0; border: 0; }
+  [data-module="vehicle"] .ov-kpi { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; --ov-base: 28px; }
+  [data-module="vehicle"] .ov-kpi-name { grid-column: span 2; }
+  [data-module="vehicle"] .ov-chart-body { gap: 0; }
+  [data-module="vehicle"] .ov-charts { border-top: var(--rule); padding-top: 8px; }
+  .ov-panel[data-module="tax"] {
+    display: grid; grid-template-columns: 164px minmax(0, 1fr); grid-template-rows: 44px minmax(0, 1fr);
+  }
+  [data-module="tax"] .section-title { grid-column: span 2; }
+  [data-module="tax"] .ov-kpis.is-solo .ov-kpi { --ov-base: 36px; align-items: start; gap: 4px; }
+  [data-module="tax"] .ov-charts { padding-left: 20px; border-left: var(--rule); }
+  .ov-panel[data-module="unit"] { display: grid; grid-template-columns: 150px 1fr; align-items: center; padding-block: 0; }
+  [data-module="unit"] .section-title { margin: 0; padding: 0; }
+  .home [data-module="unit"] .section-title::after { display: none; }
+  [data-module="unit"] .ov-kpi.is-hero { display: grid; grid-template-columns: 1fr auto; align-items: baseline; --ov-base: 32px; }
+  [data-module="unit"] .ov-kpi-name { grid-column: span 2; }
+
+  /* 县区表和地图共用一块区域，选区详情只占地图下方，不挤压排行。 */
+  .ov-map-panel .section-title { min-height: 58px; border-bottom: var(--rule); margin-bottom: 12px; }
+  .ov-map-panel .map-body {
+    grid-template-columns: minmax(0, 1fr) 366px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 12px 18px;
+  }
+  .map-side { display: contents; }
+  .ov-rank-wrap { grid-column: 2; grid-row: 1 / -1; }
+  .ov-rank-title { justify-content: space-between; font-size: 17px; }
+  .ov-rank { grid-template-rows: repeat(14, minmax(0, 1fr)); align-content: stretch; gap: 2px; }
+  .ov-rank-row {
+    height: 100%; grid-template-columns: 22px 80px minmax(0, 1fr) 70px 74px;
+    gap: 6px; font-size: 16px; padding: 0 5px; border-radius: 3px;
+  }
+  .ov-rank-row::before { content: counter(position, decimal-leading-zero); font: 500 14px var(--numbers); color: var(--muted); }
+  .ov-rank li:nth-child(-n+3) .ov-rank-row::before { color: var(--gold); }
+  .ov-rank li.is-city .ov-rank-row::before { content: ""; }
+  .ov-rank-value { font: 600 18px var(--numbers); }
+  .ov-rank-yoy { font: 500 15px var(--numbers); }
+  .ov-map-panel .county-info {
+    grid-column: 1; grid-row: 2; display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 4px 12px; border-top: var(--rule); padding: 8px 0 0;
+  }
+  .ov-map-panel .county-info h3 { grid-column: 1 / -1; grid-row: 1; font-size: 20px; margin: 0; }
+  .ov-map-panel .county-info h3::after { content: " / 亿元"; color: var(--reading); font: 400 14px 'Microsoft YaHei', sans-serif; }
+  .ov-map-panel .county-status { grid-column: 2 / -1; grid-row: 1; align-self: center; justify-self: end; font-size: 14px; margin: 0; }
+  .ov-map-panel .county-value { display: flex; flex-direction: column; gap: 4px; border: 0; }
+  .ov-map-panel .county-value small { width: 100%; font-size: 14px; align-items: center; }
+  .ov-map-panel .county-value strong { font-size: 26px; }
+  .ov-map-panel .county-value.is-empty strong { line-height: 30px; }
+  .ov-map-panel .county-value .yoy { font-size: 14px; }
+  .ov-map-panel .county-value + .county-value { border-left: var(--rule); padding-left: 10px; }
+}
+
+/* 超宽屏缩减固定留白，给环心和图例留出确定高度。 */
+@media (min-width: 1001px) and (min-aspect-ratio: 19/10) {
+  .home { grid-template-rows: minmax(0, 1fr) 48px; gap: 8px; padding-bottom: 6px; }
+  .ov-panel:not([data-module="trade"]) { gap: 4px 12px; padding-bottom: 6px; }
+  .home .ov-panel .section-title { min-height: 34px; }
+  .home .ov-chart-title { line-height: 1.25; }
+  .home .ov-legend { gap: 2px; }
+  .home .ov-legend li { padding-block: 0; line-height: 1.3; }
+  [data-module="new"] .ov-kpi { --ov-base: 22px; }
+  [data-module="new"] .ov-minors, [data-module="vehicle"] .ov-charts { padding-top: 3px; }
+  .ov-panel[data-module="tax"] { grid-template-rows: 34px minmax(0, 1fr); }
+  .ov-panel[data-module="bond"] { grid-template-rows: 34px minmax(0, 1fr) auto auto; }
+  [data-module="bond"] .ov-kpi { --ov-base: 20px; }
+  [data-module="bond"] .ov-minors { padding-top: 2px; }
+  [data-module="bond"] .ov-minor { --ov-base: 19px; }
+  .home [data-module="bond"] .ov-empty { font-size: 12px; }
+  .ov-map-panel .section-title { min-height: 46px; margin-bottom: 6px; }
+  .ov-map-panel .map-body { row-gap: 4px; }
+}
+
+@media (max-width: 1000px) {
+  .home { gap: 12px; padding-bottom: 12px; }
+  .home .ov-map-panel .section-title { flex-direction: column; align-items: stretch; gap: 8px; padding-block: 10px; }
+  .city-summary { justify-content: space-between; }
+  .home .ov-kpis, .home .ov-minors { gap: 14px; }
+  .home .ov-minors, .home .ov-charts { padding-top: 10px; border-top: var(--rule); }
+  .home .ov-kpis:has(.ov-kpi:only-child), .home .ov-minors:has(.ov-minor:only-child) { grid-template-columns: 1fr; }
+  .home .ov-kpi.is-hero, .home .ov-kpis.is-solo .ov-kpi { align-items: stretch; }
+  .home .ov-rank-row { min-height: 38px; grid-template-columns: 78px minmax(0, 1fr) 70px 72px; }
+  .home .ov-rank-title { justify-content: space-between; }
+  .home .ov-rank-value, .home .ov-rank-yoy { font-family: var(--numbers); }
+  .home .ov-rank-value { font-size: 16px; }
+  .home .ov-rank-yoy { font-size: 14px; }
+  .home .ov-legend li { padding: 6px; }
+  .home .ov-kpi.is-hero { --ov-base: 32px; }
+  .home .ov-chart-title { margin-bottom: 6px; }
+}
+@media (max-width: 600px) {
+  .masthead .ov-switch { gap: 6px; }
+  .masthead .ov-switch .ico { display: none; }
+  .masthead .ov-switch .seg button { padding-inline: 2px; }
+  #screen:has(.home) .ov-plate h1 { font-size: 22px; }
+  .masthead .ov-switch { flex-direction: row; align-items: center; width: 100%; }
+  .masthead .ov-switch .seg { flex: 1; }
+  .masthead .ov-switch > #theme { align-self: center; }
+  .home .panel { padding-inline: 13px; }
+  .home .section-title { margin-inline: 0; padding-inline: 0; }
+  .overview-period { gap: 8px; flex-wrap: wrap; }
+  .overview-period .ov-month { width: 126px; padding-inline: 5px; font-size: 15px; }
+  .overview-period .seg { flex: 1; }
+  .overview-period .seg button { flex: 1 0 auto; }
+  @media (max-width: 500px) {
+    .overview-period { display: grid; grid-template-columns: 1fr auto; }
+    .overview-period .ov-month { width: 100%; }
+    .overview-period .seg { grid-column: 1 / -1; grid-row: 2; }
+  }
+  .home .ov-kpi-name { font-size: 14px; }
+  .home [data-ov-row="10"] { order: -1; grid-column: 1 / -1; --ov-base: 36px; }
+  .home [data-ov-row="10"] b { color: var(--num-acc); }
+  .home [data-ov-row="31"], .home [data-ov-row="45"] { grid-column: 1 / -1; }
+  .home .ov-minors { grid-template-columns: 1fr; }
+  .home .ov-minor { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .home .ov-minor-name { grid-column: span 2; }
+  .home .ov-rank-row { grid-template-columns: 68px minmax(0, 1fr) 61px 66px; gap: 4px; }
+  .home .port { min-height: 56px; }
+  .city-summary { align-items: start; gap: 2px; font-size: 13px; }
+  .city-summary b { display: block; margin: 0; font-size: 19px; }
+  .home .legend { padding-inline: 2px; font-size: 13px; }
+  .home .ov-chart-body { gap: 14px; }
+}

@@ -1,0 +1,91 @@
+/* 方案一：左半屏读全市与县区，右半屏从上到下看各类业务。 */
+@media (min-width: 1001px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 474px 446px;
+    grid-template-rows: minmax(0, 26fr) minmax(0, 41fr) minmax(0, 23fr) minmax(0, 10fr);
+    grid-template-areas:
+      "map trade trade"
+      "map fresh vehicle"
+      "map bond  tax"
+      "map bond  unit";
+    gap: 12px;
+  }
+  .home .workspace .panel { border-radius: 2px; }
+  .home .ov-map-panel .section-title {
+    flex-direction: column; align-items: stretch; gap: 12px; padding-block: 14px 16px;
+  }
+  .ov-map-panel h2 { font-size: 22px; }
+  .city-summary { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 0; }
+  .city-summary span { padding-left: 14px; font-size: 16px; }
+  .city-summary span + span { padding-left: 26px; border-left: var(--rule); }
+  .city-summary b { display: inline-block; margin: 0 4px; font-size: 32px; }
+  .city-summary span:first-child b { font-size: 40px; }
+  .ov-map-panel .map-body { grid-template-columns: minmax(0, 1fr) 364px; gap: 16px 18px; }
+  .ov-map-panel .county-info { padding: 14px; background: rgb(var(--county-panel-rgb) / .26); }
+  .ov-map-panel .county-info h3 { font-size: 22px; }
+  .ov-map-panel .county-value strong { font-size: 32px; }
+  .ov-map-panel .county-value small { font-size: 16px; }
+  .ov-rank-title { min-height: 34px; }
+  .ov-rank li:not(:last-child) { border-bottom: var(--rule); }
+  .ov-rank-row { padding: 0 6px; }
+  .home .ov-rank-rail { height: 8px; }
+  .ov-rank-value { font-size: 19px; }
+  .ov-rank-yoy { font-size: 16px; }
+
+  /* 进出口整行：左侧两层数值，右侧两张图，不分割地图。 */
+  .ov-panel[data-module="trade"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 454px;
+    grid-template-rows: 40px minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 4px 16px;
+  }
+  .home [data-module="trade"] .section-title { grid-column: 1 / -1; min-height: 40px; }
+  [data-module="trade"] .ov-kpis, [data-module="trade"] .ov-minors {
+    grid-template-columns: 1.1fr 1fr 1fr; grid-column: 1; gap: 8px;
+  }
+  [data-module="trade"] .ov-kpi { --ov-base: 26px; padding: 0; border: none; justify-content: center; }
+  [data-module="trade"] .ov-kpi-name, [data-module="trade"] .ov-minor-name { font-size: 14px; }
+  [data-module="trade"] [data-ov-row="10"] { order: -1; --ov-base: 32px; }
+  [data-module="trade"] [data-ov-row="10"] b { color: var(--num-acc); }
+  [data-module="trade"] .ov-minors { grid-row: 3; border-top: var(--rule); }
+  [data-module="trade"] .ov-minors .ov-minor { display: flex; border: 0; align-items: stretch; gap: 0; }
+  [data-module="trade"] .ov-minor-value { justify-content: start; }
+  [data-module="trade"] .ov-minor-yoy { text-align: left; }
+  [data-module="trade"] .ov-charts { grid-column: 2; grid-row: 2 / -1; padding-left: 14px; border-left: var(--rule); gap: 12px; }
+  [data-module="trade"] .ov-chart-body { gap: 0; }
+  [data-module="trade"] :is(.ov-kpi-name, .ov-minor-name, .yoy) { line-height: 1.25; }
+  .ov-panel[data-module="new"] { gap: 6px; padding-bottom: 10px; }
+  [data-module="new"] :is(.ov-kpi-name, .ov-minor-name, .yoy) { line-height: 1.25; }
+  [data-module="new"] .ov-kpis { grid-template-columns: 1fr .94fr 1.6fr; }
+  [data-module="vehicle"] .ov-kpi { display: flex; align-items: stretch; --ov-base: 28px; }
+  [data-module="vehicle"] .ov-kpi-yoy { margin-top: 0; }
+  [data-module="vehicle"] .ov-chart-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  [data-module="vehicle"] .ov-legend { display: flex; justify-content: space-evenly; }
+  [data-module="vehicle"] .ov-legend li { display: flex; gap: 4px; }
+  [data-module="vehicle"] .ov-chart-title { justify-content: center; }
+  .ov-panel[data-module="tax"] { grid-template-columns: 142px minmax(0, 1fr); }
+  [data-module="tax"] .ov-kpis.is-solo .ov-kpi { --ov-base: 32px; }
+  .ov-panel[data-module="unit"] { grid-template-columns: 132px minmax(0, 1fr); }
+  .ov-panel[data-module="bond"] { row-gap: 2px; }
+  .home [data-module="bond"] .ov-empty { font-size: 13px; }
+}
+
+@media (min-width: 1001px) and (min-aspect-ratio: 19/10) {
+  .workspace { gap: 8px 12px; }
+  .home .ov-map-panel .section-title { gap: 6px; padding-block: 8px; }
+  .ov-map-panel .county-info { padding-block: 6px; }
+  .ov-panel[data-module="trade"] { grid-template-rows: 32px minmax(0, 1.1fr) minmax(0, 1fr); gap: 3px 16px; padding-bottom: 6px; }
+  .home [data-module="trade"] .section-title { min-height: 32px; }
+  [data-module="trade"] .ov-kpi { --ov-base: 22px; }
+  [data-module="trade"] [data-ov-row="10"] { --ov-base: 25px; }
+  [data-module="trade"] .ov-minor { --ov-base: 19px; }
+  [data-module="trade"] :is(.ov-kpi-name, .ov-minor-name, .yoy) { line-height: 1.2; }
+  .ov-panel[data-module="new"] { gap: 4px; padding-bottom: 6px; }
+  [data-module="new"] .ov-minor { --ov-base: 19px; }
+  [data-module="new"] .ov-minors { gap: 16px; }
+  .ov-panel[data-module="unit"] { padding-bottom: 0; }
+  [data-module="vehicle"] .ov-kpi { --ov-base: 24px; }
+  [data-module="vehicle"] .ov-legend li { gap: 3px; }
+  [data-module="bond"] .ov-kpi { --ov-base: 19px; }
+  .home [data-module="bond"] .ov-empty { font-size: 12px; }
+}
