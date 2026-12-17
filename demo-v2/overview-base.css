@@ -29,9 +29,11 @@
 .tour-nav { display: flex; align-items: center; order: 2; color: var(--reading); font-size: 16px; }
 .tour-nav span { margin-right: 8px; }
 .tour-nav button { width: 24px; }
-.tour-nav button::before { content: ''; width: 8px; height: 8px; border-radius: 4px; background: var(--muted); opacity: .55; }
+.tour-nav button::before, .tour-nav button i { grid-area: 1 / 1; height: 8px; border-radius: 4px; }
+.tour-nav button::before { content: ''; width: 8px; background: var(--muted); opacity: .55; transition: width .2s var(--ease), opacity .2s; }
 .tour-nav button:hover::before, .tour-nav button[aria-pressed=true]::before { opacity: 1; background: var(--acc); }
-.tour-nav button[aria-pressed=true]::before { width: 20px; }
+.tour-nav button[aria-pressed=true]::before { width: 20px; opacity: .35; }
+.tour-nav button[aria-pressed=true] i { width: 20px; background: var(--acc); transform-origin: left; }
 .tour-stack { flex: 1; display: grid; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .tour-none { grid-area: 1 / 1; place-self: center; color: var(--reading); }
 /* 页共用同一格，非当前页保留图表实测尺寸，退出焦点顺序和无障碍树。 */

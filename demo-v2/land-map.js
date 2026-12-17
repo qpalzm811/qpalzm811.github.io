@@ -94,7 +94,9 @@ const mountLandMap = (stage, provinces, destinations, initialProvince) => {
   updateHighlights();
 
   let width, height;
+  let routeDirty = true;
   const resize = () => {
+    routeDirty = true;
     width = stage.clientWidth;
     height = stage.clientHeight;
     if (!width || !height) return;
@@ -120,8 +122,40 @@ const mountLandMap = (stage, provinces, destinations, initialProvince) => {
     renderer.setSize(width, height, false);
   };
   renderer.domElement.setAttribute("aria-hidden", "true");
-  stage.prepend(renderer.domElement);
+  const svgNS = "http://www.w3.org/2000/svg";
+  const light = document.createElementNS(svgNS, "svg");
+  light.setAttribute("class", "land-route-light");
+  light.setAttribute("aria-hidden", "true");
+  light.setAttribute("preserveAspectRatio", "none");
+  stage.prepend(renderer.domElement, light);
   const projected = new T.Vector3();
+  let tracedGuide;
+  function projectRoute() {
+    if (!width || !height) return;
+    routeDirty = false;
+    const guide = lanes.find((lane) => lane.guide.visible)?.guide;
+    if (guide !== tracedGuide) {
+      tracedGuide = guide;
+      light.replaceChildren();
+    }
+    if (!guide) return;
+    light.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    // Use the rendered line's vertices and world matrix after the entry settles.
+    const positions = guide.geometry.attributes.position;
+    let d = "";
+    for (let i = 0; i < positions.count; i++) {
+      projected.fromBufferAttribute(positions, i).applyMatrix4(guide.matrixWorld).project(camera);
+      d += `${i ? "L" : "M"}${(projected.x + 1) * width / 2},${(1 - projected.y) * height / 2}`;
+    }
+    let trace = light.firstElementChild;
+    if (!trace) {
+      trace = document.createElementNS(svgNS, "path");
+      trace.setAttribute("class", "land-route-trace");
+      trace.setAttribute("pathLength", "100");
+      light.append(trace);
+    }
+    trace.setAttribute("d", d);
+  }
   function labelPosition(element, position) {
     projected.copy(position);
     geography.localToWorld(projected).project(camera);
@@ -137,6 +171,7 @@ const mountLandMap = (stage, provinces, destinations, initialProvince) => {
     }
     labelPosition(originLabel, origin);
     renderer.render(scene, camera);
+    if (progress === 1 && routeDirty) projectRoute();
   };
   stage.classList.add("has-webgl");
   resize();
@@ -150,6 +185,7 @@ const mountLandMap = (stage, provinces, destinations, initialProvince) => {
   window.addEventListener("resize", redraw);
   return {
     select(name) {
+      if (name !== selected) routeDirty = true;
       selected = name;
       updateHighlights();
       entry.redraw();
@@ -169,6 +205,7 @@ const mountLandMap = (stage, provinces, destinations, initialProvince) => {
       resizeObserver.disconnect();
       window.removeEventListener("resize", redraw);
       entry.dispose();
+      light.remove();
       const resources = new Set();
       scene.traverse((object) => {
         if (object.geometry) resources.add(object.geometry);

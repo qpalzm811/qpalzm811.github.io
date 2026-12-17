@@ -30,7 +30,7 @@ const airport = (() => {
   };
 
   function panel(title, details, body, controls = "") {
-    return `<section class="panel air-panel"><div class="section-title"><h2>${title}</h2><div class="air-title-tools">${details ? `<small>${details}</small>` : ""}${controls}</div></div>${body}</section>`;
+    return `<section class="panel air-panel"><div class="section-title"><h2>${title}</h2><div class="air-title-tools">${details ? `<small>${details}</small>` : ""}${controls}</div></div>${body}${motion.frame}</section>`;
   }
 
   function comparison(current, prior, label = "同比", reference = "上年同期") {
@@ -175,7 +175,7 @@ const airport = (() => {
       });
       chart.on("click", event => {
         const period = periods[event.dataIndex];
-        if (!period) return;
+        if (!period || period.key === selectedMonth) return;
         selectedMonth = period.key;
         refreshPassenger(root, false);
       });
@@ -197,12 +197,13 @@ const airport = (() => {
       if (month) month.value = String(selectedMonth);
       const index = passengerModel().months.findIndex(item => item.key === selectedMonth);
       passengerCharts.forEach(chart => chart.setOption({ series: [{}, { markLine: { data: index < 0 ? [] : [{ xAxis: index }] } }] }));
-      return;
+    } else {
+      passengerCharts.forEach(chart => chart.dispose());
+      passengerCharts = [];
+      root.innerHTML = passengerPanel();
+      mountPassenger(root);
     }
-    passengerCharts.forEach(chart => chart.dispose());
-    passengerCharts = [];
-    root.innerHTML = passengerPanel();
-    mountPassenger(root);
+    root.querySelectorAll(".air-dir-head > span").forEach(motion.reveal);
   }
 
   function mountRoutes(root) {
@@ -261,6 +262,7 @@ const airport = (() => {
     const kpis = Object.entries(airportMetrics.daily).map(([label, unit]) =>
       `<div>${icon(label)}<dt>${label}</dt><dd data-count>${number(data.daily[label])}<small>${unit}</small></dd></div>`).join("");
     return `<section class="air-scene" aria-label="旅检现场">
+      ${motion.frame}
       <dl class="air-daily" aria-label="当日现场数据">${kpis}</dl>
       <figure class="air-figure"><img src="${appRoot}assets/air-scene.webp" alt="空港旅检现场"></figure></section>`;
   }
@@ -285,12 +287,14 @@ const airport = (() => {
     passenger.addEventListener("change", event => {
       const field = event.target;
       if (field.matches("[data-air-year]")) {
+        if (Number(field.value) === selectedYear) return;
         selectedYear = Number(field.value);
         const [year, cutoff] = data.period.split("-").map(Number);
         if (selectedYear === year) selectedMonth = Math.min(selectedMonth, cutoff);
         refreshPassenger(passenger);
         passenger.querySelector("[data-air-year]").focus();
       } else if (field.matches("[data-air-period]")) {
+        if (Number(field.value) === selectedMonth) return;
         selectedMonth = Number(field.value);
         refreshPassenger(passenger, false);
       }

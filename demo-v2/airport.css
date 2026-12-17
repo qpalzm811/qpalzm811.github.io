@@ -407,34 +407,25 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  animation: air-icon-glow 6s ease-in-out infinite;
-}
-.air-icon-shine {
   fill: #fff;
   filter: none;
-  opacity: 0.65;
+  opacity: 0;
+  animation: air-icon-glow 16s ease-in-out var(--air-shine-delay, 2s) infinite;
 }
+.air-daily { --air-shine-delay: 6s; }
+.air-risk { --air-shine-delay: 10s; }
+.air-device-summary { --air-shine-delay: 14s; }
 @keyframes air-icon-glow {
-  0%,
-  60% {
-    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  0% {
+    clip-path: polygon(-18% 0, 0 0, -26% 100%, -44% 100%);
     opacity: 0;
   }
-  70% {
-    opacity: 0.65;
+  3%, 7% {
+    opacity: 0.32;
   }
-  92%,
-  100% {
-    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  10%, 100% {
+    clip-path: polygon(126% 0, 144% 0, 118% 100%, 100% 100%);
     opacity: 0;
-  }
-  76% {
-    clip-path: polygon(30% 0, 48% 0, 22% 100%, 4% 100%);
-    opacity: 0.65;
-  }
-  86% {
-    clip-path: polygon(76% 0, 94% 0, 68% 100%, 50% 100%);
-    opacity: 0.65;
   }
 }
 
@@ -509,31 +500,6 @@
   background:
     radial-gradient(ellipse 78% 72% at 50% 52%, transparent 42%, rgba(4, 12, 24, 0.72) 100%),
     linear-gradient(180deg, rgb(var(--air-ink-rgb) / 0.55), transparent 22%, transparent 80%, rgb(var(--air-ink-rgb) / 0.6));
-}
-/* 泉州位置的信标脉冲，让中部画面有"在线"感 */
-.air-figure::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: 49.5%;
-  top: 40.7%;
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 206, 131, 0.85);
-  pointer-events: none;
-  animation: air-beacon 2.8s var(--ease-io) infinite;
-}
-@keyframes air-beacon {
-  0% {
-    transform: scale(0.3);
-    opacity: 0.95;
-  }
-  100% {
-    transform: scale(1.75);
-    opacity: 0;
-  }
 }
 
 /* ── 风险与设备 ───────────────────────────────────────────── */
@@ -639,8 +605,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .air-business-icon .air-icon-shine,
-  .air-figure::before {
+  .air-business-icon .air-icon-shine {
     display: none;
   }
 }

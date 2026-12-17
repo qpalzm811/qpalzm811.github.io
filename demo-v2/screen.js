@@ -137,14 +137,17 @@
   function selectCounty(name, speak = true) {
     const row = countyRows.find((item) => item.name === name);
     if (!row && !MAP_COUNTIES.has(name)) return;
+    const changed = selected !== name;
     selected = name;
     const info = document.querySelector(".county-info");
     if (info) info.innerHTML = countyInfo(name);
+    if (changed) motion.reveal(info);
     for (const el of document.querySelectorAll(".home [data-county]")) {
       const active = el.dataset.county === name;
       el.setAttribute("aria-pressed", String(active));
       if (!el.matches("button")) el.classList.toggle("selected", active);
     }
+    if (changed) syncCountyTrace();
     if (!speak) return;
     if (!hasData(row)) {
       announce(`已选中 ${name}，本期无数据。`);
@@ -279,7 +282,7 @@
       }
       const mainRing = rings.reduce((a, b) => (polygonArea(b) > polygonArea(a) ? b : a));
       const [x, y, r] = polylabel([mainRing]);
-      return { name, x, y, r };
+      return { name, x, y, r, outline: `M${mainRing.join(' ')}Z` };
     });
     const pad = 3;
     return {
@@ -329,6 +332,19 @@
         return `<path class="region${selected === name ? " selected" : ""}" data-county="${name}"${empty ? " data-empty" : ""} role="button" tabindex="0" aria-pressed="${selected === name}" aria-label="${label}" style="--region-fill:${heatFill(strength)}" d="${d}"><title>${name}${empty ? " · 无数据" : ` · ${num(value)} 亿元`}</title></path>`;
       })
       .join("");
+  }
+
+  // 只沿选区主体描边，避免离岛各自重复一段高光。
+  function syncCountyTrace() {
+    const trace = $('.home .county-trace');
+    const row = countyRows.find(item => item.name === selected);
+    const outline = countyValue(row, 0) == null ? '' : countyLayout.labels.find(item => item.name === selected)?.outline;
+    if (!outline) {
+      trace.removeAttribute('d');
+    } else if (trace.getAttribute('d') !== outline) {
+      trace.setAttribute('d', outline);
+      for (const animation of trace.getAnimations()) animation.currentTime = 0;
+    }
   }
 
 
@@ -518,7 +534,7 @@
       ? `<p class="ov-empty">${blankRows.map((r) => escapeHtml(ovLabel(r))).join("、")}：本期暂无数据</p>`
       : "";
     const status = brief && module.id === "bond" ? '<p class="brief-bond"></p>' : empty;
-    return `<section class="panel ov-panel" data-module="${module.id}">${head}${kpis}${charts}${minors}${status}</section>`;
+    return `<section class="panel ov-panel" data-module="${module.id}">${head}${kpis}${charts}${minors}${status}${motion.frame}</section>`;
   }
 
 
@@ -666,11 +682,14 @@
         `<text class="map-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${mapLabelSize(r).toFixed(1)}px">${name}</text>`)
       .join("");
     return `<section class="panel mapbox ov-map-panel">
+      ${motion.frame}
       <div class="section-title"><h2>各县区外贸数据</h2><div class="city-summary">${citySummary()}</div></div>
       ${PERIOD_DESC}
       <div class="map-body">
         <div class="map-figure">
-          <svg class="map" viewBox="${countyLayout.viewBox}" role="img" aria-label="泉州市县区外贸分布">${mapPaths()}${labels}</svg>
+          <svg class="map" viewBox="${countyLayout.viewBox}" role="img" aria-label="泉州市县区外贸分布">
+            ${mapPaths()}<path class="county-trace" pathLength="100" aria-hidden="true"/>${labels}
+          </svg>
           <div class="legend">低<span class="scale"></span>高 <span class="map-note">金门县本期无数据</span></div>
         </div>
         <div class="map-side">
@@ -682,10 +701,20 @@
   }
 
 
+  // Lucide ship / truck / plane-takeoff / chevrons-right，授权见 assets/icons/LUCIDE-LICENSE.txt。
+  const topicIcons = {
+    petro: '<path d="M12 10.189V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+    land: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+    air: '<path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/>',
+  };
   function topicLinks() {
     return Object.entries(ports)
       .map(([id, [title]]) =>
-        `<a class="port panel" href="#${id}"><span class="port-bar" aria-hidden="true"></span><strong>${title}</strong><span class="port-arrow" aria-hidden="true">›</span></a>`
+        `<a class="port" href="#${id}">
+          <img src="${SCHEME_BASE}assets/${id}-preview.webp" alt="" />
+          <strong><svg class="port-icon" aria-hidden="true" viewBox="0 0 24 24">${topicIcons[id]}</svg>${title}</strong>
+          <svg class="port-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+        </a>`
       )
       .join("");
   }
@@ -702,6 +731,7 @@
         ${[vehicle, unit, bond, tax].map(ovPanel).join("")}
       </div>
       <nav class="ports" aria-label="业务专题">${topics}</nav></div>`;
+    syncCountyTrace();
     tour?.mount(OV_MODULES);
     mountOverviewCharts();
     brief?.mount(OV_MODULES);
@@ -764,6 +794,7 @@
     const info = document.querySelector(".county-info");
     if (info) info.innerHTML = countyInfo(selected);
     applyMapFills();
+    syncCountyTrace();
 
     const wrap = document.querySelector(".ov-rank-wrap");
     const list = wrap?.querySelector(".ov-rank");
@@ -917,10 +948,13 @@
       const x = (lon - 73) * 10;
       const y = (54 - lat) * 11;
       const bend = Math.min(35, Math.hypot(456.8 - x, 320.4 - y) * 0.15);
-      return `<path class="fallback-lane fallback-route" data-lane="${name}" d="M456.8 320.4 Q${(456.8 + x) / 2 - bend} ${(320.4 + y) / 2} ${x} ${y}"/>`;
+      const d = `M456.8 320.4 Q${(456.8 + x) / 2 - bend} ${(320.4 + y) / 2} ${x} ${y}`;
+      return `<g class="fallback-lane" data-lane="${name}"><path class="fallback-route" d="${d}"/>
+        <path class="land-route-trace" pathLength="100" d="${d}"/></g>`;
     }).join("");
     const options = landDestinations.map(([name]) => `<option>${name}</option>`).join("");
     return `<section class="flow-scene" aria-label="进境快件流向">
+      ${motion.frame}
       <div class="section-title"><h2>进境快件流向</h2><small>近 365 天 · 每月一次</small></div>
       <div class="land-stage">
         <svg class="land-fallback" viewBox="0 0 626 410" aria-hidden="true">
@@ -957,11 +991,14 @@
     let hovered;
 
     function select(name) {
+      if (name === selected) return;
+      const initial = selected == null;
       outlines.get(selected)?.classList.remove("is-selected");
       lanes.get(selected)?.classList.remove("is-selected");
       selected = name;
       picker.value = name;
       count.textContent = num(provinceCounts.get(name), 0);
+      if (!initial) motion.reveal(count);
       outlines.get(name)?.classList.add("is-selected");
       lanes.get(name)?.classList.add("is-selected");
       map?.select(name);
@@ -1021,18 +1058,19 @@
   }
 
   function land(types) {
+    const landPanel = (title, body, aside) => panel(title, body + motion.frame, aside);
     const { monitoring, vehicles, dates } = live ? live.data.land : landDemo;
     const dayTimes = "12:00、18:00";
     const shares = types.map(t => live ? t.ratio : t.annual);
     const total = shares.every(v => v != null) ? shares.reduce((a,b) => a+b,0) : null;
-    const share = panel("业务占比", `<div class="land-share">
+    const share = landPanel("业务占比", `<div class="land-share">
       <div class="land-donut" role="img" aria-label="业务占比环形图，合计 ${num(total)} 万票"></div>
       <ul class="land-breakdown">${types.map(({ name, tone },i) => `<li tabindex="0">
         <span class="land-series" style="--series:var(--${tone})">${name}</span>
         <strong>${num(shares[i])}</strong><span>${total ? `${num(shares[i] / total * 100, 1)}%` : "—"}</span>
       </li>`).join("")}</ul>
     </div>`, live ? dates.bizRatioPush || '暂无数据' : "当前自然年 · 每月一次");
-    const stats = panel("各监控项统计", `<dl class="land-stats">${monitoring.map(([name, count]) => `
+    const stats = landPanel("各监控项统计", `<dl class="land-stats">${monitoring.map(([name, count]) => `
       <div class="land-stat"><dt>${landIcon(name)}${name}</dt><dd data-count>${num(count, 0)}<small>件</small></dd></div>`).join("")}
     </dl>`, live ? dates.monitorStatsPush || '暂无数据' : `每日 ${dayTimes}`);
     const kpis = `<section class="land-kpis" aria-label="分类业务统计">${types.map(({ name, tone, today, annual }) => `
@@ -1041,12 +1079,12 @@
         <dl><div><dt>当日累计</dt><dd data-count>${num(today, 0)}<small>票</small></dd></div>
           <div><dt>本年累计</dt><dd data-count>${num(annual)}<small>万票</small></dd></div></dl>
       </article>`).join("")}</section>`;
-    const trend = panel("各业务趋势", `<ul class="land-trend-legend">${types.map(({ name }, index) => {
+    const trend = landPanel("各业务趋势", `<ul class="land-trend-legend">${types.map(({ name }, index) => {
       const { color, symbol, stroke } = landSeries[index];
       return `<li style="--series:${color};--line-style:${stroke}"><i class="${symbol}" aria-hidden="true"></i>${name}</li>`;
     }).join("")}</ul>
       <div class="land-trend" role="img" aria-label="出口邮件、进口快件、出口跨境月度票数走势"></div>`, live ? dates.bizTrendPush || '暂无数据' : "近 12 个完整月");
-    const vehicleTable = panel("当日转关车辆监控", `<div class="land-vehicles" tabindex="0" aria-label="当日转关车辆列表">${table(
+    const vehicleTable = landPanel("当日转关车辆监控", `<div class="land-vehicles" tabindex="0" aria-label="当日转关车辆列表">${table(
       ["车牌号", "始发地", "票数", live ? '是否进出' : '状态'],
       vehicles.map(([plate, origin, count, normal]) => [escapeHtml(plate), escapeHtml(origin), num(count, 0),
         live ? escapeHtml(normal) : normal ? '<span class="land-status is-normal">正常</span>' : '<span class="land-status is-alert">异常</span>']),

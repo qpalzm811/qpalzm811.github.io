@@ -46,7 +46,7 @@ function createTourOverview(context) {
   function panel(module, card, chartBlock) {
     const pages = groups[module.id];
     const buttons = pages.length > 1 ? pages.map(({ name }, i) =>
-      `<button type="button" data-page="${i}" title="${name}" aria-label="${name}"></button>`).join('') : '';
+      `<button type="button" data-page="${i}" title="${name}" aria-label="${name}"><i aria-hidden="true"></i></button>`).join('') : '';
     const slides = pages.map(({ rows, chart: index }, i) => {
       const chart = module.charts[index];
       // 图表无法完整比较时仍能显示单独填报的行，不把另一项当作零。
@@ -58,7 +58,7 @@ function createTourOverview(context) {
     return `<section class="panel ov-panel" data-module="${module.id}">
       <div class="section-title"><h2>${escapeHtml(module.title)}</h2>
         <div class="tour-nav"><span></span>${buttons}</div>${details.expand(module)}</div>
-      <div class="tour-stack">${slides}<p class="tour-none" hidden>本期暂无数据</p></div></section>`;
+      <div class="tour-stack">${slides}<p class="tour-none" hidden>本期暂无数据</p></div>${motion.frame}</section>`;
   }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,19 +73,31 @@ function createTourOverview(context) {
     const buttons = [...nav.querySelectorAll('button')];
     const pages = [...panel.querySelectorAll('.tour-page')];
     const groupsForPanel = groups[module.id];
-    let available = [], current = 0, timer, idle, hovering = false;
+    let available = [], current = 0, timer, idle, progress, hovering = false;
 
     function show(index) {
+      const changed = current !== index;
       current = index;
       pages.forEach((page, i) => {
         page.inert = i !== index;
         buttons[i]?.setAttribute('aria-pressed', String(i === index));
       });
       nav.querySelector('span').textContent = groupsForPanel[index]?.name ?? '';
+      if (changed) motion.reveal(pages[index]);
+    }
+    function stop() {
+      clearTimeout(timer);
+      progress?.cancel();
+      progress = null;
     }
     function schedule(delay = 15000) {
-      clearTimeout(timer);
+      stop();
       if (available.length < 2 || paused || document.hidden || hovering || panel.querySelector(':focus-visible')) return;
+      // 与实际翻页共用时长，悬停恢复的 5 秒和首轮错峰也保持同步。
+      if (!reduce.matches) {
+        progress = buttons[current].querySelector('i').animate(
+          [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], delay);
+      }
       timer = setTimeout(() => {
         if (!document.querySelector('dialog[open]')) show(available[(available.indexOf(current) + 1) % available.length]);
         schedule();
@@ -118,7 +130,7 @@ function createTourOverview(context) {
     if (buttons.length) {
       const hold = () => {
         hovering = true;
-        clearTimeout(timer);
+        stop();
         clearTimeout(idle);
         // 讲解结束后即使鼠标留在屏幕上，也不会永久停播。
         idle = setTimeout(() => { hovering = false; schedule(5000); }, 120000);
@@ -129,7 +141,7 @@ function createTourOverview(context) {
       listen(panel, 'focusout', () => queueMicrotask(() => { if (!events?.signal.aborted && panel.isConnected) schedule(5000); }));
       buttons.forEach((button, i) => listen(button, 'click', () => { show(i); schedule(); }));
     }
-    return { refresh, restart: () => schedule(15000 + offset), dispose: () => { clearTimeout(timer); clearTimeout(idle); } };
+    return { refresh, restart: () => schedule(15000 + offset), dispose: () => { stop(); clearTimeout(idle); } };
   }
 
   function updatePlay() {

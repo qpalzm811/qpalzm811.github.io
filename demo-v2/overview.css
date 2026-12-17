@@ -72,11 +72,6 @@
 .home .ov-rank-row[aria-pressed="true"] .ov-rank-name { color: var(--gold); }
 .home .ov-rank-row[aria-pressed="true"] .ov-rank-rail i { background: var(--gold); }
 .home .is-city .ov-rank-rail { visibility: hidden; }
-.home .port { border-radius: 5px; }
-.home .port-bar { background: var(--topic, var(--acc)); box-shadow: none; }
-.home .port-arrow { color: var(--topic, var(--acc)); }
-.home [href="#land"] { --topic: var(--gold); }
-.home [href="#air"] { --topic: var(--green); }
 
 @media (min-width: 1001px) {
   #screen:has(.home) .ov-plate h1 { letter-spacing: 0; }

@@ -113,7 +113,7 @@
   }
 }
 
-/* ── 10. 现场画面缓慢推拉（仅空港/石化大图） ─────────────── */
+/* ── 10. 石化大图入场 ──────────────────────────────────── */
 @keyframes scene-drift {
   from {
     transform: scale(1.06);
@@ -131,23 +131,6 @@
   }
   50% {
     opacity: 1;
-  }
-}
-@keyframes card-breathe {
-  0%,
-  100% {
-    border-color: rgb(var(--acc-rgb) / 0.36);
-    box-shadow:
-      inset 0 0 14px rgb(var(--acc-rgb) / 0.06),
-      inset 0 1px 0 rgb(var(--acc-soft-rgb) / 0.18),
-      0 4px 12px rgb(var(--bg-deep-rgb) / 0.28);
-  }
-  50% {
-    border-color: rgb(var(--acc-rgb) / 0.62);
-    box-shadow:
-      inset 0 0 22px rgb(var(--acc-rgb) / 0.15),
-      inset 0 1px 0 rgb(var(--acc-soft-rgb) / 0.36),
-      0 4px 16px rgb(var(--acc-rgb) / 0.12);
   }
 }
 @keyframes panel-glow-breathe {
@@ -246,8 +229,6 @@ tbody tr,
   animation-delay: 0.2s;
 }
 
-/* 现场大图缓慢推近 */
-.air-figure img,
 .petro-stage {
   animation: scene-drift 2.4s var(--ease) both;
 }
@@ -266,19 +247,166 @@ tbody tr,
     panel-glow-breathe 5.6s var(--ease-io) 1s infinite;
   animation-delay: calc(var(--enter-i, 0) * 60ms + 60ms), calc(var(--enter-i, 0) * 180ms + 900ms);
 }
-.land-stat {
-  animation: card-breathe 4.6s var(--ease-io) infinite;
-  animation-delay: calc(var(--row-i, 0) * 320ms + 600ms);
-}
 .land-stat::before {
-  animation: soft-breathe 4.6s var(--ease-io) infinite;
-  animation-delay: calc(var(--row-i, 0) * 320ms + 600ms);
+  animation: soft-breathe 7s var(--ease-io) infinite;
+  animation-delay: calc(var(--row-i, 0) * 480ms + 600ms);
 }
 .land-status.is-alert::before {
   animation: live-pulse 2.2s var(--ease-io) infinite;
 }
 .land-status.is-normal::before {
   animation: soft-breathe 4.2s var(--ease-io) infinite;
+}
+
+/* 短高光经过后停留，始终保留原始翼线、排行长度和流向线。 */
+@keyframes wing-pass {
+  0% { stroke-dashoffset: -100; opacity: 0; }
+  5% { opacity: .9; }
+  21%, 100% { stroke-dashoffset: 22; opacity: 0; }
+}
+@keyframes route-pass {
+  0% { stroke-dashoffset: 12; opacity: 0; }
+  7%, 42% { opacity: .96; }
+  51%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes rank-pass {
+  0% { transform: translateX(-100%); }
+  21%, 100% { transform: translateX(100%); }
+}
+@keyframes air-pan {
+  from { transform: scale(1); }
+  to { transform: scale(1.018); }
+}
+@keyframes detail-open {
+  from { opacity: .4; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.ov-wings .wing-light, .land-route-trace { opacity: 0; }
+.land-route-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #screen:not(.is-petro) .ov-wings .wing-light {
+    stroke: var(--head);
+    stroke-width: 1.8;
+    stroke-dasharray: 22 120;
+    animation: wing-pass 9s ease-out .8s infinite;
+  }
+  .home .ov-rank-row[aria-pressed="true"] .ov-rank-rail i { overflow: hidden; }
+  .home .ov-rank-row[aria-pressed="true"] .ov-rank-rail i::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: linear-gradient(100deg, transparent 28%, rgb(var(--head-rgb) / .72), transparent 72%);
+    animation: rank-pass 8s ease-in-out infinite;
+  }
+  .land-stage .land-route-trace {
+    fill: none;
+    stroke: var(--head);
+    stroke-linecap: round;
+    stroke-width: 3;
+    stroke-dasharray: 10 110;
+    filter: drop-shadow(0 0 3px rgb(var(--map-lane-active-rgb) / .9));
+    animation: route-pass 4.8s linear infinite;
+  }
+  .air-figure img { animation: air-pan 38s ease-in-out infinite alternate; }
+  .land-rules[open] .land-rules-note, #brief-details[open] {
+    animation: detail-open .22s var(--ease) backwards;
+  }
+  #brief-details .brief-line { animation: none; }
+  .home .port::after { transition: transform .28s var(--ease); }
+  .home .port:is(:hover, :focus-visible)::after { transform: scaleX(1.65); }
+  .home .brief-expand svg, .land-breakdown .land-series::before, .air-route-list i {
+    transition: transform .2s var(--ease);
+  }
+  .home .brief-expand:is(:hover, :focus-visible) svg { transform: scale(1.12); }
+  .land-breakdown .is-highlighted .land-series::before,
+  .air-route-list .is-highlighted i { transform: scale(1.32); }
+}
+
+/* 只裁切装饰层，保留图表提示框的跨面板显示。光点按边框周长匀速绕行。 */
+.frame-light { display: none; pointer-events: none; }
+@keyframes frame-orbit { to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: inset(1px round 10px)) and (mask-composite: exclude) {
+    .land .flow-scene, .air .air-scene { position: relative; }
+    :is(.home, .land, .air) .frame-light {
+      --lap: 15s;
+      --phase: -1s;
+      --beam: 200px;
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      overflow: clip;
+      padding: 2px;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+    }
+    .frame-light::before, .frame-light::after {
+      position: absolute;
+      width: var(--beam);
+      height: var(--beam);
+      background: radial-gradient(closest-side, var(--head), rgb(var(--acc-glow-rgb)) 10%,
+        rgb(var(--acc-rgb) / .88) 30%, rgb(var(--acc-rgb) / .32) 62%, transparent);
+      offset-path: inset(1px round 10px);
+      offset-rotate: 0deg;
+      animation: frame-orbit var(--lap) linear var(--phase) infinite;
+    }
+    .frame-light::before { content: ""; }
+    .panel > .frame-light { opacity: .78; }
+    [data-theme="c"] .panel > .frame-light::before { offset-path: inset(1px round 3px); }
+    :is(.land-left .panel:last-child, .air-passengers) .frame-light { --phase: -8s; --lap: 17s; }
+    :is(.land-right, .air-right) .panel:first-child .frame-light { --phase: -5s; --lap: 14s; }
+    .air-right .panel:nth-child(2) .frame-light { --phase: -10s; --lap: 16s; }
+    :is(.land-right, .air-right) .panel:last-child .frame-light { --phase: -12s; --lap: 15s; }
+    .home .ov-panel > .frame-light { --lap: 18s; --beam: 180px; opacity: .65; }
+    .home .ov-panel[data-module="new"] > .frame-light { --phase: -9s; --lap: 17s; }
+    .home .ov-panel[data-module="vehicle"] > .frame-light { --phase: -6s; --lap: 19s; }
+    .home .ov-panel[data-module="bond"] > .frame-light { --phase: -13s; }
+    .home .ov-panel[data-module="tax"] > .frame-light { --phase: -4s; --lap: 15s; }
+    .home .ov-panel[data-module="unit"] > .frame-light { --phase: -11s; --lap: 16s; }
+    .home .frame-light::before, .home .frame-light::after { offset-path: inset(1px round 5px); }
+    :is(.flow-scene, .air-scene, .ov-map-panel) > .frame-light { --beam: 340px; --lap: 23s; --phase: -3s; }
+    :is(.flow-scene, .air-scene, .ov-map-panel) > .frame-light::after {
+      content: "";
+      animation-delay: calc(var(--phase) - var(--lap) / 2);
+    }
+  }
+}
+
+.county-trace { display: none; pointer-events: none; }
+@keyframes county-pass {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  5%, 40% { opacity: 1; }
+  46%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes arrow-pass {
+  0%, 10%, 100% { stroke: currentColor; transform: none; }
+  4% { stroke: var(--head); transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home .county-trace[d] {
+    display: inline;
+    fill: none;
+    stroke: color-mix(in srgb, var(--gold) 30%, white);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 12 88;
+    animation: county-pass 8s linear infinite;
+  }
+  .home .region:focus-visible ~ .county-trace { display: none; }
+  .home .port { --cue: 1.5s; }
+  .home .port:nth-child(2) { --cue: 2.2s; }
+  .home .port:nth-child(3) { --cue: 2.9s; }
+  .home .port-arrow path { animation: arrow-pass 10s ease-in-out var(--cue) infinite; }
+  .home .port-arrow path + path { animation-delay: calc(var(--cue) + .16s); }
 }
 
 /* ── 悬停微交互 ──────────────────────────────────────────── */

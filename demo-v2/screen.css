@@ -462,10 +462,30 @@ small {
   height: 32px;
 }
 
+.clock-line { display: contents; }
+#back[hidden] ~ .clock-line {
+  display: flex;
+  align-items: center;
+  column-gap: 14px;
+}
+.clock-line .layout-concept {
+  padding-left: 14px;
+  border-left: 1px solid rgb(var(--line-rgb) / .55);
+  color: rgb(var(--chart-axis-rgb));
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+}
+#back:not([hidden]) ~ .clock-line .layout-concept { display: none; }
+
+.masthead .clock-line,
 .masthead time {
   position: absolute;
   left: 0;
   bottom: 6px;
+}
+#back[hidden] ~ .clock-line time { position: static; }
+.masthead time {
   font: 17px/24px var(--numbers);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -1059,59 +1079,89 @@ tr:has(button[aria-pressed="true"]) td:first-child {
   color: var(--green);
 }
 
-/* ── 底部三个专题入口：64px 标题条 ─────────────────────────
-   甲方口径「三个平台只是标题式入口，不显示百分比、动态摘要、网址」。
-   去掉 232px 缩略图和副标题，释放 70px 给指标表行高。 */
+/* 专题入口沿用总览既有行高。缩略图只占左轨，不参与网格高度计算。 */
 .ports {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 .port {
+  --topic-rgb: var(--acc-rgb);
+  --topic: rgb(var(--topic-rgb));
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 3px minmax(0, 1fr) 32px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
-  padding: 0 16px;
-  overflow: hidden;
+  min-height: 48px;
+  padding: 2px;
+  gap: 12px;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+  background: linear-gradient(120deg, var(--topic), rgb(var(--topic-rgb) / .23) 26%,
+    rgb(var(--topic-rgb) / .28) 78%, var(--topic));
 }
-.port:hover {
-  background: var(--surface-hi);
-  border-color: rgb(var(--acc-glow-rgb) / 0.45);
+.port[href="#land"] { --topic-rgb: var(--gold-rgb); }
+.port[href="#air"] { --topic-rgb: var(--green-rgb); }
+.port::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  clip-path: inherit;
+  background: linear-gradient(108deg, rgb(var(--topic-rgb) / .16), transparent 26%, transparent 75%, rgb(var(--topic-rgb) / .12)),
+    linear-gradient(rgb(var(--panel-rgb)), rgb(var(--panel-deep-rgb)) 76%, rgb(var(--panel-rgb)));
+  transition: filter .2s var(--ease);
 }
-.port-bar {
-  align-self: stretch;
-  margin: 14px 0;
-  border-radius: 2px;
-  background: var(--acc);
-  box-shadow: 0 0 12px rgb(var(--acc-rgb) / 0.6);
+.port::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 32%;
+  width: 36%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--topic), transparent);
+  box-shadow: 0 -3px 14px rgb(var(--topic-rgb) / .28);
+}
+.port img {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: 0 auto 0 0;
+  width: min(100%, 120px);
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(13px 0, 100% 0, 100% 100%, 0 100%, 0 13px);
+  mask-image: linear-gradient(100deg, black 68%, transparent);
 }
 .port strong {
-  display: block;
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
   font-size: 22px;
   font-weight: 600;
-  letter-spacing: 0.03em;
   color: var(--head);
 }
+.port svg {
+  width: 28px;
+  height: 28px;
+  color: var(--topic);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .port-arrow {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid var(--edge);
-  color: var(--acc);
-  font: 20px/1 var(--numbers);
-  transition:
-    transform 0.3s var(--ease),
-    background 0.3s var(--ease),
-    border-color 0.3s var(--ease);
+  justify-self: end;
+  margin-right: 17px;
+  transition: transform .2s var(--ease);
 }
-.port:hover .port-arrow {
-  transform: translateX(4px);
-  background: rgb(var(--acc-rgb) / 0.16);
-  border-color: rgb(var(--acc-glow-rgb) / 0.6);
-}
+.port:is(:hover, :focus-visible)::before { filter: brightness(1.35); }
+.port:is(:hover, :focus-visible) .port-arrow { transform: translateX(4px); }
+/* 切角会裁掉外轮廓，键盘焦点以整圈亮边显示。 */
+.port:focus-visible { background: var(--head); }
+.port:focus-visible::before { inset: 3px; }
 
 .detail .muted {
   color: var(--gold);
