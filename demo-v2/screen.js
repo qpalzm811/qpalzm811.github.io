@@ -111,13 +111,14 @@
   const MAP_COUNTIES = new Set(source.county.map(([name]) => name));
   const COUNTY_LABELS = ["进出口", "出口", "进口"];
   const hasData = (row) => !!row && row.values.some((value) => value != null);
+  const showMissingNotice = (name) => name !== "金门县";
 
   function countyInfo(name) {
     const row = countyRows.find((item) => item.name === name);
     const head = `<h3>${name}</h3>`;
     if (!hasData(row)) {
-
-      return `${head}<p class="county-status">本期无数据，该县区不在 13 县区外贸数据表内</p>` +
+      const notice = showMissingNotice(name) ? '<p class="county-status">本期无数据，该县区不在 13 县区外贸数据表内</p>' : '';
+      return head + notice +
         COUNTY_LABELS.map((label) =>
           `<div class="county-value is-empty"><small>${label}</small><strong>—</strong></div>`).join("");
     }
@@ -150,7 +151,7 @@
     if (changed) syncCountyTrace();
     if (!speak) return;
     if (!hasData(row)) {
-      announce(`已选中 ${name}，本期无数据。`);
+      announce(`已选中 ${name}${showMissingNotice(name) ? '，本期无数据' : ''}。`);
       return;
     }
     const parts = COUNTY_LABELS.map((label, i) => {
@@ -327,9 +328,10 @@
         const empty = !hasData(row);
         const strength = value != null && top ? Math.sqrt(value / top) : 0;
         const label = empty
-          ? `${name}，本期无数据`
+          ? (showMissingNotice(name) ? `${name}，本期无数据` : name)
           : `${name}，进出口 ${num(value)} 亿元，同比 ${yoyText(countyYoy(row, 0))}`;
-        return `<path class="region${selected === name ? " selected" : ""}" data-county="${name}"${empty ? " data-empty" : ""} role="button" tabindex="0" aria-pressed="${selected === name}" aria-label="${label}" style="--region-fill:${heatFill(strength)}" d="${d}"><title>${name}${empty ? " · 无数据" : ` · ${num(value)} 亿元`}</title></path>`;
+        const title = empty ? (showMissingNotice(name) ? `${name} · 无数据` : name) : `${name} · ${num(value)} 亿元`;
+        return `<path class="region${selected === name ? " selected" : ""}" data-county="${name}"${empty ? " data-empty" : ""} role="button" tabindex="0" aria-pressed="${selected === name}" aria-label="${label}" style="--region-fill:${heatFill(strength)}" d="${d}"><title>${title}</title></path>`;
       })
       .join("");
   }
@@ -690,7 +692,7 @@
           <svg class="map" viewBox="${countyLayout.viewBox}" role="img" aria-label="泉州市县区外贸分布">
             ${mapPaths()}<path class="county-trace" pathLength="100" aria-hidden="true"/>${labels}
           </svg>
-          <div class="legend">低<span class="scale"></span>高 <span class="map-note">金门县本期无数据</span></div>
+          <div class="legend">低<span class="scale"></span>高</div>
         </div>
         <div class="map-side">
           <div class="county-info">${countyInfo(selected)}</div>
